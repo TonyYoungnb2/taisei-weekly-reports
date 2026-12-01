@@ -125,6 +125,28 @@ html.theme-dark .leaflet-tile-pane{ filter:brightness(.72) saturate(.85); }
   #legend .heat-note { opacity:.75; font-size:10px; margin-top:4px; line-height:1.5; }
   #heatBtn.on { background:#D85A30; color:#fff; border-color:#D85A30; }
   .heat-circle { cursor:pointer; }
+  #sidePanel { position:fixed; top:var(--toph,56px); right:0; bottom:0; width:340px; z-index:950;
+    background:var(--surface); border-left:1px solid var(--line); display:none;
+    flex-direction:column; box-shadow:-4px 0 16px rgba(0,0,0,.1); }
+  #sidePanel.open { display:flex; }
+  .sp-head { display:flex; justify-content:space-between; align-items:center; padding:14px 16px 8px; }
+  .sp-title { font-size:15px; font-weight:700; color:var(--ink); }
+  .sp-close { background:none; border:none; font-size:20px; color:var(--ink-3); cursor:pointer; line-height:1; padding:0 4px; }
+  .sp-stat { font-size:11px; color:var(--ink-3); padding:0 16px 10px; }
+  .sp-filters { display:flex; gap:5px; padding:0 16px 10px; }
+  .sp-filters button { font-size:11px; padding:3px 9px; border-radius:6px; border:0.5px solid var(--line-2);
+    background:transparent; color:var(--ink-2); cursor:pointer; }
+  .sp-filters button.on { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .sp-list { flex:1; overflow-y:auto; padding:0 8px 12px; }
+  .sp-item { padding:9px 8px; border-bottom:0.5px solid var(--line); cursor:pointer; border-radius:6px; }
+  .sp-item:hover { background:var(--paper); }
+  .sp-nm { font-size:12px; color:var(--ink); line-height:1.4; font-weight:600; }
+  .sp-meta { font-size:11px; color:var(--ink-3); margin-top:4px; }
+  .sp-tag { display:inline-block; font-size:10px; padding:1px 5px; border-radius:4px; margin-right:5px; }
+  .sp-tag.t-done { background:#E1F5EE; color:#0F6E56; }
+  .sp-tag.t-active { background:#E6F1FB; color:#185FA5; }
+  .sp-tag.t-plan { background:#FAEEDA; color:#854F0B; }
+  @media (max-width:640px){#sidePanel{top:auto;left:0;width:100%;height:62vh;border-left:none;border-top:1px solid var(--line);}}
   .proj-label { background: rgba(11,61,145,.9); color:#fff; border:none; border-radius:4px;
     padding:1px 6px; font-size:11px; font-weight:600; white-space:nowrap; box-shadow:0 1px 3px rgba(0,0,0,.3); }
   .proj-label::before { display:none; }
@@ -268,11 +290,9 @@ REGIONS.forEach(function(r) {
     className: 'heat-circle'
   });
   var tip = '<b>' + r.name + '</b><br>项目 ' + r.count + ' 件 ／ 开发中 ' + r.active +
-            ' ／ 完工 ' + r.done + '<br>开发热度 ' + r.score;
+            ' ／ 完工 ' + r.done + '<br>点击看项目列表';
   c.bindTooltip(tip, { direction: 'top', className: 'proj-label', opacity: 1 });
-  c.bindPopup('<b>' + r.name + '</b><br>项目总数: ' + r.count +
-    '<br>开发中/规划: ' + r.active + '<br>完工: ' + r.done +
-    '<br>加权开发热度: ' + r.score);
+  c.on('click', function(){ openRegionPanel(r.name); });
   heatLayer.addLayer(c);
 });
 
@@ -293,6 +313,72 @@ function toggleHeat() {
   }
   renderLegend();
   renderHint();
+  closeRegionPanel();
+}
+
+// ===== 区域项目列表侧栏 =====
+function escHtml(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function statusTag(st){
+  if (st === '完工') return '<span class="sp-tag t-done">完工</span>';
+  if (st === '规划' || st === '計画') return '<span class="sp-tag t-plan">规划</span>';
+  return '<span class="sp-tag t-active">开发中</span>';
+}
+function regionProjects(name){ return PROJECTS.filter(function(p){ return (p.city || '未分类') === name; }); }
+function openRegionPanel(name){
+  var panel = document.getElementById('sidePanel');
+  if (!panel) { panel = document.createElement('div'); panel.id = 'sidePanel'; document.body.appendChild(panel); }
+  var list = regionProjects(name);
+  var done = list.filter(function(p){ return p.status === '完工'; }).length;
+  panel.innerHTML =
+    '<div class="sp-head"><span class="sp-title">' + escHtml(name) + '</span>' +
+      '<button type="button" class="sp-close" onclick="closeRegionPanel()" aria-label="关闭">×</button></div>' +
+    '<div class="sp-stat">' + list.length + ' 个项目 · 开发中 ' + (list.length - done) + ' · 完工 ' + done + '</div>' +
+    '<div class="sp-filters">' +
+      '<button type="button" class="on" data-f="all" onclick="filterRegion(\'' + escHtml(name) + '\',\'all\',this)">全部 ' + list.length + '</button>' +
+      '<button type="button" data-f="active" onclick="filterRegion(\'' + escHtml(name) + '\',\'active\',this)">开发中 ' + (list.length - done) + '</button>' +
+      '<button type="button" data-f="done" onclick="filterRegion(\'' + escHtml(name) + '\',\'done\',this)">完工 ' + done + '</button>' +
+    '</div><div class="sp-list" id="spList"></div>';
+  panel.classList.add('open');
+  filterRegion(name, 'all', null);
+}
+function closeRegionPanel(){
+  var panel = document.getElementById('sidePanel');
+  if (panel) panel.classList.remove('open');
+}
+function filterRegion(name, filter, btn){
+  var list = regionProjects(name);
+  if (filter === 'active') list = list.filter(function(p){ return p.status !== '完工'; });
+  if (filter === 'done') list = list.filter(function(p){ return p.status === '完工'; });
+  list.sort(function(a,b){
+    var wa = (a.status === '完工') ? 1 : 0, wb = (b.status === '完工') ? 1 : 0;
+    if (wa !== wb) return wa - wb;
+    return (a.completion_year || 9999) - (b.completion_year || 9999);
+  });
+  var el = document.getElementById('spList');
+  if (el) el.innerHTML = list.map(function(p){
+    return '<div class="sp-item" onclick="focusProject(\'' + p.id + '\')">' +
+      '<div class="sp-nm">' + escHtml(p.name) + '</div>' +
+      '<div class="sp-meta">' + statusTag(p.status) + escHtml(p.category || '-') +
+      ' · ' + (p.completion_year || '年份未定') + '</div></div>';
+  }).join('');
+  if (btn) {
+    var sibs = btn.parentNode.querySelectorAll('button');
+    for (var i = 0; i < sibs.length; i++) sibs[i].classList.remove('on');
+    btn.classList.add('on');
+  }
+}
+function focusProject(id){
+  var p = null;
+  for (var i = 0; i < PROJECTS.length; i++) { if (PROJECTS[i].id === id) { p = PROJECTS[i]; break; } }
+  if (!p) return;
+  if (heatOn) toggleHeat();
+  map.flyTo([p.latitude, p.longitude], Math.max(map.getZoom(), 14), { duration: 0.7 });
+  for (var j = 0; j < markers.length; j++) {
+    if (markers[j].p.id === id) {
+      (function(mk){ setTimeout(function(){ mk.dot.openPopup(); }, 780); })(markers[j]);
+      break;
+    }
+  }
 }
 
 // 缩放提示
