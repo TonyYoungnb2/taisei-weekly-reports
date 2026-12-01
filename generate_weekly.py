@@ -393,20 +393,18 @@ html.lang-cn .lang-cn { display: inline; }
 }
 .stat-card:last-child { margin-right: 0; }
 .stat-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+.stat-card .stat-title {
+  font-size: 13px; font-weight: 800; color: var(--ink); line-height: 1.5;
+  min-height: 40px; display: flex; align-items: flex-start; letter-spacing: .2px;
+}
 .stat-card .num {
   font-family: var(--sans); font-size: 2.3em; font-weight: 800;
-  color: var(--accent-deep); line-height: 1.1; letter-spacing: -1px;
+  color: var(--accent-deep); line-height: 1.1; letter-spacing: -1px; margin-top: 6px;
 }
-.stat-tag {
-  display: inline-block; margin-top: 12px; font-size: 10px; font-weight: 800;
-  letter-spacing: 1px; line-height: 1.5; padding: 4px 10px; border-radius: 999px;
-}
-.stat-tag.up { color: #fff; background: linear-gradient(100deg, #e0534a, var(--up)); }
-.stat-tag.down { color: #fff; background: linear-gradient(100deg, #17a06d, var(--down)); }
-.stat-tag.flat { color: var(--ink-2); background: #eef3fa; }
 .stat-card .label {
-  font-size: 12px; font-weight: 600; color: var(--ink-3); margin-top: 10px;
-  line-height: 1.6; letter-spacing: .3px; overflow-wrap: anywhere;
+  font-size: 11.5px; font-weight: 600; color: var(--ink-3); margin-top: 9px;
+  line-height: 1.55; letter-spacing: .3px; overflow-wrap: anywhere;
+  min-height: 34px;
 }
 
 .container { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
@@ -646,7 +644,8 @@ html.lang-cn .lang-cn { display: inline; }
   .stat-card { margin: 0 0 12px; padding: 18px 16px 16px; }
   .stat-card:last-child { margin-bottom: 0; }
   .stat-card .num { font-size: 1.85em; }
-  .stat-card .label { font-size: 11.5px; }
+  .stat-card .stat-title { font-size: 12.5px; min-height: 0; }
+  .stat-card .label { font-size: 11.5px; min-height: 0; }
   .container { padding: 0 16px; }
   .section { margin-bottom: 34px; }
   .section-title { font-size: 15px; margin-bottom: 16px; }
@@ -899,15 +898,27 @@ def build_report_html(dt=None):
                          '</span></li>')
     hot_html = '\n'.join(_hot_rows)
 
-    # 顶部统计卡（中文 label_cn 优先；JP 作 data-jp 后备）
-    # 每张卡附「性质标签」：升=红 / 降=绿 / 中性=灰，与市场趋势同一套语义色。
-    _tag_default = [
-        ('up',   '现行制度以来最高', '現行制度以来最高'),
-        ('up',   '31年来新高',      '31年ぶり高値'),
-        ('up',   '连续5个月增加',   '5カ月連続増'),
-        ('down', '连续6个月下降',   '6カ月連続低下'),
-        ('flat', '街区开发规模',    '街区開発規模'),
-    ]
+    # 顶部统计卡：指标名（大字标题）→ 数值 → 口径/补充（小字）
+    # 2026-12-01：移除按索引硬编码的「现行制度以来最高 / 31年来新高…」等性质标签，
+    # 它们与当期数据无关且经常与涨跌方向矛盾；只在数据显式给出 tag_cn/tag_jp 时才显示。
+    def _split_stat_label(text):
+        text = (text or '').strip()
+        _head, _note = text, ''
+        for _op, _cl in [('（', '）'), ('(', ')')]:
+            if _op in _head and _cl in _head:
+                _head, _rest = _head.split(_op, 1)
+                _note = _rest.rsplit(_cl, 1)[0].strip()
+                break
+        # 把「低于去年同期 / 前年割れ」这类判断语从指标名移到口径行
+        for _phrase, _clean in [('低于去年同期', '低于去年同期'), ('高于去年同期', '高于去年同期'),
+                                ('の前年割れ', '前年割れ'), ('の前年上回り', '前年上回り')]:
+            if _phrase in _head:
+                _a, _b = _head.split(_phrase, 1)
+                _head = _a.strip()
+                _note = ' · '.join(x for x in (_clean + _b.strip(), _note) if x)
+                break
+        return _head.strip(), _note.strip()
+
     stats_html = ''
     # ★ 修复 CN/JP 错位（2026-08-04）：
     #   原始 primary(cn/sample) 与 jp 的 stats 列表【按索引不对齐】，
@@ -926,23 +937,22 @@ def build_report_html(dt=None):
         _s = _s if isinstance(_s, dict) else {'label': str(_s)}
         _lbl_cn = _s.get('label_cn', _s.get('label', ''))
         _lbl_jp = _s.get('label_jp', '')
-        if not _lbl_jp and isinstance(_jp_stats, list) and _i < len(_jp_stats) and isinstance(_jp_stats[_i], dict):
-            _lbl_jp = _jp_stats[_i].get('label_jp', '')
-        _d, _tag_cn, _tag_jp = _tag_default[_i] if _i < len(_tag_default) else ('', '', '')
-        _d     = _s.get('dir') or _d
-        _tag_cn = _s.get('tag_cn') or _tag_cn
-        _tag_jp = _s.get('tag_jp') or _tag_jp
-        _tag_jp_esc = (_tag_jp or '').replace(chr(34), chr(39))
-        _tag_html = ''
-        if _tag_cn or _tag_jp:
-            _tag_html = ('      <div class="stat-tag ' + _d + '">'
-                         '<span class="lang-cn">' + _tag_cn + '</span>'
-                         '<span class="lang-jp" data-jp="' + _tag_jp_esc + '">' + _tag_jp + '</span></div>\n')
+        _jp_s = _jp_stats[_i] if isinstance(_jp_stats, list) and _i < len(_jp_stats) and isinstance(_jp_stats[_i], dict) else {}
+        if not _lbl_jp:
+            _lbl_jp = _jp_s.get('label_jp', '')
+        _auto_cn, _note_cn_auto = _split_stat_label(_lbl_cn)
+        _auto_jp, _note_jp_auto = _split_stat_label(_lbl_jp)
+        _title_cn = _s.get('name_cn') or _s.get('title_cn') or _auto_cn
+        _title_jp = _s.get('name_jp') or _jp_s.get('name_jp') or _s.get('title_jp') or _auto_jp or _title_cn
+        _note_cn = _s.get('note_cn') or _note_cn_auto
+        _note_jp = _s.get('note_jp') or _jp_s.get('note_jp') or _note_jp_auto or _note_cn
+        _esc = lambda x: (x or '').replace(chr(34), chr(39))
         stats_html += ('    <div class="stat-card">\n'
+                       '      <div class="stat-title"><span class="lang-cn">' + _title_cn + '</span>'
+                       '<span class="lang-jp" data-jp="' + _esc(_title_jp) + '">' + _title_jp + '</span></div>\n'
                        '      <div class="num">' + _s.get('value_cn', _s.get('value', '')) + '</div>\n'
-                       + _tag_html +
-                       '      <div class="label"><span class="lang-cn">' + _lbl_cn + '</span>'
-                       '<span class="lang-jp" data-jp="' + _lbl_jp.replace(chr(34), chr(39)) + '">' + _lbl_jp + '</span></div>\n'
+                       '      <div class="label"><span class="lang-cn">' + _note_cn + '</span>'
+                       '<span class="lang-jp" data-jp="' + _esc(_note_jp) + '">' + _note_jp + '</span></div>\n'
                        '    </div>\n')
 
     # 市场趋势（中文 label_cn 优先；JP 作 data-jp 后备）
@@ -1100,11 +1110,15 @@ function getStats() {{
   const stats = [];
   cards.forEach(c => {{
     const num = c.querySelector('.num');
+    const title = c.querySelector('.stat-title');
     const label = c.querySelector('.label');
-    if (num && label) {{
+    if (num) {{
+      let name = title ? visibleText(title).trim() : '';
+      const note = label ? visibleText(label).trim() : '';
+      if (note) name += (name ? '（' + note + '）' : note);
       stats.push({{
         num: visibleText(num).trim(),
-        label: visibleText(label).trim().replace(/\\s+/g, ' ')
+        label: name.replace(/\\s+/g, ' ')
       }});
     }}
   }});

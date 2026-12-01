@@ -461,6 +461,10 @@ html.theme-dark #share-card .card-stat-box { background: #14304e; }
 html.theme-dark #share-card .card-highlights li,
 html.theme-dark #share-card .card-divider { border-color: var(--line); }
 .header a.logo-text{text-decoration:none;cursor:pointer;display:inline-block;transition:opacity .15s}.header a.logo-text:hover{opacity:.78}.header a.logo-text:focus-visible{outline:2px solid var(--accent);outline-offset:6px;border-radius:4px}
+.stat-card .stat-title{font-size:13px;font-weight:800;color:var(--ink);line-height:1.5;min-height:40px;display:flex;align-items:flex-start;letter-spacing:.2px}
+.stat-card .num{margin-top:6px}
+.stat-card .label{font-size:11.5px;color:var(--ink-3);margin-top:9px;line-height:1.55;min-height:34px}
+@media(max-width:640px){.stat-card .stat-title{font-size:12.5px;min-height:0}.stat-card .label{min-height:0}}
 </style>
 <style>.pf-search{position:relative;z-index:30;max-width:340px;margin:-22px 16px 10px auto;padding:0 4px;}.pf-search .pagefind-ui{--pagefind-ui-scale:0.82;--pagefind-ui-primary:#0f3460;--pagefind-ui-text:#1a1a2e;--pagefind-ui-background:#ffffff;--pagefind-ui-border:#d7dce5;--pagefind-ui-tag:#eef1f7;--pagefind-ui-border-width:1px;--pagefind-ui-border-radius:10px;--pagefind-ui-font:inherit;}.pf-search .pagefind-ui__drawer{position:relative;z-index:31;}@media (max-width:640px){.pf-search{max-width:none;margin:8px 12px 12px;}.pf-search .pagefind-ui{--pagefind-ui-scale:0.9;}}</style>
 
@@ -495,29 +499,29 @@ html.theme-dark #share-card .card-divider { border-color: var(--line); }
 <!-- Stats -->
 <div class="stats-bar" id="statsBar">
     <div class="stat-card">
+      <div class="stat-title"><span class="lang-cn">Flat35 主力利率</span><span class="lang-jp" data-jp="フラット35 主力金利">フラット35 主力金利</span></div>
       <div class="num">3.830%</div>
-      <div class="stat-tag up"><span class="lang-cn">现行制度以来最高</span><span class="lang-jp" data-jp="現行制度以来最高">現行制度以来最高</span></div>
-      <div class="label"><span class="lang-cn">Flat35 主力利率（10月时点）</span><span class="lang-jp" data-jp="フラット35 主力金利（2026年10月時点・現行制度以来最高）">フラット35 主力金利（2026年10月時点・現行制度以来最高）</span></div>
+      <div class="label"><span class="lang-cn">10月时点</span><span class="lang-jp" data-jp="2026年10月時点・現行制度以来最高">2026年10月時点・現行制度以来最高</span></div>
     </div>
     <div class="stat-card">
+      <div class="stat-title"><span class="lang-cn">日银政策利率</span><span class="lang-jp" data-jp="日銀政策金利">日銀政策金利</span></div>
       <div class="num">1.25%</div>
-      <div class="stat-tag up"><span class="lang-cn">31年来新高</span><span class="lang-jp" data-jp="31年ぶり高値">31年ぶり高値</span></div>
-      <div class="label"><span class="lang-cn">日银政策利率（9/18）</span><span class="lang-jp" data-jp="日銀政策金利（2026年9月18日・31年ぶり高）">日銀政策金利（2026年9月18日・31年ぶり高）</span></div>
+      <div class="label"><span class="lang-cn">9/18</span><span class="lang-jp" data-jp="2026年9月18日・31年ぶり高">2026年9月18日・31年ぶり高</span></div>
     </div>
     <div class="stat-card">
+      <div class="stat-title"><span class="lang-cn">东京都 新建住宅开工</span><span class="lang-jp" data-jp="東京都 新設住宅着工">東京都 新設住宅着工</span></div>
       <div class="num">9,754户</div>
-      <div class="stat-tag up"><span class="lang-cn">连续5个月增加</span><span class="lang-jp" data-jp="5カ月連続増">5カ月連続増</span></div>
-      <div class="label"><span class="lang-cn">东京都 新建住宅开工（8月）</span><span class="lang-jp" data-jp="東京都 新設住宅着工（2026年8月・5カ月連続増）">東京都 新設住宅着工（2026年8月・5カ月連続増）</span></div>
+      <div class="label"><span class="lang-cn">8月</span><span class="lang-jp" data-jp="2026年8月・5カ月連続増">2026年8月・5カ月連続増</span></div>
     </div>
     <div class="stat-card">
+      <div class="stat-title"><span class="lang-cn">都心5区 办公空室率</span><span class="lang-jp" data-jp="都心5区 オフィス空室率">都心5区 オフィス空室率</span></div>
       <div class="num">1.85%</div>
-      <div class="stat-tag down"><span class="lang-cn">连续6个月下降</span><span class="lang-jp" data-jp="6カ月連続低下">6カ月連続低下</span></div>
-      <div class="label"><span class="lang-cn">都心5区 办公空室率（9月）</span><span class="lang-jp" data-jp="都心5区 オフィス空室率（2026年9月・6カ月連続低下）">都心5区 オフィス空室率（2026年9月・6カ月連続低下）</span></div>
+      <div class="label"><span class="lang-cn">9月</span><span class="lang-jp" data-jp="2026年9月・6カ月連続低下">2026年9月・6カ月連続低下</span></div>
     </div>
     <div class="stat-card">
+      <div class="stat-title"><span class="lang-cn">足立·千住关屋町 分售公寓规划户数</span><span class="lang-jp" data-jp="足立・千住関屋町 分譲マンション計画戸数">足立・千住関屋町 分譲マンション計画戸数</span></div>
       <div class="num">2,100户</div>
-      <div class="stat-tag flat"><span class="lang-cn">街区开发规模</span><span class="lang-jp" data-jp="街区開発規模">街区開発規模</span></div>
-      <div class="label"><span class="lang-cn">足立·千住关屋町 分售公寓规划户数</span><span class="lang-jp" data-jp="足立・千住関屋町 分譲マンション計画戸数">足立・千住関屋町 分譲マンション計画戸数</span></div>
+      <div class="label"><span class="lang-cn"></span><span class="lang-jp" data-jp=""></span></div>
     </div>
 </div>
 
@@ -834,11 +838,15 @@ function getStats() {
   const stats = [];
   cards.forEach(c => {
     const num = c.querySelector('.num');
+    const title = c.querySelector('.stat-title');
     const label = c.querySelector('.label');
-    if (num && label) {
+    if (num) {
+      let name = title ? visibleText(title).trim() : '';
+      const note = label ? visibleText(label).trim() : '';
+      if (note) name += (name ? '（' + note + '）' : note);
       stats.push({
         num: visibleText(num).trim(),
-        label: visibleText(label).trim().replace(/\s+/g, ' ')
+        label: name.replace(/\s+/g, ' ')
       });
     }
   });

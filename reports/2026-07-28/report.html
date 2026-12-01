@@ -448,6 +448,10 @@
     .lang-switch { right: 12px; top: 10px; padding: 4px 4px 4px 8px; }
   }
 .header a.logo-text{text-decoration:none;cursor:pointer;display:inline-block;transition:opacity .15s}.header a.logo-text:hover{opacity:.78}.header a.logo-text:focus-visible{outline:2px solid var(--accent);outline-offset:6px;border-radius:4px}
+.stat-card .stat-title{font-size:13px;font-weight:800;color:var(--ink);line-height:1.5;min-height:40px;display:flex;align-items:flex-start;letter-spacing:.2px}
+.stat-card .num{margin-top:6px}
+.stat-card .label{font-size:11.5px;color:var(--ink-3);margin-top:9px;line-height:1.55;min-height:34px}
+@media(max-width:640px){.stat-card .stat-title{font-size:12.5px;min-height:0}.stat-card .label{min-height:0}}
 </style>
 </head>
 <body>
@@ -473,24 +477,29 @@
 <!-- Stats -->
 <div class="stats-bar" id="statsBar">
     <div class="stat-card">
-      <div class="num gold">3.14%</div>
-      <div class="label"><span class="lang-cn">フラット35 主力金利（2026年7月時点，4个月来首降）</span><span class="lang-jp" data-jp="フラット35 主力金利（2026年7月時点、4カ月ぶり低下）">フラット35 主力金利（2026年7月時点、4カ月ぶり低下）</span></div>
+      <div class="stat-title"><span class="lang-cn">フラット35 主力金利</span><span class="lang-jp" data-jp="フラット35 主力金利">フラット35 主力金利</span></div>
+      <div class="num">3.14%</div>
+      <div class="label"><span class="lang-cn">2026年7月時点，4个月来首降</span><span class="lang-jp" data-jp="2026年7月時点、4カ月ぶり低下">2026年7月時点、4カ月ぶり低下</span></div>
     </div>
     <div class="stat-card">
-      <div class="num orange">12,741万円</div>
-      <div class="label"><span class="lang-cn">東京23区中古マンション70㎡価格（6月，▼0.8%）</span><span class="lang-jp" data-jp="東京23区中古マンション70㎡価格（6月、▼0.8%）">東京23区中古マンション70㎡価格（6月、▼0.8%）</span></div>
+      <div class="stat-title"><span class="lang-cn">東京23区中古マンション70㎡価格</span><span class="lang-jp" data-jp="東京23区中古マンション70㎡価格">東京23区中古マンション70㎡価格</span></div>
+      <div class="num">12,741万円</div>
+      <div class="label"><span class="lang-cn">6月，▼0.8%</span><span class="lang-jp" data-jp="6月、▼0.8%">6月、▼0.8%</span></div>
     </div>
     <div class="stat-card">
-      <div class="num green">1億円超</div>
-      <div class="label"><span class="lang-cn">首都圈新建マンション平均价格（2026年上半期，史上首次）</span><span class="lang-jp" data-jp="首都圏新築マンション平均価格（2026年上半期、史上初）">首都圏新築マンション平均価格（2026年上半期、史上初）</span></div>
+      <div class="stat-title"><span class="lang-cn">首都圈新建マンション平均价格</span><span class="lang-jp" data-jp="首都圏新築マンション平均価格">首都圏新築マンション平均価格</span></div>
+      <div class="num">1億円超</div>
+      <div class="label"><span class="lang-cn">2026年上半期，史上首次</span><span class="lang-jp" data-jp="2026年上半期、史上初">2026年上半期、史上初</span></div>
     </div>
     <div class="stat-card">
+      <div class="stat-title"><span class="lang-cn">東京23区中古マンション价格连涨后首跌</span><span class="lang-jp" data-jp="東京23区中古マンション価格、連続上昇後初の下落">東京23区中古マンション価格、連続上昇後初の下落</span></div>
       <div class="num">26个月</div>
-      <div class="label"><span class="lang-cn">東京23区中古マンション价格连涨后首跌（6月转跌）</span><span class="lang-jp" data-jp="東京23区中古マンション価格、連続上昇後初の下落（6月）">東京23区中古マンション価格、連続上昇後初の下落（6月）</span></div>
+      <div class="label"><span class="lang-cn">6月转跌</span><span class="lang-jp" data-jp="6月">6月</span></div>
     </div>
     <div class="stat-card">
-      <div class="num gold">5,118円/㎡</div>
-      <div class="label"><span class="lang-cn">東京23区分譲賃貸 賃料（6月，▲0.8%）</span><span class="lang-jp" data-jp="東京23区分譲賃貸 賃料（6月、▲0.8%）">東京23区分譲賃貸 賃料（6月、▲0.8%）</span></div>
+      <div class="stat-title"><span class="lang-cn">東京23区分譲賃貸 賃料</span><span class="lang-jp" data-jp="東京23区分譲賃貸 賃料">東京23区分譲賃貸 賃料</span></div>
+      <div class="num">5,118円/㎡</div>
+      <div class="label"><span class="lang-cn">6月，▲0.8%</span><span class="lang-jp" data-jp="6月、▲0.8%">6月、▲0.8%</span></div>
     </div>
 </div>
 
@@ -783,11 +792,15 @@ function getStats() {
   const stats = [];
   cards.forEach(c => {
     const num = c.querySelector('.num');
+    const title = c.querySelector('.stat-title');
     const label = c.querySelector('.label');
-    if (num && label) {
+    if (num) {
+      let name = title ? visibleText(title).trim() : '';
+      const note = label ? visibleText(label).trim() : '';
+      if (note) name += (name ? '（' + note + '）' : note);
       stats.push({
         num: visibleText(num).trim(),
-        label: visibleText(label).trim().replace(/\s+/g, ' ')
+        label: name.replace(/\s+/g, ' ')
       });
     }
   });

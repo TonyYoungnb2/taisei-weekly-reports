@@ -461,6 +461,10 @@ html.theme-dark #share-card .card-stat-box { background: #14304e; }
 html.theme-dark #share-card .card-highlights li,
 html.theme-dark #share-card .card-divider { border-color: var(--line); }
 .header a.logo-text{text-decoration:none;cursor:pointer;display:inline-block;transition:opacity .15s}.header a.logo-text:hover{opacity:.78}.header a.logo-text:focus-visible{outline:2px solid var(--accent);outline-offset:6px;border-radius:4px}
+.stat-card .stat-title{font-size:13px;font-weight:800;color:var(--ink);line-height:1.5;min-height:40px;display:flex;align-items:flex-start;letter-spacing:.2px}
+.stat-card .num{margin-top:6px}
+.stat-card .label{font-size:11.5px;color:var(--ink-3);margin-top:9px;line-height:1.55;min-height:34px}
+@media(max-width:640px){.stat-card .stat-title{font-size:12.5px;min-height:0}.stat-card .label{min-height:0}}
 </style>
 <style>.pf-search{position:relative;z-index:30;max-width:340px;margin:-22px 16px 10px auto;padding:0 4px;}.pf-search .pagefind-ui{--pagefind-ui-scale:0.82;--pagefind-ui-primary:#0f3460;--pagefind-ui-text:#1a1a2e;--pagefind-ui-background:#ffffff;--pagefind-ui-border:#d7dce5;--pagefind-ui-tag:#eef1f7;--pagefind-ui-border-width:1px;--pagefind-ui-border-radius:10px;--pagefind-ui-font:inherit;}.pf-search .pagefind-ui__drawer{position:relative;z-index:31;}@media (max-width:640px){.pf-search{max-width:none;margin:8px 12px 12px;}.pf-search .pagefind-ui{--pagefind-ui-scale:0.9;}}</style>
 
@@ -495,24 +499,24 @@ html.theme-dark #share-card .card-divider { border-color: var(--line); }
 <!-- Stats -->
 <div class="stats-bar" id="statsBar">
     <div class="stat-card">
+      <div class="stat-title"><span class="lang-cn">全国公寓市场规模 Q3</span><span class="lang-jp" data-jp="全国マンション市場規模 3Q">全国マンション市場規模 3Q</span></div>
       <div class="num">6兆円台</div>
-      <div class="stat-tag up"><span class="lang-cn">现行制度以来最高</span><span class="lang-jp" data-jp="現行制度以来最高">現行制度以来最高</span></div>
-      <div class="label"><span class="lang-cn">全国公寓市场规模 Q3（连续两季度・中古流通增20%）</span><span class="lang-jp" data-jp="全国マンション市場規模 3Q（2四半期連続・中古流通20%増）">全国マンション市場規模 3Q（2四半期連続・中古流通20%増）</span></div>
+      <div class="label"><span class="lang-cn">连续两季度・中古流通增20%</span><span class="lang-jp" data-jp="2四半期連続・中古流通20%増">2四半期連続・中古流通20%増</span></div>
     </div>
     <div class="stat-card">
+      <div class="stat-title"><span class="lang-cn">都心5区办公空室率10月</span><span class="lang-jp" data-jp="都心5区オフィス空室率10月">都心5区オフィス空室率10月</span></div>
       <div class="num">1.75%</div>
-      <div class="stat-tag up"><span class="lang-cn">31年来新高</span><span class="lang-jp" data-jp="31年ぶり高値">31年ぶり高値</span></div>
-      <div class="label"><span class="lang-cn">都心5区办公空室率10月（三鬼商事・7个月连续下降）</span><span class="lang-jp" data-jp="都心5区オフィス空室率10月（三鬼商事・7カ月連続低下）">都心5区オフィス空室率10月（三鬼商事・7カ月連続低下）</span></div>
+      <div class="label"><span class="lang-cn">三鬼商事・7个月连续下降</span><span class="lang-jp" data-jp="三鬼商事・7カ月連続低下">三鬼商事・7カ月連続低下</span></div>
     </div>
     <div class="stat-card">
+      <div class="stat-title"><span class="lang-cn">东京都Q3住宅着工</span><span class="lang-jp" data-jp="東京都3Q住宅着工">東京都3Q住宅着工</span></div>
       <div class="num">3万0059戸</div>
-      <div class="stat-tag up"><span class="lang-cn">连续5个月增加</span><span class="lang-jp" data-jp="5カ月連続増">5カ月連続増</span></div>
-      <div class="label"><span class="lang-cn">东京都Q3住宅着工（同比增6.3%・公寓减27%）</span><span class="lang-jp" data-jp="東京都3Q住宅着工（前年比6.3%増・マンション27%減）">東京都3Q住宅着工（前年比6.3%増・マンション27%減）</span></div>
+      <div class="label"><span class="lang-cn">同比增6.3%・公寓减27%</span><span class="lang-jp" data-jp="前年比6.3%増・マンション27%減">前年比6.3%増・マンション27%減</span></div>
     </div>
     <div class="stat-card">
+      <div class="stat-title"><span class="lang-cn">大和House上半期卖出额</span><span class="lang-jp" data-jp="大和ハウス上期売上">大和ハウス上期売上</span></div>
       <div class="num">2兆9126億円</div>
-      <div class="stat-tag down"><span class="lang-cn">连续6个月下降</span><span class="lang-jp" data-jp="6カ月連続低下">6カ月連続低下</span></div>
-      <div class="label"><span class="lang-cn">大和House上半期卖出额（同比增10.7%・事业设施好调）</span><span class="lang-jp" data-jp="大和ハウス上期売上（前年比10.7%増・事業施設好調）">大和ハウス上期売上（前年比10.7%増・事業施設好調）</span></div>
+      <div class="label"><span class="lang-cn">同比增10.7%・事业设施好调</span><span class="lang-jp" data-jp="前年比10.7%増・事業施設好調">前年比10.7%増・事業施設好調</span></div>
     </div>
 </div>
 
@@ -858,11 +862,15 @@ function getStats() {
   const stats = [];
   cards.forEach(c => {
     const num = c.querySelector('.num');
+    const title = c.querySelector('.stat-title');
     const label = c.querySelector('.label');
-    if (num && label) {
+    if (num) {
+      let name = title ? visibleText(title).trim() : '';
+      const note = label ? visibleText(label).trim() : '';
+      if (note) name += (name ? '（' + note + '）' : note);
       stats.push({
         num: visibleText(num).trim(),
-        label: visibleText(label).trim().replace(/\s+/g, ' ')
+        label: name.replace(/\s+/g, ' ')
       });
     }
   });
