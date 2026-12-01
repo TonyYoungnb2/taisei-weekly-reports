@@ -39,12 +39,47 @@ def load_projects():
     return json.load(io.open(PROJ, encoding='utf-8'))
 
 
+def region_stats(projects):
+    """按 city 聚合区域开发热度。
+
+    圆的大小 = 项目总数；颜色 = 加权开发热度。
+    完工权重低（0.35），开发中 1.0，规划/計画 0.85 —— 让热度反映
+    "哪里正在发生开发"，而不是单纯"哪里项目多"。
+    中心点取该区域所有已定位项目坐标的均值（代用坐标本身即为区中心，聚合合理）。
+    """
+    groups = {}
+    for p in projects:
+        name = p.get('city') or '未分类'
+        st = p.get('status') or ''
+        w = 0.35 if st == '完工' else (0.85 if st in ('规划', '計画') else 1.0)
+        g = groups.setdefault(name, {
+            'name': name, 'count': 0, 'score': 0.0,
+            'done': 0, 'active': 0, 'lat': 0.0, 'lng': 0.0,
+        })
+        g['count'] += 1
+        g['score'] += w
+        g['done' if st == '完工' else 'active'] += 1
+        g['lat'] += p['latitude']
+        g['lng'] += p['longitude']
+    out = []
+    for g in groups.values():
+        n = g['count']
+        out.append({
+            'name': g['name'], 'count': n, 'score': round(g['score'], 2),
+            'done': g['done'], 'active': g['active'],
+            'lat': round(g['lat'] / n, 6), 'lng': round(g['lng'] / n, 6),
+        })
+    return sorted(out, key=lambda x: -x['score'])
+
+
 def build_html():
     data = load_projects()
     projects = [p for p in data.get('projects', []) if p.get('latitude') and p.get('longitude')]
+    regions = region_stats(projects)
     news = load_news()
     # 内联数据（避免跨文件加载 / 404）
     inline = json.dumps(projects, ensure_ascii=False)
+    regions_inline = json.dumps(regions, ensure_ascii=False)
     news_inline = json.dumps(news, ensure_ascii=False)
 
     # 仅供 Pagefind 索引的隐藏文本（项目名/别名/开发商/地区）
@@ -134,6 +169,11 @@ def build_html():
   #legend .dot { width:10px; height:10px; display:inline-block; box-sizing:border-box; border:1.5px solid #fff; border-radius:50% 50% 50% 0; transform:rotate(-45deg); box-shadow:0 1px 2px rgba(0,0,0,.25); }
   #legend .d-done   { background:#0d9488; border-color:#fff; }
   #legend .d-undone { background:#7c3aed; border-color:#fff; }
+  #legend .heat-row { display:flex; align-items:center; gap:7px; }
+  #legend .heat-sw { width:13px; height:13px; border-radius:50%; border:1px solid rgba(0,0,0,.15); flex:none; }
+  #legend .heat-note { opacity:.75; font-size:10px; margin-top:4px; line-height:1.5; }
+  #heatBtn.on { background:#D85A30; color:#fff; border-color:#D85A30; }
+  .heat-circle { cursor:pointer; }
   .proj-label { background: rgba(11,61,145,.9); color:#fff; border:none; border-radius:4px;
     padding:1px 6px; font-size:11px; font-weight:600; white-space:nowrap; box-shadow:0 1px 3px rgba(0,0,0,.3); }
   .proj-label::before { display:none; }
@@ -161,6 +201,7 @@ __NAV__
 <script>
 var PROJECTS = __DATA__;
 var NEWS = __NEWS__;
+var REGIONS = __REGIONS__;
 var map = L.map('map').setView([__CENTER__], __ZOOM__);
 L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png', {
   attribution: '© 国土地理院',
@@ -188,13 +229,14 @@ function pinSize(zoom) {
 function pinHtml() { return '<div class="pin-inner"><div class="pin-dot"></div></div>'; }
 
 var markers = [];
+var pinLayer = L.layerGroup().addTo(map);
 PROJECTS.forEach(function(p) {
   var z0 = map.getZoom();
   var s = pinSize(z0);
   var dot = L.divIcon({ className: 'proj-pin st-' + doneKey(p),
     html: pinHtml(),
     iconSize: [s, s], iconAnchor: [s/2, s] });
-  var mk = L.marker([p.latitude, p.longitude], { icon: dot }).addTo(map);
+  var mk = L.marker([p.latitude, p.longitude], { icon: dot }).addTo(pinLayer);
   // 关联新闻：弹窗列出（至多3条）
   var news = (typeof NEWS !== 'undefined' ? NEWS : []).filter(function(n){ return n.project_id === p.id; })
     .sort(function(a,b){ return (b.publish_date||'').localeCompare(a.publish_date||''); });
@@ -230,25 +272,91 @@ function rescale() {
 map.on('zoomend', rescale);
 rescale();
 
+// ===== 区域开发热度层 =====
+// 圆大小 = 项目数；颜色 = 加权开发热度（完工权重 0.35，开发中 1.0，规划 0.85）
+function heatTier(score) {
+  if (score >= 15) return '#A32D2D';
+  if (score >= 8)  return '#D85A30';
+  if (score >= 4)  return '#EF9F27';
+  if (score >= 2)  return '#5DCAA5';
+  return '#85B7EB';
+}
+function heatRadius(count) { return Math.min(55, 10 + Math.sqrt(count) * 5); }
+
+var heatLayer = L.layerGroup();
+REGIONS.forEach(function(r) {
+  var c = L.circleMarker([r.lat, r.lng], {
+    radius: heatRadius(r.count),
+    color: '#fff', weight: 1.5, opacity: 0.9,
+    fillColor: heatTier(r.score), fillOpacity: 0.55,
+    className: 'heat-circle'
+  });
+  var tip = '<b>' + r.name + '</b><br>项目 ' + r.count + ' 件 ／ 开发中 ' + r.active +
+            ' ／ 完工 ' + r.done + '<br>开发热度 ' + r.score;
+  c.bindTooltip(tip, { direction: 'top', className: 'proj-label', opacity: 1 });
+  c.bindPopup('<b>' + r.name + '</b><br>项目总数: ' + r.count +
+    '<br>开发中/规划: ' + r.active + '<br>完工: ' + r.done +
+    '<br>加权开发热度: ' + r.score);
+  heatLayer.addLayer(c);
+});
+
+var heatOn = false;
+function toggleHeat() {
+  heatOn = !heatOn;
+  var btn = document.getElementById('heatBtn');
+  if (heatOn) {
+    map.removeLayer(pinLayer);
+    heatLayer.addTo(map);
+    btn.classList.add('on');
+    btn.textContent = '返回点阵';
+  } else {
+    map.removeLayer(heatLayer);
+    pinLayer.addTo(map);
+    btn.classList.remove('on');
+    btn.textContent = '区域热度';
+  }
+  renderLegend();
+  renderHint();
+}
+
 // 缩放提示
+function renderHint() {
+  var d = document.getElementById('zoomhint');
+  if (d) d.innerHTML = heatOn ? '滚轮放大 · 悬停看区域明细' : '🔍 滚轮放大 · 点越大';
+}
 var hint = L.control({ position: 'bottomright' });
 hint.onAdd = function() { var d = L.DomUtil.create('div'); d.id = 'zoomhint';
   d.innerHTML = '🔍 滚轮放大 · 点越大'; return d; };
 hint.addTo(map);
-// 图例（状态色 + 新闻）
+
+// 图例：随模式切换内容
+function renderLegend() {
+  var d = document.getElementById('legend');
+  if (!d) return;
+  if (heatOn) {
+    d.innerHTML = '<div style="font-weight:700;margin-bottom:5px">区域开发热度</div>' +
+      '<div class="heat-row"><span class="heat-sw" style="background:#A32D2D"></span>高 · 15 以上</div>' +
+      '<div class="heat-row"><span class="heat-sw" style="background:#D85A30"></span>8 – 15</div>' +
+      '<div class="heat-row"><span class="heat-sw" style="background:#EF9F27"></span>4 – 8</div>' +
+      '<div class="heat-row"><span class="heat-sw" style="background:#5DCAA5"></span>2 – 4</div>' +
+      '<div class="heat-row"><span class="heat-sw" style="background:#85B7EB"></span>低 · 2 以下</div>' +
+      '<div class="heat-note">圆大小 = 项目数<br>颜色 = 开发热度（完工权重较低）</div>';
+  } else {
+    d.innerHTML = '<div class="row"><span class="dot d-done"></span>完工</div>' +
+      '<div class="row"><span class="dot d-undone"></span>未完工</div>';
+  }
+}
 var legend = L.control({ position: 'bottomleft' });
-legend.onAdd = function() {
-  var d = L.DomUtil.create('div'); d.id = 'legend';
-  d.innerHTML = '<div class="row"><span class="dot d-done"></span>完工</div>' +
-    '<div class="row"><span class="dot d-undone"></span>未完工</div>';
-  return d;
-};
+legend.onAdd = function() { var d = L.DomUtil.create('div'); d.id = 'legend'; return d; };
 legend.addTo(map);
+renderLegend();
 </script>
 __NAV_JS__
 </body>
 </html>
-'''.replace('__DATA__', inline).replace('__NEWS__', news_inline).replace('__CENTER__', '%s, %s' % (center[0], center[1])).replace('__ZOOM__', str(zoom)).replace('__COUNT__', str(len(projects))).replace('__BOUNDS__', bounds).replace('__INDEXABLE_PROJECTS__', indexable_projects).replace('__THEME_TOKENS__', _theme.TOKENS).replace('__RESKIN__', _theme.RESKIN_MAP).replace('__NAV_JS__', _theme.NAV_JS).replace('__NAV__', _theme.nav_html('大誠 · 東京不動產情報地図', '項目数: ' + str(len(projects)) + ' ｜ 国土地理院地図')).replace('</head>', _an.snippet() + '</head>')
+'''.replace('__DATA__', inline).replace('__REGIONS__', regions_inline).replace('__NEWS__', news_inline).replace('__CENTER__', '%s, %s' % (center[0], center[1])).replace('__ZOOM__', str(zoom)).replace('__COUNT__', str(len(projects))).replace('__BOUNDS__', bounds).replace('__INDEXABLE_PROJECTS__', indexable_projects).replace('__THEME_TOKENS__', _theme.TOKENS).replace('__RESKIN__', _theme.RESKIN_MAP).replace('__NAV_JS__', _theme.NAV_JS).replace('__NAV__', _theme.nav_html('大誠 · 東京不動產情報地図', '項目数: ' + str(len(projects)) + ' ｜ 国土地理院地図').replace(
+    '<button type="button" class="pill-btn" id="themeBtn"',
+    '<button type="button" class="pill-btn" id="heatBtn" onclick="toggleHeat()">区域热度</button><button type="button" class="pill-btn" id="themeBtn"')).replace('</head>', _an.snippet() + '</head>')
 
 
 def main():
