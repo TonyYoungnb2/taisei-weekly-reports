@@ -6738,6 +6738,40 @@
    "start_year": null,
    "window_status": "active",
    "area_ha": 0.6466
+  },
+  {
+   "id": "P241",
+   "name": "(仮称)八重洲二丁目南地区計画",
+   "aliases": [
+    "八重洲オフィスタワープロジェクト",
+    "八重洲二丁目南特定街区",
+    "八重洲二丁目南地区",
+    "八重洲富士屋ホテル跡地計画"
+   ],
+   "developer": "住友不動産",
+   "category": "综合开发",
+   "status": "规划",
+   "prefecture": "東京都",
+   "city": "中央区",
+   "district": "八重洲二丁目",
+   "address": "東京都中央区八重洲二丁目8番の一部、9番（鍛冶橋交差点）",
+   "latitude": 35.676781,
+   "longitude": 139.767639,
+   "first_seen": "2026-12-01",
+   "last_updated": "2026-12-01",
+   "news_count": 0,
+   "verified": false,
+   "source_url": "https://bluestyle.livedoor.biz/archives/52605123.html",
+   "source_name": "超高層マンション・超高層ビル 2026-11-29「高さ200m『(仮称)八重洲二丁目南地区計画』建築計画のお知らせ設置！ホテルも入る住友不動産によるオフィスビル」（出典：内閣府 国家戦略特区 第25回東京都都市再生分科会資料）",
+   "completion_year": 2031,
+   "start_year": 2027,
+   "window_status": "active",
+   "area_ha": 0.88307,
+   "needs_review": {
+    "maybe_same_as": "P009",
+    "candidate_name": "八重洲二丁目中地区第一種市街地再開発事業",
+    "score": 0.706
+   }
   }
  ]
 }
