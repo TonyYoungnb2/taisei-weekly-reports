@@ -362,7 +362,10 @@ html.lang-cn .lang-cn { display: inline; }
   letter-spacing: 11px; text-indent: 11px; line-height: 1;
   background: linear-gradient(100deg, var(--accent-deep), var(--accent), var(--accent-2));
   -webkit-background-clip: text; background-clip: text; color: transparent;
+  text-decoration: none; cursor: pointer; display: inline-block; transition: opacity .15s;
 }
+.header .logo-text:hover { opacity: .78; }
+.header .logo-text:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 4px; }
 .header h1 {
   font-size: 1.12em; font-weight: 700; letter-spacing: 5px; color: var(--ink);
   margin-top: 20px; line-height: 1.6;
@@ -999,7 +1002,7 @@ def build_report_html(dt=None):
     </div>
   </div>
   <div class="logo-wrap">
-    <span class="logo-text">TAISEI</span>
+    <a href="../../index.html" class="logo-text" title="返回主页">TAISEI</a>
     <div class="title-group">
       <h1><span class="lang-cn">{COMPANY_NAME_CN}专用不动产半月报</span><span class="lang-jp" data-jp="{COMPANY_NAME_JP}専用不動產半月報">{COMPANY_NAME_JP}専用不動產半月報</span></h1>
       <div class="subtitle"><span class="lang-cn">政策 · 市场 · 开发 · 趋势</span><span class="lang-jp" data-jp="政策 · 市場 · 開発 · トレンド">政策 · 市場 · 開発 · トレンド</span></div>

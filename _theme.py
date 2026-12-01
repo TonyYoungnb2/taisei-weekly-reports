@@ -38,8 +38,11 @@ html.theme-dark{
 .nav-row{ display:flex; align-items:center; gap:12px; padding:9px 18px; min-height:56px; }
 .nav-row.filters{ padding:0 18px 11px; flex-wrap:wrap; gap:8px; min-height:0; }
 .nav .brand{ display:flex; align-items:center; gap:12px; min-width:0; }
+.nav a.brand{ text-decoration:none; color:inherit; border-radius:6px; }
+.nav a.brand:hover .mark{ color:var(--accent); }
+.nav a.brand:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
 .nav .mark{ font-family:var(--sans); font-size:15px; font-weight:800; letter-spacing:5px;
-  color:var(--accent-deep); flex:0 0 auto; }
+  color:var(--accent-deep); flex:0 0 auto; transition:color .15s; }
 .nav .titles{ min-width:0; }
 .nav h1{ font-size:16px; font-weight:800; color:var(--ink); margin:0; line-height:1.25;
   white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -107,10 +110,10 @@ def nav_html(title, sub='', actions='', extra=''):
     return (
         '<header class="nav">'
         '<div class="nav-row">'
-        '<div class="brand">'
+        '<a class="brand" href="index.html" title="返回主页">'
         '<span class="mark">TAISEI</span>'
         '<span class="titles"><h1>%s</h1>%s</span>'
-        '</div>'
+        '</a>'
         '<div class="actions">%s'
         '<a class="pill-btn" href="index.html">返回主页</a>'
         '<button type="button" class="pill-btn" id="themeBtn" onclick="toggleTheme()">暗色</button>'

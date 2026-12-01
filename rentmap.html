@@ -33,8 +33,11 @@ html.theme-dark{
 .nav-row{ display:flex; align-items:center; gap:12px; padding:9px 18px; min-height:56px; }
 .nav-row.filters{ padding:0 18px 11px; flex-wrap:wrap; gap:8px; min-height:0; }
 .nav .brand{ display:flex; align-items:center; gap:12px; min-width:0; }
+.nav a.brand{ text-decoration:none; color:inherit; border-radius:6px; }
+.nav a.brand:hover .mark{ color:var(--accent); }
+.nav a.brand:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
 .nav .mark{ font-family:var(--sans); font-size:15px; font-weight:800; letter-spacing:5px;
-  color:var(--accent-deep); flex:0 0 auto; }
+  color:var(--accent-deep); flex:0 0 auto; transition:color .15s; }
 .nav .titles{ min-width:0; }
 .nav h1{ font-size:16px; font-weight:800; color:var(--ink); margin:0; line-height:1.25;
   white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -297,7 +300,7 @@ html.theme-dark .leaflet-container{ background:#0b1a2e; }
 </style>
 </head>
 <body>
-<header class="nav"><div class="nav-row"><div class="brand"><span class="mark">TAISEI</span><span class="titles"><h1>大誠 · 一都三県 賃貸相場マップ</h1><span class="sub">メイン指標: e-Stat 2023（月額賃料 中央値）｜月次: 東京カンテイ 2026年9月（分譲マンション・円/㎡）</span></span></div><div class="actions"><button id="btnList" class="pill-btn on" onclick="toggleList()">一覧<span class="cnt" id="listCnt"></span></button><a class="pill-btn" href="index.html">返回主页</a><button type="button" class="pill-btn" id="themeBtn" onclick="toggleTheme()">暗色</button></div></div><div class="nav-row filters"><div id="pfilt"><button data-p="0" class="on" onclick="setPref(0)">全国 (194市区)</button><button data-p="13" onclick="setPref(13)">東京都</button><button data-p="14" onclick="setPref(14)">神奈川</button><button data-p="11" onclick="setPref(11)">埼玉</button><button data-p="12" onclick="setPref(12)">千葉</button></div></div></header><div id="map"></div>
+<header class="nav"><div class="nav-row"><a class="brand" href="index.html" title="返回主页"><span class="mark">TAISEI</span><span class="titles"><h1>大誠 · 一都三県 賃貸相場マップ</h1><span class="sub">メイン指標: e-Stat 2023（月額賃料 中央値）｜月次: 東京カンテイ 2026年9月（分譲マンション・円/㎡）</span></span></a><div class="actions"><button id="btnList" class="pill-btn on" onclick="toggleList()">一覧<span class="cnt" id="listCnt"></span></button><a class="pill-btn" href="index.html">返回主页</a><button type="button" class="pill-btn" id="themeBtn" onclick="toggleTheme()">暗色</button></div></div><div class="nav-row filters"><div id="pfilt"><button data-p="0" class="on" onclick="setPref(0)">全国 (194市区)</button><button data-p="13" onclick="setPref(13)">東京都</button><button data-p="14" onclick="setPref(14)">神奈川</button><button data-p="11" onclick="setPref(11)">埼玉</button><button data-p="12" onclick="setPref(12)">千葉</button></div></div></header><div id="map"></div>
 <div id="legend">
   <div class="lt" onclick="toggleLegend()">家賃帯（月額中央値・5分位）<span class="caret">▾</span></div>
   <div id="legendTiers"></div>

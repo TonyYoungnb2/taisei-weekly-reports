@@ -34,8 +34,11 @@ html.theme-dark{
 .nav-row{ display:flex; align-items:center; gap:12px; padding:9px 18px; min-height:56px; }
 .nav-row.filters{ padding:0 18px 11px; flex-wrap:wrap; gap:8px; min-height:0; }
 .nav .brand{ display:flex; align-items:center; gap:12px; min-width:0; }
+.nav a.brand{ text-decoration:none; color:inherit; border-radius:6px; }
+.nav a.brand:hover .mark{ color:var(--accent); }
+.nav a.brand:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
 .nav .mark{ font-family:var(--sans); font-size:15px; font-weight:800; letter-spacing:5px;
-  color:var(--accent-deep); flex:0 0 auto; }
+  color:var(--accent-deep); flex:0 0 auto; transition:color .15s; }
 .nav .titles{ min-width:0; }
 .nav h1{ font-size:16px; font-weight:800; color:var(--ink); margin:0; line-height:1.25;
   white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -260,7 +263,7 @@ html.theme-dark .sheet .close{ background:#17334f; color:var(--accent-deep); }
 </style>
 </head>
 <body>
-<header class="nav"><div class="nav-row"><div class="brand"><span class="mark">TAISEI</span><span class="titles"><h1>大誠 · 不動産プロジェクト</h1><span class="sub">在開発・計画中の不動産プロジェクト一覧 <span id="count"></span></span></span></div><div class="actions"><a class="pill-btn" href="rentmap.html">賃貸相場</a><button id="btnList" class="pill-btn on" onclick="setView('list')">列表</button><button id="btnMap" class="pill-btn" onclick="setView('map')">地図</button><button id="filterBtn" class="pill-btn only-mobile" onclick="toggleFilters()">筛选</button><a class="pill-btn" href="index.html">返回主页</a><button type="button" class="pill-btn" id="themeBtn" onclick="toggleTheme()">暗色</button></div></div></header>
+<header class="nav"><div class="nav-row"><a class="brand" href="index.html" title="返回主页"><span class="mark">TAISEI</span><span class="titles"><h1>大誠 · 不動産プロジェクト</h1><span class="sub">在開発・計画中の不動産プロジェクト一覧 <span id="count"></span></span></span></a><div class="actions"><a class="pill-btn" href="rentmap.html">賃貸相場</a><button id="btnList" class="pill-btn on" onclick="setView('list')">列表</button><button id="btnMap" class="pill-btn" onclick="setView('map')">地図</button><button id="filterBtn" class="pill-btn only-mobile" onclick="toggleFilters()">筛选</button><a class="pill-btn" href="index.html">返回主页</a><button type="button" class="pill-btn" id="themeBtn" onclick="toggleTheme()">暗色</button></div></div></header>
 <div id="filters">
   <input id="search" placeholder="検索：プロジェクト名・企業・地区…">
   <span id="catChips" class="chip-row"></span>
