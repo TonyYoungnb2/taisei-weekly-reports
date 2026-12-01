@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-11-24",
+ "updated_at": "2026-12-01",
  "projects": [
   {
    "id": "P001",
@@ -6675,6 +6675,69 @@
     "candidate_name": "西新宿六丁目16番地区 第一種市街地再開発事業",
     "score": 0.5
    }
+  },
+  {
+   "id": "P239",
+   "name": "大塚駅南口地区第一種市街地再開発事業",
+   "aliases": [
+    "大塚駅南口地区市街地再開発事業",
+    "大塚駅南口再開発",
+    "大塚駅南口地区第一種市街地再開発",
+    "大塚駅南口地区再開発準備組合"
+   ],
+   "developer": "大塚駅南口地区再開発準備組合（事業協力者：東京建物・住友不動産）",
+   "category": "综合开发",
+   "status": "规划",
+   "prefecture": "東京都",
+   "city": "豊島区",
+   "district": "南大塚三丁目",
+   "address": "東京都豊島区南大塚三丁目（JR大塚駅南口前）",
+   "latitude": 35.729118,
+   "longitude": 139.727066,
+   "first_seen": "2026-12-01",
+   "last_updated": "2026-12-01",
+   "news_count": 0,
+   "verified": false,
+   "source_url": "https://www.decn.co.jp/?p=189902",
+   "source_name": "日刊建設工業新聞 2026年11月27日 4面「東京・豊島区／大塚駅南口再開発を都計決定／ビルは延べ6・2万平米想定」（都市計画決定告示：豊島区 2026-11-13）",
+   "completion_year": 2032,
+   "start_year": 2029,
+   "window_status": "active",
+   "area_ha": 0.4465,
+   "needs_review": {
+    "maybe_same_as": "P194",
+    "candidate_name": "立石駅南口東地区市街地再開発事業",
+    "score": 0.545
+   }
+  },
+  {
+   "id": "P240",
+   "name": "プライム墨田本所 ザ・タワー（本所一丁目特定街区）",
+   "aliases": [
+    "プライム墨田本所ザ・タワー",
+    "本所一丁目特定街区",
+    "(仮称)墨田区本所1丁目計画",
+    "ライオン本社ビル跡地タワーマンション"
+   ],
+   "developer": "京浜急行電鉄・東京建物・東武鉄道・日鉄興和不動産・総合地所",
+   "category": "住宅",
+   "status": "规划",
+   "prefecture": "東京都",
+   "city": "墨田区",
+   "district": "本所一丁目",
+   "address": "東京都墨田区本所一丁目（旧ライオン本社ビル跡地）",
+   "latitude": 35.703739,
+   "longitude": 139.797272,
+   "first_seen": "2026-12-01",
+   "last_updated": "2026-12-01",
+   "news_count": 0,
+   "verified": false,
+   "source_url": "https://www.re-port.net/article/news/0000083483/",
+   "source_name": "R.E.port 不動産ニュース 2026-11-27「隅田川沿いのM名称『プライム墨田本所 ザ・タワー』に」（京浜急行電鉄ほか5社発表）",
+   "completion_year": 2029,
+   "start_year": null,
+   "window_status": "active",
+   "area_ha": 0.6466
   }
  ]
 }
