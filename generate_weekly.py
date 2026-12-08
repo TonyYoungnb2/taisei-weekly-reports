@@ -353,6 +353,13 @@ html.lang-cn .lang-cn { display: inline; }
   padding: 5px 14px; border-radius: 999px; transition: background .15s, color .15s;
 }
 .theme-btn:hover { background: #d9e8fb; color: var(--accent-deep); }
+.quick-link {
+  display: inline-flex; align-items: center; background: var(--accent); border: 1px solid var(--accent);
+  color: #fff; font-family: var(--sans); font-size: 12px; font-weight: 800; letter-spacing: .5px;
+  padding: 5px 14px; border-radius: 999px; text-decoration: none; white-space: nowrap;
+  transition: background .15s, border-color .15s, transform .15s;
+}
+.quick-link:hover { background: var(--accent-deep); border-color: var(--accent-deep); color: #fff; transform: translateY(-1px); }
 .header .logo-wrap {
   display: flex; flex-direction: column; align-items: center; text-align: center;
   max-width: 1000px; margin: 0 auto; padding: 48px 24px 42px; position: relative; z-index: 1;
@@ -706,6 +713,8 @@ html.theme-dark .header .date-range { background: #17334f; color: var(--accent-d
 html.theme-dark .lang-switch .seg { background: #17334f; }
 html.theme-dark .lang-switch .seg button { color: var(--ink-3); }
 html.theme-dark .theme-btn { background: #17334f; color: var(--accent-deep); border: 1px solid #25507a; }
+html.theme-dark .quick-link { background: var(--accent); border-color: var(--accent-2); color: #04121f; }
+html.theme-dark .quick-link:hover { background: var(--accent-deep); border-color: var(--accent-deep); color: #04121f; }
 
 /* 卡片体系 */
 html.theme-dark .card,
@@ -1002,6 +1011,7 @@ def build_report_html(dt=None):
   <div class="topbar">
     <a href="../../index.html" class="home-btn">返回主页</a>
     <div class="topbar-right">
+      <a class="quick-link" href="https://daisei.pages.dev/" target="_blank" rel="noopener" title="房源对比卡"><span class="lang-cn">房源对比卡</span><span class="lang-jp">物件比較カード</span></a>
       <button type="button" class="theme-btn" id="themeBtn" onclick="toggleTheme()"><span class="lang-cn">暗色</span><span class="lang-jp">ダーク</span></button>
       <div class="lang-switch" id="langSwitch">
         <div class="seg">
@@ -1429,6 +1439,13 @@ html.lang-cn .lang-cn { display: inline; }
   transition: background .15s, color .15s, border-color .15s;
 }
 .theme-btn:hover { background: #e2ecfa; color: var(--accent-deep); border-color: var(--accent-2); }
+.quick-link {
+  display: inline-flex; align-items: center; background: var(--accent); border: 1px solid var(--accent);
+  color: #fff; font-family: inherit; font-size: 12px; font-weight: 800; letter-spacing: .5px;
+  padding: 5px 14px; border-radius: 999px; text-decoration: none; white-space: nowrap;
+  transition: background .15s, border-color .15s, transform .15s;
+}
+.quick-link:hover { background: var(--accent-deep); border-color: var(--accent-deep); color: #fff; transform: translateY(-1px); }
 
 /* ===== 报头 ===== */
 .masthead {
@@ -1588,6 +1605,8 @@ html.theme-dark .lang-switch { border-color: var(--rule-2); background: #17334f;
 html.theme-dark .lang-btn { color: var(--ink-3); }
 html.theme-dark .lang-btn.active { background: var(--accent); color: #04121f; }
 html.theme-dark .theme-btn { background: #17334f; color: var(--accent-deep); border: 1px solid #25507a; }
+html.theme-dark .quick-link { background: var(--accent); border-color: var(--accent-2); color: #04121f; }
+html.theme-dark .quick-link:hover { background: var(--accent-deep); border-color: var(--accent-deep); color: #04121f; }
 html.theme-dark .masthead { background: #0b1e35; border-bottom-color: var(--rule); }
 html.theme-dark .masthead::before { opacity: .55; }
 
@@ -1790,6 +1809,7 @@ function toggleMore(){
     <span class="co">大誠有限会社 · <span class="lang-cn">大诚不动产情报</span><span class="lang-jp">大誠不動産情報</span></span>
   </a>
   <div class="topbar-right">
+    <a class="quick-link" href="https://daisei.pages.dev/" target="_blank" rel="noopener" title="房源对比卡"><span class="lang-cn">房源对比卡</span><span class="lang-jp">物件比較カード</span></a>
     <button type="button" class="theme-btn" id="themeBtn" onclick="toggleTheme()"><span class="lang-cn">暗色</span><span class="lang-jp">ダーク</span></button>
     <div class="lang-switch" id="langSwitch">
       <button type="button" class="lang-btn" data-lang="cn" onclick="setLang('cn')">中文</button>

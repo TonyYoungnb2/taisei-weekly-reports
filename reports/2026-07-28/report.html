@@ -58,6 +58,10 @@
     transition: background .15s;
   }
   .home-btn:hover { background: rgba(255,255,255,.30); }
+.quick-link-old{position:absolute;top:14px;left:130px;z-index:2;display:inline-flex;align-items:center;background:rgba(255,255,255,.16);color:#fff;text-decoration:none;font-size:13px;font-weight:700;padding:7px 14px;border-radius:20px;border:1px solid rgba(255,255,255,.35);transition:background .15s}
+.quick-link-old:hover{background:rgba(255,255,255,.30)}
+@media(max-width:640px){.quick-link-old{top:10px;left:100px;font-size:12px;padding:6px 11px}}
+
   @media (max-width: 600px) {
     .home-btn { top: 10px; left: 10px; font-size: 12px; padding: 6px 11px; }
   }
@@ -458,7 +462,8 @@
 
 <div class="header">
   <a href="../../index.html" class="home-btn">🏠 返回主页</a>
-  <div class="lang-switch" id="langSwitch">
+  <a class="quick-link-old" href="https://daisei.pages.dev/" target="_blank" rel="noopener" title="房源对比卡"><span class="lang-cn">房源对比卡</span><span class="lang-jp">物件比較カード</span></a>
+<div class="lang-switch" id="langSwitch">
     <div class="seg">
       <button type="button" data-lang="cn" class="active">中文</button>
       <button type="button" data-lang="jp">日本語</button>
