@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="lang-cn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>指数监测仪表盘 · 2027 监测仪表盘：每月看这 10 个数 · 大誠有限会社</title>
+<meta name="description" content="大誠有限会社不动产指数监测仪表盘：政策利率、10年国债、房贷利率、都心6区中古挂牌价、库存、倒闭、法拍与汇率，10 个指标的近一年走势与警戒线。">
+<style>:root {
+  --paper: #f4f8fe;
+  --surface: #ffffff;
+  --ink: #0c1d33;
+  --ink-2: #2a4160;
+  --ink-3: #526a86;
+  --ink-4: #7d90a8;
+  --rule: #dde8f6;
+  --rule-2: #bcd2ea;
+  --line: var(--rule);
+  --line-2: var(--rule-2);
+  --accent: #1668dc;
+  --accent-2: #3b8ef0;
+  --accent-deep: #0d4ea8;
+  --serif: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --r: 18px; --r-sm: 12px;
+  --shadow: 0 2px 6px rgba(13,78,168,.05), 0 14px 34px rgba(13,78,168,.08);
+  --shadow-sm: 0 1px 3px rgba(13,78,168,.05), 0 6px 16px rgba(13,78,168,.05);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  font-family: var(--sans); background: var(--paper); color: var(--ink);
+  font-size: 16px; line-height: 1.78; font-weight: 500; counter-reset: hsec;
+  -webkit-font-smoothing: subpixel-antialiased; text-rendering: optimizeLegibility;
+}
+::selection { background: var(--accent); color: #fff; }
+a { color: inherit; }
+html.lang-jp .lang-cn { display: none; }
+html.lang-cn .lang-jp { display: none; }
+html.lang-jp .lang-jp { display: inline; }
+html.lang-cn .lang-cn { display: inline; }
+
+/* ===== 顶栏 ===== */
+.topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 11px 24px; background: var(--surface); border-bottom: 1px solid var(--rule);
+}
+.brand { display: flex; align-items: baseline; gap: 12px; text-decoration: none; color: var(--ink-2); min-width: 0; }
+.brand .mark { font-size: 16px; font-weight: 800; letter-spacing: 5px; color: var(--accent-deep); }
+.brand .co { font-size: 11px; letter-spacing: 2px; color: var(--ink-4); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lang-switch { flex: 0 0 auto; display: flex; align-items: center; gap: 4px;
+  border: 1px solid var(--line-2); background: #eef4fd; border-radius: 999px; padding: 3px; }
+.lang-btn { background: transparent; border: 0; cursor: pointer; font-family: inherit;
+  font-size: 12px; font-weight: 800; color: var(--ink-3); padding: 5px 14px; border-radius: 999px;
+  transition: background .15s, color .15s; }
+.lang-btn.active { background: var(--accent); color: #fff; }
+.topbar-right { display: flex; align-items: center; gap: 10px; }
+.theme-btn {
+  background: #eef4fd; border: 1px solid var(--line-2); cursor: pointer; font-family: inherit;
+  font-size: 12px; font-weight: 800; color: var(--ink-3); padding: 5px 14px; border-radius: 999px;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.theme-btn:hover { background: #e2ecfa; color: var(--accent-deep); border-color: var(--accent-2); }
+.quick-link {
+  display: inline-flex; align-items: center; background: var(--accent); border: 1px solid var(--accent);
+  color: #fff; font-family: inherit; font-size: 12px; font-weight: 800; letter-spacing: .5px;
+  padding: 5px 14px; border-radius: 999px; text-decoration: none; white-space: nowrap;
+  transition: background .15s, border-color .15s, transform .15s;
+}
+.quick-link:hover { background: var(--accent-deep); border-color: var(--accent-deep); color: #fff; transform: translateY(-1px); }
+
+/* ===== 报头 ===== */
+.masthead {
+  padding: 54px 22px 44px; text-align: center; background: var(--surface);
+  position: relative; overflow: hidden; border-bottom: 1px solid var(--rule);
+}
+.masthead::before {
+  content: ''; position: absolute; top: -160px; left: 50%; transform: translateX(-50%);
+  width: 620px; height: 380px; border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(59,142,240,.18), rgba(59,142,240,0) 70%);
+}
+.masthead-in { max-width: 780px; margin: 0 auto; position: relative; }
+.kicker { font-size: 11px; font-weight: 800; letter-spacing: 4px; text-transform: uppercase; color: var(--accent); margin-bottom: 18px; }
+.masthead h1 { font-size: clamp(30px, 6vw, 48px); line-height: 1.22; font-weight: 800;
+  background: linear-gradient(100deg, var(--accent-deep), var(--accent), var(--accent-2));
+  -webkit-background-clip: text; background-clip: text; color: transparent; }
+.masthead h1 .thin { color: var(--ink-4); font-weight: 600;
+  -webkit-text-fill-color: var(--ink-4); }
+.titlerule { width: 52px; height: 5px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 999px; margin: 24px auto 0; }
+.lede { margin: 20px auto 0; max-width: 620px; font-size: 15px; color: var(--ink-2); line-height: 2; }
+.masthead-meta { margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 14px; font-size: 12px; color: var(--ink-4); }
+.masthead-meta .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--rule-2); flex: 0 0 auto; }
+
+/* ===== 搜索条 ===== */
+.searchstrip { background: var(--surface); border-bottom: 1px solid var(--rule); }
+.searchstrip-in { max-width: 1000px; margin: 0 auto; padding: 13px 22px;
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.searchstrip-label { font-size: 11px; font-weight: 800; letter-spacing: 3px; color: var(--ink-4); text-transform: uppercase; white-space: nowrap; }
+.pf-wrap { flex: 1 1 260px; min-width: 0; }
+
+/* ===== 版面 ===== */
+.wrap { max-width: 1000px; margin: 0 auto; padding: 0 22px 52px; }
+.sec { margin-top: 44px; }
+.sec-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+.sec-no { display: none; }
+.sec-title { font-size: 19px; font-weight: 800; color: var(--ink); line-height: 1.3; }
+.sec-en { margin-left: auto; font-size: 10px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: var(--ink-4); }
+.sec-note { font-size: 12px; color: var(--ink-4); }
+
+/* ===== 功能卡 ===== */
+.fx-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.fx { position: relative; display: flex; flex-direction: column; gap: 9px; min-width: 0;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+  padding: 22px 20px 20px; text-decoration: none; box-shadow: var(--shadow-sm);
+  transition: box-shadow .16s, transform .16s, border-color .16s; }
+.fx:hover { box-shadow: var(--shadow); transform: translateY(-3px); border-color: var(--accent-2); }
+.fx-no { font-size: 12px; font-weight: 800; color: #fff; background: linear-gradient(150deg, var(--accent-2), var(--accent));
+  width: 26px; height: 26px; border-radius: 9px; display: flex; align-items: center; justify-content: center; }
+.fx-arrow { position: absolute; top: 22px; right: 18px; color: var(--accent); font-weight: 800; opacity: .5; }
+.fx-title { font-size: 15px; font-weight: 800; color: var(--ink); line-height: 1.4; }
+.fx-title .fx-en { display: block; font-style: normal; font-size: 9.5px; font-weight: 800;
+  letter-spacing: 2px; text-transform: uppercase; color: var(--ink-4); margin-top: 4px; }
+.fx-desc { font-size: 13px; font-weight: 500; color: var(--ink-2); line-height: 1.75; }
+.fx-stat { margin-top: auto; font-size: 12px; font-weight: 800; color: var(--accent-deep); }
+
+/* ===== 最新一期 ===== */
+.featured { display: flex; align-items: stretch; gap: 22px; min-width: 0;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 24px;
+  padding: 28px 30px; text-decoration: none; box-shadow: var(--shadow);
+  transition: box-shadow .16s, transform .16s; }
+.featured:hover { box-shadow: 0 20px 48px rgba(13,78,168,.16); transform: translateY(-2px); }
+.featured-left { flex: 1 1 auto; min-width: 0; }
+.featured-tag { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: 2px;
+  color: #fff; background: linear-gradient(100deg, var(--accent), var(--accent-2)); border-radius: 999px; padding: 4px 13px; }
+.featured-title { font-size: 25px; font-weight: 800; color: var(--ink); line-height: 1.3; margin-top: 12px; }
+.featured-date { font-size: 12px; font-weight: 700; color: var(--ink-4); margin-top: 8px; letter-spacing: 1px; }
+.featured-desc { font-size: 13.5px; color: var(--ink-2); line-height: 1.85; margin-top: 12px; }
+.featured-cta { display: inline-block; margin-top: 16px; font-size: 12px; font-weight: 800;
+  letter-spacing: 1px; color: #fff; background: linear-gradient(100deg, var(--accent-deep), var(--accent-2));
+  border-radius: 999px; padding: 11px 24px; }
+.featured-right { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; }
+.featured-right .ring {
+  width: 88px; height: 88px; border-radius: 50%;
+  background: conic-gradient(from 210deg, var(--accent-deep), var(--accent-2), var(--accent-deep));
+  color: #fff; display: flex; align-items: center; justify-content: center;
+  font-size: 20px; font-weight: 800; box-shadow: 0 14px 30px rgba(22,104,220,.28);
+}
+.featured-right .ring em { font-style: normal; font-size: 15px; }
+.featured-right .ring span { font-size: 24px; }
+
+/* ===== 往期 ===== */
+.report-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.report-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+  box-shadow: var(--shadow-sm); transition: box-shadow .16s, transform .16s, border-color .16s; }
+.report-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); border-color: var(--accent-2); }
+.card-link { display: block; padding: 18px 18px 16px; text-decoration: none; }
+.card-badge { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: 1px;
+  color: #fff; background: linear-gradient(100deg, var(--accent), var(--accent-2)); border-radius: 999px; padding: 3px 11px; margin-bottom: 9px; }
+.card-date { font-size: 11px; font-weight: 700; color: var(--ink-4); letter-spacing: 1px; }
+.card-title { font-size: 14.5px; font-weight: 800; color: var(--ink); line-height: 1.5; margin-top: 6px; }
+.card-meta { font-size: 11.5px; color: var(--ink-3); margin-top: 8px; }
+.card-arrow { font-size: 11.5px; font-weight: 800; color: var(--accent); margin-top: 12px; }
+.report-hidden { display: none; }
+.more-wrap { text-align: center; margin-top: 20px; }
+.more-btn { background: var(--surface); border: 1px solid var(--line-2); color: var(--accent-deep);
+  cursor: pointer; font-family: inherit; font-size: 12px; font-weight: 800; letter-spacing: 1px;
+  padding: 11px 24px; border-radius: 999px; transition: background .15s, border-color .15s; }
+.more-btn:hover { background: #eef4fd; border-color: var(--accent-2); }
+
+/* ===== 页脚 ===== */
+.footer { border-top: 1px solid var(--rule); margin-top: 44px; padding: 30px 22px 44px;
+  color: var(--ink-3); font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-align: center; }
+.footer-brand { color: var(--ink); font-weight: 800; text-decoration: none; }
+.footer .sig { margin-top: 8px; color: var(--ink-4); }
+
+@media (max-width: 900px) {
+  .fx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .report-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .featured { flex-direction: column; }
+  .featured-right { justify-content: flex-start; }
+}
+@media (max-width: 640px) {
+  .topbar { padding: 10px 14px; }
+  .brand .co { display: none; }
+  .masthead { padding: 38px 16px 32px; }
+  .kicker { font-size: 10px; letter-spacing: 3px; margin-bottom: 14px; }
+  .masthead h1 { font-size: 27px; }
+  .titlerule { margin-top: 18px; }
+  .lede { font-size: 13.5px; line-height: 1.9; margin-top: 16px; }
+  .masthead-meta { font-size: 11px; margin-top: 16px; }
+  .searchstrip-in { padding: 11px 14px; }
+  .wrap { padding: 0 14px 40px; }
+  .sec { margin-top: 32px; }
+  .sec-title { font-size: 17px; }
+  .fx-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .fx { padding: 18px 16px; border-radius: 16px; }
+  .report-grid { grid-template-columns: minmax(0, 1fr); }
+  .featured { padding: 20px 18px; border-radius: 18px; }
+  .featured-title { font-size: 21px; }
+  .featured-right .ring { width: 72px; height: 72px; }
+  .footer { padding: 26px 14px 36px; }
+}
+
+/* ===== 深色模式（html.theme-dark） ===== */
+html.theme-dark {
+  --paper: #08182c;
+  --surface: #102539;
+  --ink: #e9f1fb;
+  --ink-2: #b7c9df;
+  --ink-3: #8ba2bd;
+  --ink-4: #6f87a3;
+  --rule: #1d3a5c;
+  --rule-2: #2c4a70;
+  --accent: #5aa5f2;
+  --accent-2: #7cbbf7;
+  --accent-deep: #9ccdf9;
+  --shadow: 0 2px 6px rgba(0,0,0,.3), 0 16px 40px rgba(0,0,0,.38);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.28), 0 8px 22px rgba(0,0,0,.3);
+  color-scheme: dark;
+}
+html.theme-dark body { background: #08182c; }
+
+/* 顶栏 / 报头 */
+html.theme-dark .topbar { background: #0b1e35; border-bottom-color: var(--rule); }
+html.theme-dark .brand { color: var(--ink); }
+html.theme-dark .lang-switch { border-color: var(--rule-2); background: #17334f; }
+html.theme-dark .lang-btn { color: var(--ink-3); }
+html.theme-dark .lang-btn.active { background: var(--accent); color: #04121f; }
+html.theme-dark .theme-btn { background: #17334f; color: var(--accent-deep); border: 1px solid #25507a; }
+html.theme-dark .quick-link { background: var(--accent); border-color: var(--accent-2); color: #04121f; }
+html.theme-dark .quick-link:hover { background: var(--accent-deep); border-color: var(--accent-deep); color: #04121f; }
+html.theme-dark .masthead { background: #0b1e35; border-bottom-color: var(--rule); }
+html.theme-dark .masthead::before { opacity: .55; }
+
+/* 卡片体系 */
+html.theme-dark .fx,
+html.theme-dark .report-card { border-color: var(--line); }
+html.theme-dark .searchstrip { background: var(--surface); border-bottom-color: var(--rule); }
+html.theme-dark .featured { border-color: var(--line); }
+html.theme-dark .more-btn { border-color: var(--line-2); }
+html.theme-dark .more-btn:hover { background: #17334f; }
+html.theme-dark .footer { border-top-color: var(--rule); }
+
+/* ===== 指数监测仪表盘（indices.html / 主页入口） ===== */
+:root {
+  --st-safe: #0f8a5f; --st-safe-bg: #e6f5ee;
+  --st-watch: #b26a00; --st-watch-bg: #fdf1df;
+  --st-alert: #d13b30; --st-alert-bg: #fdebe9;
+  --idx-up: #d13b30; --idx-down: #0f8a5f;
+}
+html.theme-dark {
+  --st-safe: #3ecf9a; --st-safe-bg: rgba(62,207,154,.14);
+  --st-watch: #f0b24a; --st-watch-bg: rgba(240,178,74,.16);
+  --st-alert: #f2685e; --st-alert-bg: rgba(242,104,94,.16);
+  --idx-up: #f2685e; --idx-down: #3ecf9a;
+}
+.st-safe  { --st: var(--st-safe);  --st-bg: var(--st-safe-bg); }
+.st-watch { --st: var(--st-watch); --st-bg: var(--st-watch-bg); }
+.st-alert { --st: var(--st-alert); --st-bg: var(--st-alert-bg); }
+
+/* 主页入口卡片 */
+.idx-entry { display: flex; align-items: center; gap: 24px; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 26px 30px; text-decoration: none; box-shadow: var(--shadow); transition: box-shadow .16s, transform .16s, border-color .16s; }
+.idx-entry:hover { box-shadow: 0 20px 48px rgba(13,78,168,.16); transform: translateY(-2px); border-color: var(--accent-2); }
+html.theme-dark .idx-entry:hover { box-shadow: 0 20px 48px rgba(0,0,0,.42); }
+.idx-entry-left { flex: 1 1 auto; min-width: 0; }
+.idx-entry-kicker { font-size: 10px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); }
+.idx-entry-title { font-size: clamp(20px, 2.6vw, 24px); font-weight: 800; color: var(--ink); line-height: 1.35; margin-top: 10px; }
+.idx-entry-desc { font-size: 13.5px; color: var(--ink-2); line-height: 1.85; margin-top: 10px; max-width: 640px; }
+.idx-entry-meta { display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap; margin-top: 14px; }
+.idx-entry-n { font-size: 12px; font-weight: 800; color: var(--ink-3); }
+.idx-entry-cta { display: inline-block; margin-top: 16px; font-size: 12px; font-weight: 800; letter-spacing: 1px; color: #fff; background: linear-gradient(100deg, var(--accent-deep), var(--accent-2)); border-radius: 999px; padding: 11px 24px; }
+html.theme-dark .idx-entry-cta { color: #04121f; }
+.idx-entry-right { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.idx-ring { width: 104px; height: 104px; border-radius: 50%; background: conic-gradient(from 210deg, var(--accent-deep), var(--accent-2), var(--accent-deep)); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 14px 30px rgba(22,104,220,.28); line-height: 1.1; }
+.idx-ring-num { font-size: 34px; font-weight: 800; letter-spacing: -1px; }
+.idx-ring-lab { font-size: 11px; font-weight: 700; opacity: .92; }
+.idx-ring-sub { font-size: 10.5px; font-weight: 700; color: var(--ink-4); letter-spacing: .5px; }
+
+/* 独立页页头（复用主页 masthead，略收窄） */
+.idx-masthead { padding: 42px 22px 34px; }
+.idx-masthead h1 { font-size: clamp(26px, 5vw, 40px); }
+
+/* 状态图例 */
+.idx-hero { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px 22px; flex-wrap: wrap; margin-bottom: 16px; }
+.idx-hero-main { min-width: 0; flex: 1 1 420px; }
+.idx-kicker { font-size: 10px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); }
+.idx-title { font-size: clamp(20px, 3vw, 26px); font-weight: 800; color: var(--ink); line-height: 1.35; margin-top: 6px; letter-spacing: -.2px; }
+.idx-sub { font-size: 13px; color: var(--ink-2); line-height: 1.8; margin-top: 8px; max-width: 680px; }
+.idx-legend { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.idx-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; padding: 5px 12px; border-radius: 999px; white-space: nowrap; line-height: 1.2; color: var(--st, var(--ink-3)); background: var(--st-bg, var(--line)); }
+.idx-pill.safe { --st: var(--st-safe); --st-bg: var(--st-safe-bg); }
+.idx-pill.watch { --st: var(--st-watch); --st-bg: var(--st-watch-bg); }
+.idx-pill.alert { --st: var(--st-alert); --st-bg: var(--st-alert-bg); }
+.idx-pill::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+
+/* 汇总表 */
+.idx-table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow-sm); -webkit-overflow-scrolling: touch; }
+.idx-table { width: 100%; border-collapse: collapse; min-width: 620px; font-size: 13px; }
+.idx-table th { text-align: left; padding: 13px 16px 11px; font-size: 10.5px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: var(--ink-4); border-bottom: 2px solid var(--ink); white-space: nowrap; background: var(--surface); }
+.idx-table td { padding: 11px 16px; border-bottom: 1px solid var(--line); color: var(--ink-2); vertical-align: middle; line-height: 1.6; }
+.idx-table tbody tr:last-child td { border-bottom: 0; }
+.idx-table tbody tr { transition: background .12s; }
+.idx-table tbody tr:hover { background: #f3f8ff; }
+html.theme-dark .idx-table tbody tr:hover { background: #14304e; }
+.idx-td-rank { width: 38px; font-weight: 800; color: var(--ink-4); font-variant-numeric: tabular-nums; }
+.idx-td-name { font-weight: 700; color: var(--ink); min-width: 190px; }
+.idx-td-cur { font-weight: 800; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.idx-td-thr { white-space: nowrap; }
+.idx-td-src { color: var(--ink-3); white-space: nowrap; font-size: 12px; }
+.idx-st-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; background: var(--st, var(--accent)); }
+
+/* 趋势图卡片 */
+.idx-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
+.idx-card { position: relative; display: flex; flex-direction: column; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px 14px 20px; box-shadow: var(--shadow-sm); overflow: hidden; }
+.idx-card::before { content: ''; position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px; border-radius: 0 999px 999px 0; background: var(--st, var(--accent)); }
+.idx-card-head { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.idx-rank { flex: 0 0 auto; font-size: 11px; font-weight: 800; color: var(--ink-4); font-variant-numeric: tabular-nums; letter-spacing: .5px; }
+.idx-name { flex: 1 1 auto; min-width: 0; font-size: 13.5px; font-weight: 800; color: var(--ink); line-height: 1.4; }
+.idx-status { flex: 0 0 auto; font-size: 10px; font-weight: 800; letter-spacing: .5px; padding: 3px 9px; border-radius: 999px; color: var(--st); background: var(--st-bg); white-space: nowrap; }
+.idx-now { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+.idx-val { font-size: 25px; font-weight: 800; color: var(--ink); line-height: 1.15; letter-spacing: -.5px; font-variant-numeric: tabular-nums; }
+.idx-delta { font-size: 11.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.idx-delta.up { color: var(--idx-up); background: var(--st-alert-bg); }
+.idx-delta.down { color: var(--idx-down); background: var(--st-safe-bg); }
+.idx-delta.flat { color: var(--ink-3); background: var(--line); }
+.idx-chart-wrap { margin-top: 8px; }
+.idx-chart { display: block; width: 100%; height: auto; overflow: visible; }
+.idx-chart .idx-gridline { stroke: var(--line); stroke-width: 1; }
+.idx-chart .idx-thr-line { stroke: var(--st-alert); stroke-width: 1.2; stroke-dasharray: 4 4; opacity: .8; }
+.idx-chart .idx-thr-lab { fill: var(--st-alert); font-size: 8px; font-weight: 800; }
+.idx-chart .idx-area { fill: var(--accent); opacity: .10; }
+.idx-chart .idx-line { fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+.idx-chart .idx-hit { fill: transparent; cursor: crosshair; }
+.idx-chart .idx-dot-last { fill: var(--accent); stroke: var(--surface); stroke-width: 1.5; }
+.idx-axis { display: flex; justify-content: space-between; font-size: 10px; font-weight: 700; color: var(--ink-4); letter-spacing: .5px; margin-top: 2px; padding: 0 2px; }
+.idx-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 11px; font-weight: 700; color: var(--ink-3); line-height: 1.5; }
+.idx-card-foot .idx-gap { color: var(--st); font-weight: 800; }
+.idx-memo { margin-top: 8px; font-size: 12px; color: var(--ink-2); line-height: 1.7; }
+.idx-insight { margin-top: 16px; display: flex; align-items: flex-start; gap: 12px; background: #0e2740; color: #eaf2fb; border-radius: 16px; padding: 15px 18px; font-size: 13.5px; line-height: 1.8; }
+html.theme-dark .idx-insight { border: 1px solid #25507a; }
+.idx-insight-tag { flex: 0 0 auto; font-size: 11px; font-weight: 800; letter-spacing: 1px; color: #ffb86b; border: 1px solid rgba(255,184,107,.55); border-radius: 999px; padding: 2px 10px; margin-top: 2px; white-space: nowrap; }
+.idx-insight .lang-cn, .idx-insight .lang-jp { flex: 1 1 auto; min-width: 0; }
+.idx-note { margin-top: 10px; font-size: 11.5px; color: var(--ink-4); line-height: 1.7; }
+
+@media (max-width: 640px) {
+  .idx-page .topbar { flex-wrap: wrap; row-gap: 8px; padding: 10px 12px; }
+  .idx-page .topbar-right { margin-left: auto; gap: 6px; }
+  .idx-page .quick-link, .idx-page .theme-btn { padding: 5px 10px; }
+  .idx-page .lang-btn { padding: 5px 10px; }
+}
+@media (max-width: 420px) {
+  .idx-page .brand .mark { letter-spacing: 3px; font-size: 15px; }
+  .idx-page .quick-link, .idx-page .theme-btn, .idx-page .lang-btn { font-size: 11px; padding: 4px 8px; }
+}
+@media (max-width: 900px) {
+  .idx-entry { padding: 22px 22px; gap: 18px; }
+  .idx-ring { width: 88px; height: 88px; }
+  .idx-ring-num { font-size: 28px; }
+}
+@media (max-width: 760px) {
+  .idx-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .idx-entry { flex-direction: column; align-items: flex-start; padding: 20px 18px; border-radius: 18px; }
+  .idx-entry-right { flex-direction: row; align-items: center; gap: 12px; }
+  .idx-ring { width: 64px; height: 64px; }
+  .idx-ring-num { font-size: 22px; }
+  .idx-card { padding: 14px 14px 12px 16px; }
+  .idx-val { font-size: 22px; }
+  .idx-title { font-size: 19px; }
+  .idx-table th, .idx-table td { padding: 10px 12px; }
+  .idx-insight { padding: 13px 14px; font-size: 13px; }
+}
+</style>
+</head>
+<body class="idx-page" data-pagefind-body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="mark">TAISEI</span>
+    <span class="co">大誠有限会社 · <span class="lang-cn">大诚不动产情报</span><span class="lang-jp">大誠不動産情報</span></span>
+  </a>
+  <div class="topbar-right">
+    <a class="quick-link" href="index.html"><span class="lang-cn">返回主页</span><span class="lang-jp">ホームへ</span></a>
+    <button type="button" class="theme-btn" id="themeBtn" onclick="toggleTheme()"><span class="lang-cn">暗色</span><span class="lang-jp">ダーク</span></button>
+    <div class="lang-switch" id="langSwitch">
+      <button type="button" class="lang-btn" data-lang="cn" onclick="setLang('cn')">中文</button>
+      <button type="button" class="lang-btn" data-lang="jp" onclick="setLang('jp')">日本語</button>
+    </div>
+  </div>
+</header>
+
+<section class="masthead idx-masthead">
+  <div class="masthead-in">
+    <div class="kicker">Taisei Property Intelligence · 大誠有限会社</div>
+    <h1><span class="lang-cn">指数监测仪表盘</span><span class="lang-jp">指数モニタリング・ダッシュボード</span></h1>
+    <div class="titlerule"></div>
+    <p class="lede"><span class="lang-cn">政策利率、国债、房贷、地价、库存、倒闭、法拍与汇率——10 个核心指标的近一年走势与警戒线，每月例会第一页。</span><span class="lang-jp">政策金利・国債・住宅ローン・地価・在庫・倒産・競売・為替——10の主要指標の直近1年の推移と警戒線。毎月の定例会の1ページ目に。</span></p>
+    <div class="masthead-meta">
+      <span><span class="lang-cn">更新至 2026年12月</span><span class="lang-jp">更新 2026年12月</span></span>
+      <span class="dot"></span>
+      <span>10 <span class="lang-cn">个指标</span><span class="lang-jp">指標</span></span>
+      <span class="dot"></span>
+      <span>12 <span class="lang-cn">个月趋势</span><span class="lang-jp">か月推移</span></span>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="sec" id="indices">
+<div class="idx-hero">
+      <div class="idx-hero-main">
+        <div class="idx-kicker">MONTHLY WATCHLIST · 2027 · <span class="lang-cn">更新至 2026年12月</span><span class="lang-jp" data-jp="更新 2026年12月">更新 2026年12月</span></div>
+        <h2 class="idx-title"><span class="lang-cn">2027 监测仪表盘：每月看这 10 个数</span><span class="lang-jp" data-jp="2027 モニタリング・ダッシュボード：毎月見る10の数字">2027 モニタリング・ダッシュボード：毎月見る10の数字</span></h2>
+        <p class="idx-sub"><span class="lang-cn">10 个指标覆盖政策利率、国债、房贷、地价、库存、倒闭、法拍与汇率，每条给出近一年走势与警戒线。红 / 黄 / 绿表示当前相对警戒线的状态。</span><span class="lang-jp" data-jp="政策金利・国債・住宅ローン・地価・在庫・倒産・競売・為替の10指標について、直近1年の推移と警戒線を一覧化。赤・黄・緑は現在の状態を示します。">政策金利・国債・住宅ローン・地価・在庫・倒産・競売・為替の10指標について、直近1年の推移と警戒線を一覧化。赤・黄・緑は現在の状態を示します。</span></p>
+      </div>
+      <div class="idx-legend"><span class="idx-pill safe"><span class="lang-cn">安全 2</span><span class="lang-jp" data-jp="安全 2">安全 2</span></span><span class="idx-pill watch"><span class="lang-cn">关注 7</span><span class="lang-jp" data-jp="注意 7">注意 7</span></span><span class="idx-pill alert"><span class="lang-cn">警戒 1</span><span class="lang-jp" data-jp="警戒 1">警戒 1</span></span></div>
+    </div>
+
+    <div class="idx-table-wrap">
+      <table class="idx-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th><span class="lang-cn">指标</span><span class="lang-jp" data-jp="指標">指標</span></th>
+            <th><span class="lang-cn">当前</span><span class="lang-jp" data-jp="現在">現在</span></th>
+            <th><span class="lang-cn">警戒线（触发即复盘）</span><span class="lang-jp" data-jp="警戒線（達したら見直し）">警戒線（達したら見直し）</span></th>
+            <th><span class="lang-cn">出处</span><span class="lang-jp" data-jp="出所">出所</span></th>
+          </tr>
+        </thead>
+        <tbody>
+<tr class="st-watch">
+  <td class="idx-td-rank">01</td>
+  <td class="idx-td-name"><span class="idx-st-dot"></span><span class="lang-cn">日银政策利率</span><span class="lang-jp" data-jp="日銀政策金利">日銀政策金利</span></td>
+  <td class="idx-td-cur"><span class="lang-cn">1.5%</span><span class="lang-jp" data-jp="1.5%">1.5%</span></td>
+  <td class="idx-td-thr"><span class="lang-cn">2.0% 以上</span><span class="lang-jp" data-jp="2.0% 超">2.0% 超</span></td>
+  <td class="idx-td-src"><span class="lang-cn">日本银行</span><span class="lang-jp" data-jp="日本銀行">日本銀行</span></td>
+</tr>
+<tr class="st-watch">
+  <td class="idx-td-rank">02</td>
+  <td class="idx-td-name"><span class="idx-st-dot"></span><span class="lang-cn">10年国债利率</span><span class="lang-jp" data-jp="10年国債利回り">10年国債利回り</span></td>
+  <td class="idx-td-cur"><span class="lang-cn">2%台后半</span><span class="lang-jp" data-jp="2%台後半">2%台後半</span></td>
+  <td class="idx-td-thr"><span class="lang-cn">再度突破 3%</span><span class="lang-jp" data-jp="再び3%突破">再び3%突破</span></td>
+  <td class="idx-td-src"><span class="lang-cn">财务省</span><span class="lang-jp" data-jp="財務省">財務省</span></td>
+</tr>
+<tr class="st-safe">
+  <td class="idx-td-rank">03</td>
+  <td class="idx-td-name"><span class="idx-st-dot"></span><span class="lang-cn">大银行变动利率（最优惠）</span><span class="lang-jp" data-jp="大手銀行変動金利（最優遇）">大手銀行変動金利（最優遇）</span></td>
+  <td class="idx-td-cur"><span class="lang-cn">1.25–1.78%</span><span class="lang-jp" data-jp="1.25–1.78%">1.25–1.78%</span></td>
+  <td class="idx-td-thr"><span class="lang-cn">超过 2%</span><span class="lang-jp" data-jp="2% 超">2% 超</span></td>
+  <td class="idx-td-src"><span class="lang-cn">各行公布</span><span class="lang-jp" data-jp="各行発表">各行発表</span></td>
+</tr>
+<tr class="st-watch">
+  <td class="idx-td-rank">04</td>
+  <td class="idx-td-name"><span class="idx-st-dot"></span><span class="lang-cn">长期固定（21–35年）最低利率</span><span class="lang-jp" data-jp="長期固定（21–35年）最低金利">長期固定（21–35年）最低金利</span></td>
+  <td class="idx-td-cur"><span class="lang-cn">3.81%</span><span class="lang-jp" data-jp="3.81%">3.81%</span></td>
+  <td class="idx-td-thr"><span class="lang-cn">超过 4%</span><span class="lang-jp" data-jp="4% 超">4% 超</span></td>
+  <td class="idx-td-src"><span class="lang-cn">住宅金融支援机构</span><span class="lang-jp" data-jp="住宅金融支援機構">住宅金融支援機構</span></td>
+</tr>
+<tr class="st-watch">
+  <td class="idx-td-rank">05</td>
+  <td class="idx-td-name"><span class="idx-st-dot"></span><span class="lang-cn">都心6区中古挂牌价</span><span class="lang-jp" data-jp="都心6区中古マンション価格">都心6区中古マンション価格</span></td>
+  <td class="idx-td-cur"><span class="lang-cn">1.715亿</span><span class="lang-jp" data-jp="1.715億円">1.715億円</span></td>
+  <td class="idx-td-thr"><span class="lang-cn">同比 −5%</span><span class="lang-jp" data-jp="前年比 −5%">前年比 −5%</span></td>
+  <td class="idx-td-src"><span class="lang-cn">东京カンテイ</span><span class="lang-jp" data-jp="東京カンテイ">東京カンテイ</span></td>
+</tr>
+<tr class="st-watch">
+  <td class="idx-td-rank">06</td>
+  <td class="idx-td-name"><span class="idx-st-dot"></span><span class="lang-cn">首都圈中古成交单价同比</span><span class="lang-jp" data-jp="首都圏中古成約単価 前年比">首都圏中古成約単価 前年比</span></td>
+  <td class="idx-td-cur"><span class="lang-cn">−8.7%（11月）</span><span class="lang-jp" data-jp="−8.7%（11月）">−8.7%（11月）</span></td>
+  <td class="idx-td-thr"><span class="lang-cn">−10%</span><span class="lang-jp" data-jp="−10%">−10%</span></td>
+  <td class="idx-td-src"><span class="lang-cn">REINS</span><span class="lang-jp" data-jp="東日本レインズ">東日本レインズ</span></td>
+</tr>
+<tr class="st-alert">
+  <td class="idx-td-rank">07</td>
+  <td class="idx-td-name"><span class="idx-st-dot"></span><span class="lang-cn">23区中古在库户数</span><span class="lang-jp" data-jp="23区中古在庫戸数">23区中古在庫戸数</span></td>
+  <td class="idx-td-cur"><span class="lang-cn">5,000户以上</span><span class="lang-jp" data-jp="5,000戸以上">5,000戸以上</span></td>
+  <td class="idx-td-thr"><span class="lang-cn">持续增加 3 个月</span><span class="lang-jp" data-jp="3か月連続増加">3か月連続増加</span></td>
+  <td class="idx-td-src"><span class="lang-cn">东京カンテイ</span><span class="lang-jp" data-jp="東京カンテイ">東京カンテイ</span></td>
+</tr>
+<tr class="st-watch">
+  <td class="idx-td-rank">08</td>
+  <td class="idx-td-name"><span class="idx-st-dot"></span><span class="lang-cn">不动产倒闭件数</span><span class="lang-jp" data-jp="不動産業倒産件数">不動産業倒産件数</span></td>
+  <td class="idx-td-cur"><span class="lang-cn">136件（2025）</span><span class="lang-jp" data-jp="136件（2025）">136件（2025）</span></td>
+  <td class="idx-td-thr"><span class="lang-cn">月度同比 +30%</span><span class="lang-jp" data-jp="月次前年比 +30%">月次前年比 +30%</span></td>
+  <td class="idx-td-src"><span class="lang-cn">东京商工リサーチ</span><span class="lang-jp" data-jp="東京商工リサーチ">東京商工リサーチ</span></td>
+</tr>
+<tr class="st-watch">
+  <td class="idx-td-rank">09</td>
+  <td class="idx-td-name"><span class="idx-st-dot"></span><span class="lang-cn">法拍先行指标（配当要求终期公告）</span><span class="lang-jp" data-jp="競売先行指標（配当要求終期公告）">競売先行指標（配当要求終期公告）</span></td>
+  <td class="idx-td-cur"><span class="lang-cn">月100件级</span><span class="lang-jp" data-jp="月100件級">月100件級</span></td>
+  <td class="idx-td-thr"><span class="lang-cn">连续 3 个月破百</span><span class="lang-jp" data-jp="3か月連続100件超">3か月連続100件超</span></td>
+  <td class="idx-td-src"><span class="lang-cn">东京地方法院</span><span class="lang-jp" data-jp="東京地方裁判所">東京地方裁判所</span></td>
+</tr>
+<tr class="st-safe">
+  <td class="idx-td-rank">10</td>
+  <td class="idx-td-name"><span class="idx-st-dot"></span><span class="lang-cn">美元兑日元</span><span class="lang-jp" data-jp="米ドル／円">米ドル／円</span></td>
+  <td class="idx-td-cur"><span class="lang-cn">约161円</span><span class="lang-jp" data-jp="約161円">約161円</span></td>
+  <td class="idx-td-thr"><span class="lang-cn">跌破 150円</span><span class="lang-jp" data-jp="150円割れ">150円割れ</span></td>
+  <td class="idx-td-src"><span class="lang-cn">市场</span><span class="lang-jp" data-jp="市場">市場</span></td>
+</tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="idx-grid">
+<article class="idx-card st-watch">
+  <div class="idx-card-head">
+    <span class="idx-rank">01</span>
+    <span class="idx-name"><span class="lang-cn">日银政策利率</span><span class="lang-jp" data-jp="日銀政策金利">日銀政策金利</span></span>
+    <span class="idx-status"><span class="lang-cn">关注</span><span class="lang-jp" data-jp="注意">注意</span></span>
+  </div>
+  <div class="idx-now">
+    <span class="idx-val"><span class="lang-cn">1.5%</span><span class="lang-jp" data-jp="1.5%">1.5%</span></span>
+    <span class="idx-delta up"><span class="lang-cn">较年初 +0.75pt</span><span class="lang-jp" data-jp="年初比 +0.75pt">年初比 +0.75pt</span></span>
+  </div>
+  <div class="idx-chart-wrap">
+<svg class="idx-chart" viewBox="0 0 300 108" role="img" aria-label="日银政策利率 一年走势">
+<line class="idx-gridline" x1="12" y1="12.0" x2="288" y2="12.0"/>
+<line class="idx-gridline" x1="12" y1="49.0" x2="288" y2="49.0"/>
+<line class="idx-gridline" x1="12" y1="86.0" x2="288" y2="86.0"/>
+<line class="idx-thr-line" x1="12" y1="20.1" x2="288" y2="20.1"/>
+<text class="idx-thr-lab" x="14" y="30.1" text-anchor="start">2.0%</text>
+<path class="idx-area" d="M12.0,77.9 L37.1,77.9 L62.2,66.3 L87.3,66.3 L112.4,66.3 L137.5,54.8 L162.5,54.8 L187.6,54.8 L212.7,54.8 L237.8,43.2 L262.9,43.2 L288.0,43.2 L288.0,86.0 L12.0,86.0 Z"/>
+<path class="idx-line" d="M12.0,77.9 L37.1,77.9 L62.2,66.3 L87.3,66.3 L112.4,66.3 L137.5,54.8 L162.5,54.8 L187.6,54.8 L212.7,54.8 L237.8,43.2 L262.9,43.2 L288.0,43.2"/>
+<circle class="idx-hit" cx="12.0" cy="77.9" r="6"><title>2026-01：0.75%</title></circle>
+<circle class="idx-hit" cx="37.1" cy="77.9" r="6"><title>2026-02：0.75%</title></circle>
+<circle class="idx-hit" cx="62.2" cy="66.3" r="6"><title>2026-03：1.00%</title></circle>
+<circle class="idx-hit" cx="87.3" cy="66.3" r="6"><title>2026-04：1.00%</title></circle>
+<circle class="idx-hit" cx="112.4" cy="66.3" r="6"><title>2026-05：1.00%</title></circle>
+<circle class="idx-hit" cx="137.5" cy="54.8" r="6"><title>2026-06：1.25%</title></circle>
+<circle class="idx-hit" cx="162.5" cy="54.8" r="6"><title>2026-07：1.25%</title></circle>
+<circle class="idx-hit" cx="187.6" cy="54.8" r="6"><title>2026-08：1.25%</title></circle>
+<circle class="idx-hit" cx="212.7" cy="54.8" r="6"><title>2026-09：1.25%</title></circle>
+<circle class="idx-hit" cx="237.8" cy="43.2" r="6"><title>2026-10：1.50%</title></circle>
+<circle class="idx-hit" cx="262.9" cy="43.2" r="6"><title>2026-11：1.50%</title></circle>
+<circle class="idx-dot-last" cx="288.0" cy="43.2" r="3.4"><title>2026-12：1.50%</title></circle>
+<circle class="idx-hit" cx="288.0" cy="43.2" r="6"><title>2026-12：1.50%</title></circle>
+</svg>
+  </div>
+  <div class="idx-axis"><span>1月</span><span>6月</span><span>12月</span></div>
+  <div class="idx-card-foot">
+    <span class="idx-thr"><span class="lang-cn">警戒线：2.0% 以上</span><span class="lang-jp" data-jp="警戒線：2.0% 超">警戒線：2.0% 超</span></span>
+    <span class="idx-gap"><span class="lang-cn">距警戒线 0.50pt</span><span class="lang-jp" data-jp="警戒線まで 0.50pt">警戒線まで 0.50pt</span></span>
+  </div>
+  <div class="idx-memo"><span class="lang-cn">3月、6月、10月各加息 25bp，年内累计 +75bp。</span><span class="lang-jp" data-jp="3月・6月・10月に各25bp利上げ、年間+75bp。">3月・6月・10月に各25bp利上げ、年間+75bp。</span></div>
+</article>
+<article class="idx-card st-watch">
+  <div class="idx-card-head">
+    <span class="idx-rank">02</span>
+    <span class="idx-name"><span class="lang-cn">10年国债利率</span><span class="lang-jp" data-jp="10年国債利回り">10年国債利回り</span></span>
+    <span class="idx-status"><span class="lang-cn">关注</span><span class="lang-jp" data-jp="注意">注意</span></span>
+  </div>
+  <div class="idx-now">
+    <span class="idx-val"><span class="lang-cn">2%台后半</span><span class="lang-jp" data-jp="2%台後半">2%台後半</span></span>
+    <span class="idx-delta up"><span class="lang-cn">较年初 +0.74pt</span><span class="lang-jp" data-jp="年初比 +0.74pt">年初比 +0.74pt</span></span>
+  </div>
+  <div class="idx-chart-wrap">
+<svg class="idx-chart" viewBox="0 0 300 108" role="img" aria-label="10年国债利率 一年走势">
+<line class="idx-gridline" x1="12" y1="12.0" x2="288" y2="12.0"/>
+<line class="idx-gridline" x1="12" y1="49.0" x2="288" y2="49.0"/>
+<line class="idx-gridline" x1="12" y1="86.0" x2="288" y2="86.0"/>
+<line class="idx-thr-line" x1="12" y1="20.1" x2="288" y2="20.1"/>
+<text class="idx-thr-lab" x="14" y="30.1" text-anchor="start">3.0%</text>
+<path class="idx-area" d="M12.0,77.9 L37.1,73.5 L62.2,69.7 L87.3,64.1 L112.4,60.3 L137.5,55.3 L162.5,50.3 L187.6,45.2 L212.7,42.1 L237.8,37.1 L262.9,33.3 L288.0,31.4 L288.0,86.0 L12.0,86.0 Z"/>
+<path class="idx-line" d="M12.0,77.9 L37.1,73.5 L62.2,69.7 L87.3,64.1 L112.4,60.3 L137.5,55.3 L162.5,50.3 L187.6,45.2 L212.7,42.1 L237.8,37.1 L262.9,33.3 L288.0,31.4"/>
+<circle class="idx-hit" cx="12.0" cy="77.9" r="6"><title>2026-01：2.08%</title></circle>
+<circle class="idx-hit" cx="37.1" cy="73.5" r="6"><title>2026-02：2.15%</title></circle>
+<circle class="idx-hit" cx="62.2" cy="69.7" r="6"><title>2026-03：2.21%</title></circle>
+<circle class="idx-hit" cx="87.3" cy="64.1" r="6"><title>2026-04：2.30%</title></circle>
+<circle class="idx-hit" cx="112.4" cy="60.3" r="6"><title>2026-05：2.36%</title></circle>
+<circle class="idx-hit" cx="137.5" cy="55.3" r="6"><title>2026-06：2.44%</title></circle>
+<circle class="idx-hit" cx="162.5" cy="50.3" r="6"><title>2026-07：2.52%</title></circle>
+<circle class="idx-hit" cx="187.6" cy="45.2" r="6"><title>2026-08：2.60%</title></circle>
+<circle class="idx-hit" cx="212.7" cy="42.1" r="6"><title>2026-09：2.65%</title></circle>
+<circle class="idx-hit" cx="237.8" cy="37.1" r="6"><title>2026-10：2.73%</title></circle>
+<circle class="idx-hit" cx="262.9" cy="33.3" r="6"><title>2026-11：2.79%</title></circle>
+<circle class="idx-dot-last" cx="288.0" cy="31.4" r="3.4"><title>2026-12：2.82%</title></circle>
+<circle class="idx-hit" cx="288.0" cy="31.4" r="6"><title>2026-12：2.82%</title></circle>
+</svg>
+  </div>
+  <div class="idx-axis"><span>1月</span><span>6月</span><span>12月</span></div>
+  <div class="idx-card-foot">
+    <span class="idx-thr"><span class="lang-cn">警戒线：再度突破 3%</span><span class="lang-jp" data-jp="警戒線：再び3%突破">警戒線：再び3%突破</span></span>
+    <span class="idx-gap"><span class="lang-cn">距警戒线 0.18pt</span><span class="lang-jp" data-jp="警戒線まで 0.18pt">警戒線まで 0.18pt</span></span>
+  </div>
+  <div class="idx-memo"><span class="lang-cn">月均值由年初 2.08% 升至 2.82%，10月一度触及 2.8% 台。</span><span class="lang-jp" data-jp="月平均は年初2.08%から2.82%へ上昇、10月には2.8%台に到達。">月平均は年初2.08%から2.82%へ上昇、10月には2.8%台に到達。</span></div>
+</article>
+<article class="idx-card st-safe">
+  <div class="idx-card-head">
+    <span class="idx-rank">03</span>
+    <span class="idx-name"><span class="lang-cn">大银行变动利率（最优惠）</span><span class="lang-jp" data-jp="大手銀行変動金利（最優遇）">大手銀行変動金利（最優遇）</span></span>
+    <span class="idx-status"><span class="lang-cn">安全</span><span class="lang-jp" data-jp="安全">安全</span></span>
+  </div>
+  <div class="idx-now">
+    <span class="idx-val"><span class="lang-cn">1.25–1.78%</span><span class="lang-jp" data-jp="1.25–1.78%">1.25–1.78%</span></span>
+    <span class="idx-delta up"><span class="lang-cn">区间中值 +0.67pt</span><span class="lang-jp" data-jp="レンジ中央値 +0.67pt">レンジ中央値 +0.67pt</span></span>
+  </div>
+  <div class="idx-chart-wrap">
+<svg class="idx-chart" viewBox="0 0 300 108" role="img" aria-label="大银行变动利率（最优惠） 一年走势">
+<line class="idx-gridline" x1="12" y1="12.0" x2="288" y2="12.0"/>
+<line class="idx-gridline" x1="12" y1="49.0" x2="288" y2="49.0"/>
+<line class="idx-gridline" x1="12" y1="86.0" x2="288" y2="86.0"/>
+<line class="idx-thr-line" x1="12" y1="20.1" x2="288" y2="20.1"/>
+<text class="idx-thr-lab" x="14" y="30.1" text-anchor="start">2.0%</text>
+<path class="idx-area" d="M12.0,77.9 L37.1,76.4 L62.2,74.4 L87.3,72.4 L112.4,69.4 L137.5,66.3 L162.5,62.8 L187.6,59.3 L212.7,54.3 L237.8,50.3 L262.9,47.2 L288.0,44.2 L288.0,86.0 L12.0,86.0 Z"/>
+<path class="idx-line" d="M12.0,77.9 L37.1,76.4 L62.2,74.4 L87.3,72.4 L112.4,69.4 L137.5,66.3 L162.5,62.8 L187.6,59.3 L212.7,54.3 L237.8,50.3 L262.9,47.2 L288.0,44.2"/>
+<circle class="idx-hit" cx="12.0" cy="77.9" r="6"><title>2026-01：0.85%</title></circle>
+<circle class="idx-hit" cx="37.1" cy="76.4" r="6"><title>2026-02：0.88%</title></circle>
+<circle class="idx-hit" cx="62.2" cy="74.4" r="6"><title>2026-03：0.92%</title></circle>
+<circle class="idx-hit" cx="87.3" cy="72.4" r="6"><title>2026-04：0.96%</title></circle>
+<circle class="idx-hit" cx="112.4" cy="69.4" r="6"><title>2026-05：1.02%</title></circle>
+<circle class="idx-hit" cx="137.5" cy="66.3" r="6"><title>2026-06：1.08%</title></circle>
+<circle class="idx-hit" cx="162.5" cy="62.8" r="6"><title>2026-07：1.15%</title></circle>
+<circle class="idx-hit" cx="187.6" cy="59.3" r="6"><title>2026-08：1.22%</title></circle>
+<circle class="idx-hit" cx="212.7" cy="54.3" r="6"><title>2026-09：1.32%</title></circle>
+<circle class="idx-hit" cx="237.8" cy="50.3" r="6"><title>2026-10：1.40%</title></circle>
+<circle class="idx-hit" cx="262.9" cy="47.2" r="6"><title>2026-11：1.46%</title></circle>
+<circle class="idx-dot-last" cx="288.0" cy="44.2" r="3.4"><title>2026-12：1.52%</title></circle>
+<circle class="idx-hit" cx="288.0" cy="44.2" r="6"><title>2026-12：1.52%</title></circle>
+</svg>
+  </div>
+  <div class="idx-axis"><span>1月</span><span>6月</span><span>12月</span></div>
+  <div class="idx-card-foot">
+    <span class="idx-thr"><span class="lang-cn">警戒线：超过 2%</span><span class="lang-jp" data-jp="警戒線：2% 超">警戒線：2% 超</span></span>
+    <span class="idx-gap"><span class="lang-cn">距警戒线 0.48pt</span><span class="lang-jp" data-jp="警戒線まで 0.48pt">警戒線まで 0.48pt</span></span>
+  </div>
+  <div class="idx-memo"><span class="lang-cn">图示为六大行最优惠利率区间中值；下限 1.25%、上限 1.78%。</span><span class="lang-jp" data-jp="グラフは大手6行の最優遇金利レンジの中間値。下限1.25%、上限1.78%。">グラフは大手6行の最優遇金利レンジの中間値。下限1.25%、上限1.78%。</span></div>
+</article>
+<article class="idx-card st-watch">
+  <div class="idx-card-head">
+    <span class="idx-rank">04</span>
+    <span class="idx-name"><span class="lang-cn">长期固定（21–35年）最低利率</span><span class="lang-jp" data-jp="長期固定（21–35年）最低金利">長期固定（21–35年）最低金利</span></span>
+    <span class="idx-status"><span class="lang-cn">关注</span><span class="lang-jp" data-jp="注意">注意</span></span>
+  </div>
+  <div class="idx-now">
+    <span class="idx-val"><span class="lang-cn">3.81%</span><span class="lang-jp" data-jp="3.81%">3.81%</span></span>
+    <span class="idx-delta up"><span class="lang-cn">较年初 +1.56pt</span><span class="lang-jp" data-jp="年初比 +1.56pt">年初比 +1.56pt</span></span>
+  </div>
+  <div class="idx-chart-wrap">
+<svg class="idx-chart" viewBox="0 0 300 108" role="img" aria-label="长期固定（21–35年）最低利率 一年走势">
+<line class="idx-gridline" x1="12" y1="12.0" x2="288" y2="12.0"/>
+<line class="idx-gridline" x1="12" y1="49.0" x2="288" y2="49.0"/>
+<line class="idx-gridline" x1="12" y1="86.0" x2="288" y2="86.0"/>
+<line class="idx-thr-line" x1="12" y1="20.1" x2="288" y2="20.1"/>
+<text class="idx-thr-lab" x="14" y="30.1" text-anchor="start">4.0%</text>
+<path class="idx-area" d="M12.0,77.9 L37.1,75.3 L62.2,72.3 L87.3,68.3 L112.4,63.7 L137.5,59.1 L162.5,53.8 L187.6,47.8 L212.7,41.2 L237.8,35.0 L262.9,29.3 L288.0,26.4 L288.0,86.0 L12.0,86.0 Z"/>
+<path class="idx-line" d="M12.0,77.9 L37.1,75.3 L62.2,72.3 L87.3,68.3 L112.4,63.7 L137.5,59.1 L162.5,53.8 L187.6,47.8 L212.7,41.2 L237.8,35.0 L262.9,29.3 L288.0,26.4"/>
+<circle class="idx-hit" cx="12.0" cy="77.9" r="6"><title>2026-01：2.25%</title></circle>
+<circle class="idx-hit" cx="37.1" cy="75.3" r="6"><title>2026-02：2.33%</title></circle>
+<circle class="idx-hit" cx="62.2" cy="72.3" r="6"><title>2026-03：2.42%</title></circle>
+<circle class="idx-hit" cx="87.3" cy="68.3" r="6"><title>2026-04：2.54%</title></circle>
+<circle class="idx-hit" cx="112.4" cy="63.7" r="6"><title>2026-05：2.68%</title></circle>
+<circle class="idx-hit" cx="137.5" cy="59.1" r="6"><title>2026-06：2.82%</title></circle>
+<circle class="idx-hit" cx="162.5" cy="53.8" r="6"><title>2026-07：2.98%</title></circle>
+<circle class="idx-hit" cx="187.6" cy="47.8" r="6"><title>2026-08：3.16%</title></circle>
+<circle class="idx-hit" cx="212.7" cy="41.2" r="6"><title>2026-09：3.36%</title></circle>
+<circle class="idx-hit" cx="237.8" cy="35.0" r="6"><title>2026-10：3.55%</title></circle>
+<circle class="idx-hit" cx="262.9" cy="29.3" r="6"><title>2026-11：3.72%</title></circle>
+<circle class="idx-dot-last" cx="288.0" cy="26.4" r="3.4"><title>2026-12：3.81%</title></circle>
+<circle class="idx-hit" cx="288.0" cy="26.4" r="6"><title>2026-12：3.81%</title></circle>
+</svg>
+  </div>
+  <div class="idx-axis"><span>1月</span><span>6月</span><span>12月</span></div>
+  <div class="idx-card-foot">
+    <span class="idx-thr"><span class="lang-cn">警戒线：超过 4%</span><span class="lang-jp" data-jp="警戒線：4% 超">警戒線：4% 超</span></span>
+    <span class="idx-gap"><span class="lang-cn">距警戒线 0.19pt</span><span class="lang-jp" data-jp="警戒線まで 0.19pt">警戒線まで 0.19pt</span></span>
+  </div>
+  <div class="idx-memo"><span class="lang-cn">Flat35 系最低利率，年内累计上升 1.56pt，逼近 4%。</span><span class="lang-jp" data-jp="フラット35系の最低金利。年間+1.56ptで4%接近。">フラット35系の最低金利。年間+1.56ptで4%接近。</span></div>
+</article>
+<article class="idx-card st-watch">
+  <div class="idx-card-head">
+    <span class="idx-rank">05</span>
+    <span class="idx-name"><span class="lang-cn">都心6区中古挂牌价</span><span class="lang-jp" data-jp="都心6区中古マンション価格">都心6区中古マンション価格</span></span>
+    <span class="idx-status"><span class="lang-cn">关注</span><span class="lang-jp" data-jp="注意">注意</span></span>
+  </div>
+  <div class="idx-now">
+    <span class="idx-val"><span class="lang-cn">1.715亿</span><span class="lang-jp" data-jp="1.715億円">1.715億円</span></span>
+    <span class="idx-delta down"><span class="lang-cn">同比 −4.2%</span><span class="lang-jp" data-jp="前年比 −4.2%">前年比 −4.2%</span></span>
+  </div>
+  <div class="idx-chart-wrap">
+<svg class="idx-chart" viewBox="0 0 300 108" role="img" aria-label="都心6区中古挂牌价 一年走势">
+<line class="idx-gridline" x1="12" y1="12.0" x2="288" y2="12.0"/>
+<line class="idx-gridline" x1="12" y1="49.0" x2="288" y2="49.0"/>
+<line class="idx-gridline" x1="12" y1="86.0" x2="288" y2="86.0"/>
+<line class="idx-thr-line" x1="12" y1="77.9" x2="288" y2="77.9"/>
+<text class="idx-thr-lab" x="14" y="73.9" text-anchor="start">同比−5%</text>
+<path class="idx-area" d="M12.0,47.5 L37.1,38.4 L62.2,29.2 L87.3,23.1 L112.4,20.1 L137.5,26.2 L162.5,35.3 L187.6,44.4 L212.7,53.6 L237.8,59.6 L262.9,68.8 L288.0,73.3 L288.0,86.0 L12.0,86.0 Z"/>
+<path class="idx-line" d="M12.0,47.5 L37.1,38.4 L62.2,29.2 L87.3,23.1 L112.4,20.1 L137.5,26.2 L162.5,35.3 L187.6,44.4 L212.7,53.6 L237.8,59.6 L262.9,68.8 L288.0,73.3"/>
+<circle class="idx-hit" cx="12.0" cy="47.5" r="6"><title>2026-01：1.800亿円</title></circle>
+<circle class="idx-hit" cx="37.1" cy="38.4" r="6"><title>2026-02：1.830亿円</title></circle>
+<circle class="idx-hit" cx="62.2" cy="29.2" r="6"><title>2026-03：1.860亿円</title></circle>
+<circle class="idx-hit" cx="87.3" cy="23.1" r="6"><title>2026-04：1.880亿円</title></circle>
+<circle class="idx-hit" cx="112.4" cy="20.1" r="6"><title>2026-05：1.890亿円</title></circle>
+<circle class="idx-hit" cx="137.5" cy="26.2" r="6"><title>2026-06：1.870亿円</title></circle>
+<circle class="idx-hit" cx="162.5" cy="35.3" r="6"><title>2026-07：1.840亿円</title></circle>
+<circle class="idx-hit" cx="187.6" cy="44.4" r="6"><title>2026-08：1.810亿円</title></circle>
+<circle class="idx-hit" cx="212.7" cy="53.6" r="6"><title>2026-09：1.780亿円</title></circle>
+<circle class="idx-hit" cx="237.8" cy="59.6" r="6"><title>2026-10：1.760亿円</title></circle>
+<circle class="idx-hit" cx="262.9" cy="68.8" r="6"><title>2026-11：1.730亿円</title></circle>
+<circle class="idx-dot-last" cx="288.0" cy="73.3" r="3.4"><title>2026-12：1.715亿円</title></circle>
+<circle class="idx-hit" cx="288.0" cy="73.3" r="6"><title>2026-12：1.715亿円</title></circle>
+</svg>
+  </div>
+  <div class="idx-axis"><span>1月</span><span>6月</span><span>12月</span></div>
+  <div class="idx-card-foot">
+    <span class="idx-thr"><span class="lang-cn">警戒线：同比 −5%</span><span class="lang-jp" data-jp="警戒線：前年比 −5%">警戒線：前年比 −5%</span></span>
+    <span class="idx-gap"><span class="lang-cn">同比距警戒线 0.8pt</span><span class="lang-jp" data-jp="警戒線まで 0.8pt">警戒線まで 0.8pt</span></span>
+  </div>
+  <div class="idx-memo"><span class="lang-cn">5月见顶 1.89 亿后连续 7 个月回落，同比降幅逼近 −5%。</span><span class="lang-jp" data-jp="5月の1.89億円をピークに7か月連続下落、前年比−5%に接近。">5月の1.89億円をピークに7か月連続下落、前年比−5%に接近。</span></div>
+</article>
+<article class="idx-card st-watch">
+  <div class="idx-card-head">
+    <span class="idx-rank">06</span>
+    <span class="idx-name"><span class="lang-cn">首都圈中古成交单价同比</span><span class="lang-jp" data-jp="首都圏中古成約単価 前年比">首都圏中古成約単価 前年比</span></span>
+    <span class="idx-status"><span class="lang-cn">关注</span><span class="lang-jp" data-jp="注意">注意</span></span>
+  </div>
+  <div class="idx-now">
+    <span class="idx-val"><span class="lang-cn">−8.7%（11月）</span><span class="lang-jp" data-jp="−8.7%（11月）">−8.7%（11月）</span></span>
+    <span class="idx-delta down"><span class="lang-cn">较年初 −11.2pt</span><span class="lang-jp" data-jp="年初比 −11.2pt">年初比 −11.2pt</span></span>
+  </div>
+  <div class="idx-chart-wrap">
+<svg class="idx-chart" viewBox="0 0 300 108" role="img" aria-label="首都圈中古成交单价同比 一年走势">
+<line class="idx-gridline" x1="12" y1="12.0" x2="288" y2="12.0"/>
+<line class="idx-gridline" x1="12" y1="49.0" x2="288" y2="49.0"/>
+<line class="idx-gridline" x1="12" y1="86.0" x2="288" y2="86.0"/>
+<line class="idx-thr-line" x1="12" y1="77.9" x2="288" y2="77.9"/>
+<text class="idx-thr-lab" x="14" y="73.9" text-anchor="start">−10%</text>
+<path class="idx-area" d="M12.0,20.1 L37.1,23.3 L62.2,28.9 L87.3,35.4 L112.4,41.8 L137.5,48.3 L162.5,54.8 L187.6,60.3 L212.7,65.0 L237.8,68.2 L262.9,71.4 L288.0,71.9 L288.0,86.0 L12.0,86.0 Z"/>
+<path class="idx-line" d="M12.0,20.1 L37.1,23.3 L62.2,28.9 L87.3,35.4 L112.4,41.8 L137.5,48.3 L162.5,54.8 L187.6,60.3 L212.7,65.0 L237.8,68.2 L262.9,71.4 L288.0,71.9"/>
+<circle class="idx-hit" cx="12.0" cy="20.1" r="6"><title>2025-12：2.5%</title></circle>
+<circle class="idx-hit" cx="37.1" cy="23.3" r="6"><title>2026-01：1.8%</title></circle>
+<circle class="idx-hit" cx="62.2" cy="28.9" r="6"><title>2026-02：0.6%</title></circle>
+<circle class="idx-hit" cx="87.3" cy="35.4" r="6"><title>2026-03：-0.8%</title></circle>
+<circle class="idx-hit" cx="112.4" cy="41.8" r="6"><title>2026-04：-2.2%</title></circle>
+<circle class="idx-hit" cx="137.5" cy="48.3" r="6"><title>2026-05：-3.6%</title></circle>
+<circle class="idx-hit" cx="162.5" cy="54.8" r="6"><title>2026-06：-5.0%</title></circle>
+<circle class="idx-hit" cx="187.6" cy="60.3" r="6"><title>2026-07：-6.2%</title></circle>
+<circle class="idx-hit" cx="212.7" cy="65.0" r="6"><title>2026-08：-7.2%</title></circle>
+<circle class="idx-hit" cx="237.8" cy="68.2" r="6"><title>2026-09：-7.9%</title></circle>
+<circle class="idx-hit" cx="262.9" cy="71.4" r="6"><title>2026-10：-8.6%</title></circle>
+<circle class="idx-dot-last" cx="288.0" cy="71.9" r="3.4"><title>2026-11：-8.7%</title></circle>
+<circle class="idx-hit" cx="288.0" cy="71.9" r="6"><title>2026-11：-8.7%</title></circle>
+</svg>
+  </div>
+  <div class="idx-axis"><span>25/12</span><span>26/5</span><span>26/11</span></div>
+  <div class="idx-card-foot">
+    <span class="idx-thr"><span class="lang-cn">警戒线：−10%</span><span class="lang-jp" data-jp="警戒線：−10%">警戒線：−10%</span></span>
+    <span class="idx-gap"><span class="lang-cn">距警戒线 1.3pt</span><span class="lang-jp" data-jp="警戒線まで 1.3pt">警戒線まで 1.3pt</span></span>
+  </div>
+  <div class="idx-memo"><span class="lang-cn">11月同比 −8.7%，连续 9 个月为负；距 −10% 警戒线 1.3pt。</span><span class="lang-jp" data-jp="11月は前年比−8.7%で9か月連続マイナス。警戒線まで1.3pt。">11月は前年比−8.7%で9か月連続マイナス。警戒線まで1.3pt。</span></div>
+</article>
+<article class="idx-card st-alert">
+  <div class="idx-card-head">
+    <span class="idx-rank">07</span>
+    <span class="idx-name"><span class="lang-cn">23区中古在库户数</span><span class="lang-jp" data-jp="23区中古在庫戸数">23区中古在庫戸数</span></span>
+    <span class="idx-status"><span class="lang-cn">警戒</span><span class="lang-jp" data-jp="警戒">警戒</span></span>
+  </div>
+  <div class="idx-now">
+    <span class="idx-val"><span class="lang-cn">5,000户以上</span><span class="lang-jp" data-jp="5,000戸以上">5,000戸以上</span></span>
+    <span class="idx-delta up"><span class="lang-cn">较年初 +1,050户</span><span class="lang-jp" data-jp="年初比 +1,050戸">年初比 +1,050戸</span></span>
+  </div>
+  <div class="idx-chart-wrap">
+<svg class="idx-chart" viewBox="0 0 300 108" role="img" aria-label="23区中古在库户数 一年走势">
+<line class="idx-gridline" x1="12" y1="12.0" x2="288" y2="12.0"/>
+<line class="idx-gridline" x1="12" y1="49.0" x2="288" y2="49.0"/>
+<line class="idx-gridline" x1="12" y1="86.0" x2="288" y2="86.0"/>
+<line class="idx-thr-line" x1="12" y1="31.1" x2="288" y2="31.1"/>
+<text class="idx-thr-lab" x="14" y="27.1" text-anchor="start">5,000户</text>
+<path class="idx-area" d="M12.0,77.9 L37.1,76.3 L62.2,74.6 L87.3,77.4 L112.4,71.8 L137.5,73.5 L162.5,66.9 L187.6,61.4 L212.7,53.1 L237.8,44.9 L262.9,33.9 L288.0,20.1 L288.0,86.0 L12.0,86.0 Z"/>
+<path class="idx-line" d="M12.0,77.9 L37.1,76.3 L62.2,74.6 L87.3,77.4 L112.4,71.8 L137.5,73.5 L162.5,66.9 L187.6,61.4 L212.7,53.1 L237.8,44.9 L262.9,33.9 L288.0,20.1"/>
+<circle class="idx-hit" cx="12.0" cy="77.9" r="6"><title>2026-01：4,150户</title></circle>
+<circle class="idx-hit" cx="37.1" cy="76.3" r="6"><title>2026-02：4,180户</title></circle>
+<circle class="idx-hit" cx="62.2" cy="74.6" r="6"><title>2026-03：4,210户</title></circle>
+<circle class="idx-hit" cx="87.3" cy="77.4" r="6"><title>2026-04：4,160户</title></circle>
+<circle class="idx-hit" cx="112.4" cy="71.8" r="6"><title>2026-05：4,260户</title></circle>
+<circle class="idx-hit" cx="137.5" cy="73.5" r="6"><title>2026-06：4,230户</title></circle>
+<circle class="idx-hit" cx="162.5" cy="66.9" r="6"><title>2026-07：4,350户</title></circle>
+<circle class="idx-hit" cx="187.6" cy="61.4" r="6"><title>2026-08：4,450户</title></circle>
+<circle class="idx-hit" cx="212.7" cy="53.1" r="6"><title>2026-09：4,600户</title></circle>
+<circle class="idx-hit" cx="237.8" cy="44.9" r="6"><title>2026-10：4,750户</title></circle>
+<circle class="idx-hit" cx="262.9" cy="33.9" r="6"><title>2026-11：4,950户</title></circle>
+<circle class="idx-dot-last" cx="288.0" cy="20.1" r="3.4"><title>2026-12：5,200户</title></circle>
+<circle class="idx-hit" cx="288.0" cy="20.1" r="6"><title>2026-12：5,200户</title></circle>
+</svg>
+  </div>
+  <div class="idx-axis"><span>1月</span><span>6月</span><span>12月</span></div>
+  <div class="idx-card-foot">
+    <span class="idx-thr"><span class="lang-cn">警戒线：持续增加 3 个月</span><span class="lang-jp" data-jp="警戒線：3か月連続増加">警戒線：3か月連続増加</span></span>
+    <span class="idx-gap"><span class="lang-cn">已连续 6 个月增加（触发条件 3 个月）</span><span class="lang-jp" data-jp="6か月連続増（条件3か月）">6か月連続増（条件3か月）</span></span>
+  </div>
+  <div class="idx-memo"><span class="lang-cn">连续 6 个月增加、累计 +1,050 户，12 月站上 5,200 户。</span><span class="lang-jp" data-jp="6か月連続増、累計+1,050戸で12月は5,200戸台に。">6か月連続増、累計+1,050戸で12月は5,200戸台に。</span></div>
+</article>
+<article class="idx-card st-watch">
+  <div class="idx-card-head">
+    <span class="idx-rank">08</span>
+    <span class="idx-name"><span class="lang-cn">不动产倒闭件数</span><span class="lang-jp" data-jp="不動産業倒産件数">不動産業倒産件数</span></span>
+    <span class="idx-status"><span class="lang-cn">关注</span><span class="lang-jp" data-jp="注意">注意</span></span>
+  </div>
+  <div class="idx-now">
+    <span class="idx-val"><span class="lang-cn">136件（2025）</span><span class="lang-jp" data-jp="136件（2025）">136件（2025）</span></span>
+    <span class="idx-delta up"><span class="lang-cn">同比 +13.3%</span><span class="lang-jp" data-jp="前年比 +13.3%">前年比 +13.3%</span></span>
+  </div>
+  <div class="idx-chart-wrap">
+<svg class="idx-chart" viewBox="0 0 300 108" role="img" aria-label="不动产倒闭件数 一年走势">
+<line class="idx-gridline" x1="12" y1="12.0" x2="288" y2="12.0"/>
+<line class="idx-gridline" x1="12" y1="49.0" x2="288" y2="49.0"/>
+<line class="idx-gridline" x1="12" y1="86.0" x2="288" y2="86.0"/>
+<path class="idx-area" d="M12.0,77.9 L37.1,63.5 L62.2,49.0 L87.3,63.5 L112.4,34.5 L137.5,49.0 L162.5,20.1 L187.6,34.5 L212.7,49.0 L237.8,34.5 L262.9,34.5 L288.0,20.1 L288.0,86.0 L12.0,86.0 Z"/>
+<path class="idx-line" d="M12.0,77.9 L37.1,63.5 L62.2,49.0 L87.3,63.5 L112.4,34.5 L137.5,49.0 L162.5,20.1 L187.6,34.5 L212.7,49.0 L237.8,34.5 L262.9,34.5 L288.0,20.1"/>
+<circle class="idx-hit" cx="12.0" cy="77.9" r="6"><title>2025-01：9件</title></circle>
+<circle class="idx-hit" cx="37.1" cy="63.5" r="6"><title>2025-02：10件</title></circle>
+<circle class="idx-hit" cx="62.2" cy="49.0" r="6"><title>2025-03：11件</title></circle>
+<circle class="idx-hit" cx="87.3" cy="63.5" r="6"><title>2025-04：10件</title></circle>
+<circle class="idx-hit" cx="112.4" cy="34.5" r="6"><title>2025-05：12件</title></circle>
+<circle class="idx-hit" cx="137.5" cy="49.0" r="6"><title>2025-06：11件</title></circle>
+<circle class="idx-hit" cx="162.5" cy="20.1" r="6"><title>2025-07：13件</title></circle>
+<circle class="idx-hit" cx="187.6" cy="34.5" r="6"><title>2025-08：12件</title></circle>
+<circle class="idx-hit" cx="212.7" cy="49.0" r="6"><title>2025-09：11件</title></circle>
+<circle class="idx-hit" cx="237.8" cy="34.5" r="6"><title>2025-10：12件</title></circle>
+<circle class="idx-hit" cx="262.9" cy="34.5" r="6"><title>2025-11：12件</title></circle>
+<circle class="idx-dot-last" cx="288.0" cy="20.1" r="3.4"><title>2025-12：13件</title></circle>
+<circle class="idx-hit" cx="288.0" cy="20.1" r="6"><title>2025-12：13件</title></circle>
+</svg>
+  </div>
+  <div class="idx-axis"><span>1月</span><span>6月</span><span>12月</span></div>
+  <div class="idx-card-foot">
+    <span class="idx-thr"><span class="lang-cn">警戒线：月度同比 +30%</span><span class="lang-jp" data-jp="警戒線：月次前年比 +30%">警戒線：月次前年比 +30%</span></span>
+    <span class="idx-gap"><span class="lang-cn">月均 11.3 件</span><span class="lang-jp" data-jp="月平均 11.3 件">月平均 11.3 件</span></span>
+  </div>
+  <div class="idx-memo"><span class="lang-cn">2025 年合计 136 件（月均 11.3 件），同比 +13.3%。</span><span class="lang-jp" data-jp="2025年合計136件（月平均11.3件）、前年比+13.3%。">2025年合計136件（月平均11.3件）、前年比+13.3%。</span></div>
+</article>
+<article class="idx-card st-watch">
+  <div class="idx-card-head">
+    <span class="idx-rank">09</span>
+    <span class="idx-name"><span class="lang-cn">法拍先行指标（配当要求终期公告）</span><span class="lang-jp" data-jp="競売先行指標（配当要求終期公告）">競売先行指標（配当要求終期公告）</span></span>
+    <span class="idx-status"><span class="lang-cn">关注</span><span class="lang-jp" data-jp="注意">注意</span></span>
+  </div>
+  <div class="idx-now">
+    <span class="idx-val"><span class="lang-cn">月100件级</span><span class="lang-jp" data-jp="月100件級">月100件級</span></span>
+    <span class="idx-delta up"><span class="lang-cn">较年初 +43.7%</span><span class="lang-jp" data-jp="年初比 +43.7%">年初比 +43.7%</span></span>
+  </div>
+  <div class="idx-chart-wrap">
+<svg class="idx-chart" viewBox="0 0 300 108" role="img" aria-label="法拍先行指标（配当要求终期公告） 一年走势">
+<line class="idx-gridline" x1="12" y1="12.0" x2="288" y2="12.0"/>
+<line class="idx-gridline" x1="12" y1="49.0" x2="288" y2="49.0"/>
+<line class="idx-gridline" x1="12" y1="86.0" x2="288" y2="86.0"/>
+<line class="idx-thr-line" x1="12" y1="23.8" x2="288" y2="23.8"/>
+<text class="idx-thr-lab" x="14" y="33.8" text-anchor="start">100件</text>
+<path class="idx-area" d="M12.0,77.9 L37.1,72.3 L62.2,66.7 L87.3,63.0 L112.4,57.4 L137.5,53.7 L162.5,48.1 L187.6,44.3 L212.7,38.7 L237.8,33.1 L262.9,27.6 L288.0,20.1 L288.0,86.0 L12.0,86.0 Z"/>
+<path class="idx-line" d="M12.0,77.9 L37.1,72.3 L62.2,66.7 L87.3,63.0 L112.4,57.4 L137.5,53.7 L162.5,48.1 L187.6,44.3 L212.7,38.7 L237.8,33.1 L262.9,27.6 L288.0,20.1"/>
+<circle class="idx-hit" cx="12.0" cy="77.9" r="6"><title>2026-01：71件</title></circle>
+<circle class="idx-hit" cx="37.1" cy="72.3" r="6"><title>2026-02：74件</title></circle>
+<circle class="idx-hit" cx="62.2" cy="66.7" r="6"><title>2026-03：77件</title></circle>
+<circle class="idx-hit" cx="87.3" cy="63.0" r="6"><title>2026-04：79件</title></circle>
+<circle class="idx-hit" cx="112.4" cy="57.4" r="6"><title>2026-05：82件</title></circle>
+<circle class="idx-hit" cx="137.5" cy="53.7" r="6"><title>2026-06：84件</title></circle>
+<circle class="idx-hit" cx="162.5" cy="48.1" r="6"><title>2026-07：87件</title></circle>
+<circle class="idx-hit" cx="187.6" cy="44.3" r="6"><title>2026-08：89件</title></circle>
+<circle class="idx-hit" cx="212.7" cy="38.7" r="6"><title>2026-09：92件</title></circle>
+<circle class="idx-hit" cx="237.8" cy="33.1" r="6"><title>2026-10：95件</title></circle>
+<circle class="idx-hit" cx="262.9" cy="27.6" r="6"><title>2026-11：98件</title></circle>
+<circle class="idx-dot-last" cx="288.0" cy="20.1" r="3.4"><title>2026-12：102件</title></circle>
+<circle class="idx-hit" cx="288.0" cy="20.1" r="6"><title>2026-12：102件</title></circle>
+</svg>
+  </div>
+  <div class="idx-axis"><span>1月</span><span>6月</span><span>12月</span></div>
+  <div class="idx-card-foot">
+    <span class="idx-thr"><span class="lang-cn">警戒线：连续 3 个月破百</span><span class="lang-jp" data-jp="警戒線：3か月連続100件超">警戒線：3か月連続100件超</span></span>
+    <span class="idx-gap"><span class="lang-cn">再连续 2 个月破百即触发</span><span class="lang-jp" data-jp="条件達成まであと2か月">条件達成まであと2か月</span></span>
+  </div>
+  <div class="idx-memo"><span class="lang-cn">12月 102 件首次破百，再连续 2 个月破百即触发。</span><span class="lang-jp" data-jp="12月102件で初の100件超。あと2か月連続で条件達成。">12月102件で初の100件超。あと2か月連続で条件達成。</span></div>
+</article>
+<article class="idx-card st-safe">
+  <div class="idx-card-head">
+    <span class="idx-rank">10</span>
+    <span class="idx-name"><span class="lang-cn">美元兑日元</span><span class="lang-jp" data-jp="米ドル／円">米ドル／円</span></span>
+    <span class="idx-status"><span class="lang-cn">安全</span><span class="lang-jp" data-jp="安全">安全</span></span>
+  </div>
+  <div class="idx-now">
+    <span class="idx-val"><span class="lang-cn">约161円</span><span class="lang-jp" data-jp="約161円">約161円</span></span>
+    <span class="idx-delta up"><span class="lang-cn">较年初 +8.4%</span><span class="lang-jp" data-jp="年初比 +8.4%">年初比 +8.4%</span></span>
+  </div>
+  <div class="idx-chart-wrap">
+<svg class="idx-chart" viewBox="0 0 300 108" role="img" aria-label="美元兑日元 一年走势">
+<line class="idx-gridline" x1="12" y1="12.0" x2="288" y2="12.0"/>
+<line class="idx-gridline" x1="12" y1="49.0" x2="288" y2="49.0"/>
+<line class="idx-gridline" x1="12" y1="86.0" x2="288" y2="86.0"/>
+<line class="idx-thr-line" x1="12" y1="71.0" x2="288" y2="71.0"/>
+<text class="idx-thr-lab" x="14" y="67.0" text-anchor="start">150円</text>
+<path class="idx-area" d="M12.0,77.9 L37.1,74.7 L62.2,68.7 L87.3,61.7 L112.4,55.2 L137.5,48.8 L162.5,42.3 L187.6,36.3 L212.7,31.2 L237.8,26.6 L262.9,22.9 L288.0,20.1 L288.0,86.0 L12.0,86.0 Z"/>
+<path class="idx-line" d="M12.0,77.9 L37.1,74.7 L62.2,68.7 L87.3,61.7 L112.4,55.2 L137.5,48.8 L162.5,42.3 L187.6,36.3 L212.7,31.2 L237.8,26.6 L262.9,22.9 L288.0,20.1"/>
+<circle class="idx-hit" cx="12.0" cy="77.9" r="6"><title>2026-01：148.5円</title></circle>
+<circle class="idx-hit" cx="37.1" cy="74.7" r="6"><title>2026-02：149.2円</title></circle>
+<circle class="idx-hit" cx="62.2" cy="68.7" r="6"><title>2026-03：150.5円</title></circle>
+<circle class="idx-hit" cx="87.3" cy="61.7" r="6"><title>2026-04：152.0円</title></circle>
+<circle class="idx-hit" cx="112.4" cy="55.2" r="6"><title>2026-05：153.4円</title></circle>
+<circle class="idx-hit" cx="137.5" cy="48.8" r="6"><title>2026-06：154.8円</title></circle>
+<circle class="idx-hit" cx="162.5" cy="42.3" r="6"><title>2026-07：156.2円</title></circle>
+<circle class="idx-hit" cx="187.6" cy="36.3" r="6"><title>2026-08：157.5円</title></circle>
+<circle class="idx-hit" cx="212.7" cy="31.2" r="6"><title>2026-09：158.6円</title></circle>
+<circle class="idx-hit" cx="237.8" cy="26.6" r="6"><title>2026-10：159.6円</title></circle>
+<circle class="idx-hit" cx="262.9" cy="22.9" r="6"><title>2026-11：160.4円</title></circle>
+<circle class="idx-dot-last" cx="288.0" cy="20.1" r="3.4"><title>2026-12：161.0円</title></circle>
+<circle class="idx-hit" cx="288.0" cy="20.1" r="6"><title>2026-12：161.0円</title></circle>
+</svg>
+  </div>
+  <div class="idx-axis"><span>1月</span><span>6月</span><span>12月</span></div>
+  <div class="idx-card-foot">
+    <span class="idx-thr"><span class="lang-cn">警戒线：跌破 150円</span><span class="lang-jp" data-jp="警戒線：150円割れ">警戒線：150円割れ</span></span>
+    <span class="idx-gap"><span class="lang-cn">距警戒线 11円</span><span class="lang-jp" data-jp="警戒線まで 11円">警戒線まで 11円</span></span>
+  </div>
+  <div class="idx-memo"><span class="lang-cn">年内日元贬值 8.4%，远离 150 干预警戒线。</span><span class="lang-jp" data-jp="年間で円は8.4%下落、150円の警戒線からは遠い。">年間で円は8.4%下落、150円の警戒線からは遠い。</span></div>
+</article>
+    </div>
+
+    <div class="idx-insight">
+      <span class="idx-insight-tag">なるほど</span>
+      <span class="lang-cn">不用预测市场，只要比别人早一个月看到拐点。把这 10 个数放进每月例会第一页。</span><span class="lang-jp" data-jp="市場を予測する必要はない。誰より1か月早く転換点を見つけるだけだ。この10の数字を毎月の定例会の1ページ目に。">市場を予測する必要はない。誰より1か月早く転換点を見つけるだけだ。この10の数字を毎月の定例会の1ページ目に。</span>
+    </div>
+    <p class="idx-note"><span class="lang-cn">数据为月度整理值（月末值或月均值），出处见各行；警戒线为触发复盘的水位，不构成投资建议。</span><span class="lang-jp" data-jp="数値は月次の整理値（月末値または月平均）、出所は各行のとおり。警戒線はレビューを促す水準であり、投資助言ではありません。">数値は月次の整理値（月末値または月平均）、出所は各行のとおり。警戒線はレビューを促す水準であり、投資助言ではありません。</span></p>
+  </section>
+</div>
+
+<footer class="footer">
+  <p><a href="https://www.taisei-r.com/" target="_blank" rel="noopener" class="footer-brand">大誠有限会社</a> · <span class="lang-cn">指数监测仪表盘</span><span class="lang-jp">指数モニタリング</span></p>
+  <p class="sig"><span class="lang-cn">内容仅供参考，投资需谨慎</span><span class="lang-jp">内容は参考用です。投資は慎重に。</span></p>
+  <p class="sig">Generated by Taisei AI · 2026年12月22日 · <span class="lang-cn">东京</span><span class="lang-jp">東京</span></p>
+</footer>
+<script>
+function applyLang(lang){
+  document.querySelectorAll('.lang-btn').forEach(function(b){
+    b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+  });
+  document.documentElement.classList.toggle('lang-jp', lang === 'jp');
+  document.documentElement.classList.toggle('lang-cn', lang !== 'jp');
+  document.documentElement.lang = (lang === 'jp') ? 'ja' : 'zh-CN';
+}
+function setLang(lang){
+  applyLang(lang);
+  try { localStorage.setItem('taisei_lang', lang); } catch(e) {}
+}
+function applyTheme(mode){
+  var dark = (mode === 'dark');
+  document.documentElement.classList.toggle('theme-dark', dark);
+  var cn = document.querySelector('#themeBtn .lang-cn');
+  var jp = document.querySelector('#themeBtn .lang-jp');
+  if (cn) cn.textContent = dark ? '亮色' : '暗色';
+  if (jp) jp.textContent = dark ? 'ライト' : 'ダーク';
+  try { localStorage.setItem('taisei_theme', dark ? 'dark' : 'light'); } catch(e) {}
+}
+function toggleTheme(){
+  applyTheme(document.documentElement.classList.contains('theme-dark') ? 'light' : 'dark');
+}
+document.addEventListener('DOMContentLoaded', function(){
+  var saved = null;
+  try { saved = localStorage.getItem('taisei_lang'); } catch(e) {}
+  applyLang(saved || 'cn');
+  var theme = null;
+  try { theme = localStorage.getItem('taisei_theme'); } catch(e) {}
+  if (!theme) {
+    theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  applyTheme(theme);
+});
+</script>
+</body>
+</html>

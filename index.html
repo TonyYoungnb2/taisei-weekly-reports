@@ -107,7 +107,7 @@ html.lang-cn .lang-cn { display: inline; }
 .sec-note { font-size: 12px; color: var(--ink-4); }
 
 /* ===== 功能卡 ===== */
-.fx-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.fx-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
 .fx { position: relative; display: flex; flex-direction: column; gap: 9px; min-width: 0;
   background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
   padding: 22px 20px 20px; text-decoration: none; box-shadow: var(--shadow-sm);
@@ -240,6 +240,141 @@ html.theme-dark .more-btn { border-color: var(--line-2); }
 html.theme-dark .more-btn:hover { background: #17334f; }
 html.theme-dark .footer { border-top-color: var(--rule); }
 </style>
+<!-- INDICES_CSS_START -->
+<style id="indices-css">
+/* ===== 指数监测仪表盘（indices.html / 主页入口） ===== */
+:root {
+  --st-safe: #0f8a5f; --st-safe-bg: #e6f5ee;
+  --st-watch: #b26a00; --st-watch-bg: #fdf1df;
+  --st-alert: #d13b30; --st-alert-bg: #fdebe9;
+  --idx-up: #d13b30; --idx-down: #0f8a5f;
+}
+html.theme-dark {
+  --st-safe: #3ecf9a; --st-safe-bg: rgba(62,207,154,.14);
+  --st-watch: #f0b24a; --st-watch-bg: rgba(240,178,74,.16);
+  --st-alert: #f2685e; --st-alert-bg: rgba(242,104,94,.16);
+  --idx-up: #f2685e; --idx-down: #3ecf9a;
+}
+.st-safe  { --st: var(--st-safe);  --st-bg: var(--st-safe-bg); }
+.st-watch { --st: var(--st-watch); --st-bg: var(--st-watch-bg); }
+.st-alert { --st: var(--st-alert); --st-bg: var(--st-alert-bg); }
+
+/* 主页入口卡片 */
+.idx-entry { display: flex; align-items: center; gap: 24px; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 26px 30px; text-decoration: none; box-shadow: var(--shadow); transition: box-shadow .16s, transform .16s, border-color .16s; }
+.idx-entry:hover { box-shadow: 0 20px 48px rgba(13,78,168,.16); transform: translateY(-2px); border-color: var(--accent-2); }
+html.theme-dark .idx-entry:hover { box-shadow: 0 20px 48px rgba(0,0,0,.42); }
+.idx-entry-left { flex: 1 1 auto; min-width: 0; }
+.idx-entry-kicker { font-size: 10px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); }
+.idx-entry-title { font-size: clamp(20px, 2.6vw, 24px); font-weight: 800; color: var(--ink); line-height: 1.35; margin-top: 10px; }
+.idx-entry-desc { font-size: 13.5px; color: var(--ink-2); line-height: 1.85; margin-top: 10px; max-width: 640px; }
+.idx-entry-meta { display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap; margin-top: 14px; }
+.idx-entry-n { font-size: 12px; font-weight: 800; color: var(--ink-3); }
+.idx-entry-cta { display: inline-block; margin-top: 16px; font-size: 12px; font-weight: 800; letter-spacing: 1px; color: #fff; background: linear-gradient(100deg, var(--accent-deep), var(--accent-2)); border-radius: 999px; padding: 11px 24px; }
+html.theme-dark .idx-entry-cta { color: #04121f; }
+.idx-entry-right { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.idx-ring { width: 104px; height: 104px; border-radius: 50%; background: conic-gradient(from 210deg, var(--accent-deep), var(--accent-2), var(--accent-deep)); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 14px 30px rgba(22,104,220,.28); line-height: 1.1; }
+.idx-ring-num { font-size: 34px; font-weight: 800; letter-spacing: -1px; }
+.idx-ring-lab { font-size: 11px; font-weight: 700; opacity: .92; }
+.idx-ring-sub { font-size: 10.5px; font-weight: 700; color: var(--ink-4); letter-spacing: .5px; }
+
+/* 独立页页头（复用主页 masthead，略收窄） */
+.idx-masthead { padding: 42px 22px 34px; }
+.idx-masthead h1 { font-size: clamp(26px, 5vw, 40px); }
+
+/* 状态图例 */
+.idx-hero { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px 22px; flex-wrap: wrap; margin-bottom: 16px; }
+.idx-hero-main { min-width: 0; flex: 1 1 420px; }
+.idx-kicker { font-size: 10px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); }
+.idx-title { font-size: clamp(20px, 3vw, 26px); font-weight: 800; color: var(--ink); line-height: 1.35; margin-top: 6px; letter-spacing: -.2px; }
+.idx-sub { font-size: 13px; color: var(--ink-2); line-height: 1.8; margin-top: 8px; max-width: 680px; }
+.idx-legend { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.idx-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; padding: 5px 12px; border-radius: 999px; white-space: nowrap; line-height: 1.2; color: var(--st, var(--ink-3)); background: var(--st-bg, var(--line)); }
+.idx-pill.safe { --st: var(--st-safe); --st-bg: var(--st-safe-bg); }
+.idx-pill.watch { --st: var(--st-watch); --st-bg: var(--st-watch-bg); }
+.idx-pill.alert { --st: var(--st-alert); --st-bg: var(--st-alert-bg); }
+.idx-pill::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+
+/* 汇总表 */
+.idx-table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow-sm); -webkit-overflow-scrolling: touch; }
+.idx-table { width: 100%; border-collapse: collapse; min-width: 620px; font-size: 13px; }
+.idx-table th { text-align: left; padding: 13px 16px 11px; font-size: 10.5px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: var(--ink-4); border-bottom: 2px solid var(--ink); white-space: nowrap; background: var(--surface); }
+.idx-table td { padding: 11px 16px; border-bottom: 1px solid var(--line); color: var(--ink-2); vertical-align: middle; line-height: 1.6; }
+.idx-table tbody tr:last-child td { border-bottom: 0; }
+.idx-table tbody tr { transition: background .12s; }
+.idx-table tbody tr:hover { background: #f3f8ff; }
+html.theme-dark .idx-table tbody tr:hover { background: #14304e; }
+.idx-td-rank { width: 38px; font-weight: 800; color: var(--ink-4); font-variant-numeric: tabular-nums; }
+.idx-td-name { font-weight: 700; color: var(--ink); min-width: 190px; }
+.idx-td-cur { font-weight: 800; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.idx-td-thr { white-space: nowrap; }
+.idx-td-src { color: var(--ink-3); white-space: nowrap; font-size: 12px; }
+.idx-st-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; background: var(--st, var(--accent)); }
+
+/* 趋势图卡片 */
+.idx-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
+.idx-card { position: relative; display: flex; flex-direction: column; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px 14px 20px; box-shadow: var(--shadow-sm); overflow: hidden; }
+.idx-card::before { content: ''; position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px; border-radius: 0 999px 999px 0; background: var(--st, var(--accent)); }
+.idx-card-head { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.idx-rank { flex: 0 0 auto; font-size: 11px; font-weight: 800; color: var(--ink-4); font-variant-numeric: tabular-nums; letter-spacing: .5px; }
+.idx-name { flex: 1 1 auto; min-width: 0; font-size: 13.5px; font-weight: 800; color: var(--ink); line-height: 1.4; }
+.idx-status { flex: 0 0 auto; font-size: 10px; font-weight: 800; letter-spacing: .5px; padding: 3px 9px; border-radius: 999px; color: var(--st); background: var(--st-bg); white-space: nowrap; }
+.idx-now { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+.idx-val { font-size: 25px; font-weight: 800; color: var(--ink); line-height: 1.15; letter-spacing: -.5px; font-variant-numeric: tabular-nums; }
+.idx-delta { font-size: 11.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.idx-delta.up { color: var(--idx-up); background: var(--st-alert-bg); }
+.idx-delta.down { color: var(--idx-down); background: var(--st-safe-bg); }
+.idx-delta.flat { color: var(--ink-3); background: var(--line); }
+.idx-chart-wrap { margin-top: 8px; }
+.idx-chart { display: block; width: 100%; height: auto; overflow: visible; }
+.idx-chart .idx-gridline { stroke: var(--line); stroke-width: 1; }
+.idx-chart .idx-thr-line { stroke: var(--st-alert); stroke-width: 1.2; stroke-dasharray: 4 4; opacity: .8; }
+.idx-chart .idx-thr-lab { fill: var(--st-alert); font-size: 8px; font-weight: 800; }
+.idx-chart .idx-area { fill: var(--accent); opacity: .10; }
+.idx-chart .idx-line { fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+.idx-chart .idx-hit { fill: transparent; cursor: crosshair; }
+.idx-chart .idx-dot-last { fill: var(--accent); stroke: var(--surface); stroke-width: 1.5; }
+.idx-axis { display: flex; justify-content: space-between; font-size: 10px; font-weight: 700; color: var(--ink-4); letter-spacing: .5px; margin-top: 2px; padding: 0 2px; }
+.idx-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 11px; font-weight: 700; color: var(--ink-3); line-height: 1.5; }
+.idx-card-foot .idx-gap { color: var(--st); font-weight: 800; }
+.idx-memo { margin-top: 8px; font-size: 12px; color: var(--ink-2); line-height: 1.7; }
+.idx-insight { margin-top: 16px; display: flex; align-items: flex-start; gap: 12px; background: #0e2740; color: #eaf2fb; border-radius: 16px; padding: 15px 18px; font-size: 13.5px; line-height: 1.8; }
+html.theme-dark .idx-insight { border: 1px solid #25507a; }
+.idx-insight-tag { flex: 0 0 auto; font-size: 11px; font-weight: 800; letter-spacing: 1px; color: #ffb86b; border: 1px solid rgba(255,184,107,.55); border-radius: 999px; padding: 2px 10px; margin-top: 2px; white-space: nowrap; }
+.idx-insight .lang-cn, .idx-insight .lang-jp { flex: 1 1 auto; min-width: 0; }
+.idx-note { margin-top: 10px; font-size: 11.5px; color: var(--ink-4); line-height: 1.7; }
+
+@media (max-width: 640px) {
+  .idx-page .topbar { flex-wrap: wrap; row-gap: 8px; padding: 10px 12px; }
+  .idx-page .topbar-right { margin-left: auto; gap: 6px; }
+  .idx-page .quick-link, .idx-page .theme-btn { padding: 5px 10px; }
+  .idx-page .lang-btn { padding: 5px 10px; }
+}
+@media (max-width: 420px) {
+  .idx-page .brand .mark { letter-spacing: 3px; font-size: 15px; }
+  .idx-page .quick-link, .idx-page .theme-btn, .idx-page .lang-btn { font-size: 11px; padding: 4px 8px; }
+}
+@media (max-width: 900px) {
+  .idx-entry { padding: 22px 22px; gap: 18px; }
+  .idx-ring { width: 88px; height: 88px; }
+  .idx-ring-num { font-size: 28px; }
+}
+@media (max-width: 760px) {
+  .idx-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .idx-entry { flex-direction: column; align-items: flex-start; padding: 20px 18px; border-radius: 18px; }
+  .idx-entry-right { flex-direction: row; align-items: center; gap: 12px; }
+  .idx-ring { width: 64px; height: 64px; }
+  .idx-ring-num { font-size: 22px; }
+  .idx-card { padding: 14px 14px 12px 16px; }
+  .idx-val { font-size: 22px; }
+  .idx-title { font-size: 19px; }
+  .idx-table th, .idx-table td { padding: 10px 12px; }
+  .idx-insight { padding: 13px 14px; font-size: 13px; }
+}
+
+</style>
+<!-- INDICES_CSS_END -->
 <link rel="stylesheet" href="/pagefind/pagefind-ui.css">
 <style>.searchstrip{position:relative;z-index:30;}</style>
 
@@ -268,7 +403,7 @@ html.theme-dark .footer { border-top-color: var(--rule); }
     <div class="titlerule"></div>
     <p class="lede"><span class="lang-cn">每半月一期，覆盖东京圈政策动向、市场交易、开发动态、科技前沿与调查数据；另附可按企业·地区筛选的项目库，以及项目地图与租金地图。一个页面看懂日本不动产正在发生什么。</span><span class="lang-jp">半月に1号、東京圏の政策動向・市場取引・開発動向・テクノロジー・調査データを網羅。企業・地区で絞り込めるプロジェクト一覧と、プロジェクト地図・賃貸相場マップも備えています。日本不動産のいまが、この1ページで分かります。</span></p>
     <div class="masthead-meta">
-      <span><span class="lang-cn">更新于 2026年12月15日</span><span class="lang-jp">更新日 2026年12月15日</span></span>
+      <span><span class="lang-cn">更新于 2026年12月22日</span><span class="lang-jp">更新日 2026年12月22日</span></span>
       <span class="dot"></span>
       <span>18 <span class="lang-cn">期半月报</span><span class="lang-jp">号の半月報</span></span>
       <span class="dot"></span>
@@ -323,6 +458,13 @@ html.theme-dark .footer { border-top-color: var(--rule); }
         <span class="fx-desc"><span class="lang-cn">一都三县租金一图看懂：以月额租金中位数统一比较，近6个月趋势可查。</span><span class="lang-jp">一都三県の賃料を1枚で。月額賃料の中央値で比較でき、直近6か月の推移も確認可能。</span></span>
         <span class="fx-stat">194 <span class="lang-cn">个市区町村</span><span class="lang-jp">市区町村</span></span>
       </a>
+      <a class="fx" href="indices.html">
+        <span class="fx-no">05</span>
+        <span class="fx-arrow">→</span>
+        <span class="fx-title"><span class="lang-cn">指数监测</span><span class="lang-jp">指数モニタリング</span><em class="fx-en">Monitor Dashboard</em></span>
+        <span class="fx-desc"><span class="lang-cn">10 个核心指标的近一年走势与警戒线，一屏看懂政策、利率、地价与库存拐点。</span><span class="lang-jp">10の主要指標の直近1年の推移と警戒線。政策・金利・地価・在庫の転換点を1画面で。</span></span>
+        <span class="fx-stat">10 <span class="lang-cn">个指标 · 12个月</span><span class="lang-jp">指標 · 12か月</span></span>
+      </a>
     </div>
   </section>
 
@@ -346,6 +488,29 @@ html.theme-dark .footer { border-top-color: var(--rule); }
       </div>
     </a>
   </section>
+
+  <!-- INDICES_ENTRY_START -->
+  <section class="sec" id="indices">
+    <div class="sec-head">
+      <span class="sec-no"></span>
+      <span class="sec-title"><span class="lang-cn">指数监测仪表盘</span><span class="lang-jp">指数モニタリング・ダッシュボード</span></span>
+      <span class="sec-en">Monitor Dashboard</span>
+    </div>
+    <a class="idx-entry" href="indices.html">
+      <div class="idx-entry-left">
+        <div class="idx-entry-kicker">MONTHLY WATCHLIST · 2027 · <span class="lang-cn">更新至 2026年12月</span><span class="lang-jp" data-jp="更新 2026年12月">更新 2026年12月</span></div>
+        <h2 class="idx-entry-title"><span class="lang-cn">2027 监测仪表盘：每月看这 10 个数</span><span class="lang-jp" data-jp="2027 モニタリング・ダッシュボード：毎月見る10の数字">2027 モニタリング・ダッシュボード：毎月見る10の数字</span></h2>
+        <p class="idx-entry-desc"><span class="lang-cn">政策利率、国债、房贷、地价、库存、倒闭、法拍与汇率——10 个核心指标的近一年走势与警戒线，一页看完。</span><span class="lang-jp" data-jp="政策金利・国債・住宅ローン・地価・在庫・倒産・競売・為替——10の主要指標の直近1年の推移と警戒線を1ページで。">政策金利・国債・住宅ローン・地価・在庫・倒産・競売・為替——10の主要指標の直近1年の推移と警戒線を1ページで。</span></p>
+        <div class="idx-entry-meta"><span class="idx-pill safe"><span class="lang-cn">安全 2</span><span class="lang-jp" data-jp="安全 2">安全 2</span></span><span class="idx-pill watch"><span class="lang-cn">关注 7</span><span class="lang-jp" data-jp="注意 7">注意 7</span></span><span class="idx-pill alert"><span class="lang-cn">警戒 1</span><span class="lang-jp" data-jp="警戒 1">警戒 1</span></span><span class="idx-entry-n">10 <span class="lang-cn">个指标</span><span class="lang-jp">指標</span></span><span class="idx-entry-n">12 <span class="lang-cn">个月趋势</span><span class="lang-jp">か月推移</span></span></div>
+        <span class="idx-entry-cta"><span class="lang-cn">打开仪表盘 →</span><span class="lang-jp">ダッシュボードを開く →</span></span>
+      </div>
+      <div class="idx-entry-right" aria-hidden="true">
+        <div class="idx-ring"><span class="idx-ring-num">10</span><span class="idx-ring-lab"><span class="lang-cn">个指标</span><span class="lang-jp">指標</span></span></div>
+        <div class="idx-ring-sub"><span class="lang-cn">12 个月 · 警戒线</span><span class="lang-jp">12か月・警戒線</span></div>
+      </div>
+    </a>
+  </section>
+  <!-- INDICES_ENTRY_END -->
 
   <section class="sec">
     <div class="sec-head">
@@ -527,7 +692,7 @@ html.theme-dark .footer { border-top-color: var(--rule); }
 <footer class="footer">
   <p><a href="https://www.taisei-r.com/" target="_blank" rel="noopener" class="footer-brand">大誠有限会社</a> · <span class="lang-cn">大诚不动产半月报</span><span class="lang-jp">大誠不動産半月報</span></p>
   <p class="sig"><span data-i18n="footer_note">内容仅供参考，投资需谨慎</span></p>
-  <p class="sig">Generated by Taisei AI · 2026年12月15日 · <span class="lang-cn">东京</span><span class="lang-jp">東京</span></p>
+  <p class="sig">Generated by Taisei AI · 2026年12月22日 · <span class="lang-cn">东京</span><span class="lang-jp">東京</span></p>
 </footer>
 <script src="/pagefind/pagefind-ui.js"></script>
 <script>
