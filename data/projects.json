@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-15",
+ "updated_at": "2026-12-22",
  "projects": [
   {
    "id": "P001",
@@ -6893,6 +6893,74 @@
    "start_year": 2026,
    "window_status": "active",
    "area_ha": 4.68579
+  },
+  {
+   "id": "P246",
+   "name": "(仮称)神南一丁目地区第一種市街地再開発事業",
+   "aliases": [
+    "神南一丁目地区再開発",
+    "神南一丁地区第一種市街地再開発事業",
+    "神南一丁目地区市街地再開発準備組合",
+    "渋谷区神南一丁目再開発"
+   ],
+   "developer": "神南一丁地区市街地再開発準備組合（事業協力者：東急不動産）",
+   "category": "综合开发",
+   "status": "规划",
+   "prefecture": "東京都",
+   "city": "渋谷区",
+   "district": "神南一丁目",
+   "address": "東京都渋谷区神南一丁目12ほか（宮下公園の西側、敷地面積7,145㎡）",
+   "latitude": 35.661715,
+   "longitude": 139.700902,
+   "first_seen": "2026-12-22",
+   "last_updated": "2026-12-22",
+   "news_count": 0,
+   "verified": false,
+   "source_url": "https://www.decn.co.jp/?p=192432",
+   "source_name": "日刊建設工業新聞 2026年12月22日 4面「神南一丁目地区再開発（東京都渋谷区）／区が都市計画決定／延べ１０万平米のビル建設」（2026-12-17 東京都：都市再生特別地区追加・渋谷区：都市計画決定）",
+   "completion_year": 2033,
+   "start_year": 2029,
+   "window_status": "active",
+   "area_ha": 0.7145,
+   "needs_review": {
+    "maybe_same_as": "P136",
+    "candidate_name": "内神田一丁目地区市街地再開発事業",
+    "score": 0.727
+   }
+  },
+  {
+   "id": "P247",
+   "name": "（仮称）江東区亀戸六丁目計画",
+   "aliases": [
+    "江東区亀戸六丁目計画",
+    "亀戸六丁目計画",
+    "三井不動産レジデンシャル亀戸六丁目",
+    "亀戸6丁目26-4共同住宅計画"
+   ],
+   "developer": "三井不動産レジデンシャル",
+   "category": "住宅",
+   "status": "规划",
+   "prefecture": "東京都",
+   "city": "江東区",
+   "district": "亀戸六丁目",
+   "address": "東京都江東区亀戸六丁目26番4（敷地面積1,119㎡、地上18階・高さ59m・総戸数未公表）",
+   "latitude": 35.696354,
+   "longitude": 139.825989,
+   "first_seen": "2026-12-22",
+   "last_updated": "2026-12-22",
+   "news_count": 0,
+   "verified": false,
+   "source_url": "https://www.decn.co.jp/?p=192473",
+   "source_name": "日刊建設工業新聞 2026年12月22日 4面「三井不レジ／東京都江東区に１８階建て共同住宅／３２年４月完成目指す」",
+   "completion_year": 2032,
+   "start_year": 2027,
+   "window_status": "active",
+   "area_ha": 0.1119,
+   "needs_review": {
+    "maybe_same_as": "P152",
+    "candidate_name": "六本木六丁目地区市街地再開発事業",
+    "score": 0.526
+   }
   }
  ]
 }
