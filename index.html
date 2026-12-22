@@ -248,12 +248,14 @@ html.theme-dark .footer { border-top-color: var(--rule); }
   --st-watch: #b26a00; --st-watch-bg: #fdf1df;
   --st-alert: #d13b30; --st-alert-bg: #fdebe9;
   --idx-up: #d13b30; --idx-down: #0f8a5f;
+  --idx-s1: #1f5fa8; --idx-s2: #d98a00;
 }
 html.theme-dark {
   --st-safe: #3ecf9a; --st-safe-bg: rgba(62,207,154,.14);
   --st-watch: #f0b24a; --st-watch-bg: rgba(240,178,74,.16);
   --st-alert: #f2685e; --st-alert-bg: rgba(242,104,94,.16);
   --idx-up: #f2685e; --idx-down: #3ecf9a;
+  --idx-s1: #6aa9e8; --idx-s2: #f0b24a;
 }
 .st-safe  { --st: var(--st-safe);  --st-bg: var(--st-safe-bg); }
 .st-watch { --st: var(--st-watch); --st-bg: var(--st-watch-bg); }
@@ -366,6 +368,19 @@ html.theme-dark .idx-tab.active .idx-tab-dot { background: #04121f; }
 .idx-bigchart .idx-plab { fill: var(--ink-2); font-size: 10.5px; font-weight: 800; font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
 .idx-bigchart .idx-hover-line { stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 3 3; opacity: .75; }
 .idx-bigchart .idx-hover-dot { fill: var(--accent); stroke: var(--surface); stroke-width: 2.5; }
+.idx-bigchart .idx-bar { stroke: none; }
+.idx-bigchart .idx-bar.s1 { fill: var(--idx-s1); }
+.idx-bigchart .idx-bar.s2 { fill: var(--idx-s2); }
+.idx-bigchart .idx-bar.s1.hi, .idx-bigchart .idx-bar.s2.hi { opacity: 1; }
+.idx-bigchart .idx-barlab { fill: var(--ink-2); font-size: 9.5px; font-weight: 700; font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--surface); stroke-width: 2.5px; stroke-linejoin: round; }
+.idx-sleg-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; }
+.idx-sleg { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; color: var(--ink-2); }
+.idx-sleg-chip { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.idx-sleg-chip.s1 { background: var(--idx-s1); }
+.idx-sleg-chip.s2 { background: var(--idx-s2); }
+.idx-tt-chip { width: 9px; height: 9px; border-radius: 2px; display: inline-block; margin-right: 5px; vertical-align: middle; }
+.idx-tt-chip.s1 { background: #6aa9e8; }
+.idx-tt-chip.s2 { background: #f0b24a; }
 
 .idx-tooltip { position: absolute; z-index: 5; pointer-events: none; background: #0e2740; color: #eaf2fb; border-radius: 12px; padding: 9px 12px; font-size: 12px; line-height: 1.55; box-shadow: 0 10px 26px rgba(3,10,20,.28); min-width: 132px; max-width: 240px; }
 .idx-tooltip[hidden] { display: none; }
@@ -375,6 +390,7 @@ html.theme-dark .idx-tooltip { border: 1px solid #25507a; }
 .idx-tt-val span { font-size: 11px; font-weight: 700; margin-left: 3px; opacity: .8; }
 .idx-tt-row { display: flex; justify-content: space-between; gap: 12px; font-size: 11px; color: #b9d2ea; }
 .idx-tt-row b { color: #fff; font-weight: 800; }
+.idx-tt-diff { font-style: normal; font-weight: 700; font-size: 10px; opacity: .78; margin-left: 5px; }
 
 .idx-chart-legend { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 18px; margin-top: 8px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 11px; font-weight: 700; color: var(--ink-3); }
 .idx-lg { display: inline-flex; align-items: center; gap: 6px; }
@@ -382,10 +398,9 @@ html.theme-dark .idx-tooltip { border: 1px solid #25507a; }
 .idx-lg-dash { display: inline-block; width: 18px; height: 0; border-top: 2px dashed var(--st-alert); }
 .idx-lg-hint { margin-left: auto; color: var(--ink-4); font-weight: 600; }
 
-.idx-insight { margin-top: 16px; display: flex; align-items: flex-start; gap: 12px; background: #0e2740; color: #eaf2fb; border-radius: 16px; padding: 15px 18px; font-size: 13.5px; line-height: 1.8; }
+.idx-insight { margin-top: 16px; display: flex; align-items: center; justify-content: center; background: #0e2740; color: #eaf2fb; border-radius: 16px; padding: 18px 20px; font-size: 14px; line-height: 1.8; }
 html.theme-dark .idx-insight { border: 1px solid #25507a; }
-.idx-insight-tag { flex: 0 0 auto; font-size: 11px; font-weight: 800; letter-spacing: 1px; color: #ffb86b; border: 1px solid rgba(255,184,107,.55); border-radius: 999px; padding: 2px 10px; margin-top: 2px; white-space: nowrap; }
-.idx-insight .lang-cn, .idx-insight .lang-jp { flex: 1 1 auto; min-width: 0; }
+.idx-insight-line { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: .3px; text-align: center; }
 .idx-note { margin-top: 10px; font-size: 11.5px; color: var(--ink-4); line-height: 1.7; }
 
 @media (max-width: 640px) {

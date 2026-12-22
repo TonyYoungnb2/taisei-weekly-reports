@@ -246,12 +246,14 @@ html.theme-dark .footer { border-top-color: var(--rule); }
   --st-watch: #b26a00; --st-watch-bg: #fdf1df;
   --st-alert: #d13b30; --st-alert-bg: #fdebe9;
   --idx-up: #d13b30; --idx-down: #0f8a5f;
+  --idx-s1: #1f5fa8; --idx-s2: #d98a00;
 }
 html.theme-dark {
   --st-safe: #3ecf9a; --st-safe-bg: rgba(62,207,154,.14);
   --st-watch: #f0b24a; --st-watch-bg: rgba(240,178,74,.16);
   --st-alert: #f2685e; --st-alert-bg: rgba(242,104,94,.16);
   --idx-up: #f2685e; --idx-down: #3ecf9a;
+  --idx-s1: #6aa9e8; --idx-s2: #f0b24a;
 }
 .st-safe  { --st: var(--st-safe);  --st-bg: var(--st-safe-bg); }
 .st-watch { --st: var(--st-watch); --st-bg: var(--st-watch-bg); }
@@ -364,6 +366,19 @@ html.theme-dark .idx-tab.active .idx-tab-dot { background: #04121f; }
 .idx-bigchart .idx-plab { fill: var(--ink-2); font-size: 10.5px; font-weight: 800; font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
 .idx-bigchart .idx-hover-line { stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 3 3; opacity: .75; }
 .idx-bigchart .idx-hover-dot { fill: var(--accent); stroke: var(--surface); stroke-width: 2.5; }
+.idx-bigchart .idx-bar { stroke: none; }
+.idx-bigchart .idx-bar.s1 { fill: var(--idx-s1); }
+.idx-bigchart .idx-bar.s2 { fill: var(--idx-s2); }
+.idx-bigchart .idx-bar.s1.hi, .idx-bigchart .idx-bar.s2.hi { opacity: 1; }
+.idx-bigchart .idx-barlab { fill: var(--ink-2); font-size: 9.5px; font-weight: 700; font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--surface); stroke-width: 2.5px; stroke-linejoin: round; }
+.idx-sleg-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; }
+.idx-sleg { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; color: var(--ink-2); }
+.idx-sleg-chip { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.idx-sleg-chip.s1 { background: var(--idx-s1); }
+.idx-sleg-chip.s2 { background: var(--idx-s2); }
+.idx-tt-chip { width: 9px; height: 9px; border-radius: 2px; display: inline-block; margin-right: 5px; vertical-align: middle; }
+.idx-tt-chip.s1 { background: #6aa9e8; }
+.idx-tt-chip.s2 { background: #f0b24a; }
 
 .idx-tooltip { position: absolute; z-index: 5; pointer-events: none; background: #0e2740; color: #eaf2fb; border-radius: 12px; padding: 9px 12px; font-size: 12px; line-height: 1.55; box-shadow: 0 10px 26px rgba(3,10,20,.28); min-width: 132px; max-width: 240px; }
 .idx-tooltip[hidden] { display: none; }
@@ -373,6 +388,7 @@ html.theme-dark .idx-tooltip { border: 1px solid #25507a; }
 .idx-tt-val span { font-size: 11px; font-weight: 700; margin-left: 3px; opacity: .8; }
 .idx-tt-row { display: flex; justify-content: space-between; gap: 12px; font-size: 11px; color: #b9d2ea; }
 .idx-tt-row b { color: #fff; font-weight: 800; }
+.idx-tt-diff { font-style: normal; font-weight: 700; font-size: 10px; opacity: .78; margin-left: 5px; }
 
 .idx-chart-legend { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 18px; margin-top: 8px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 11px; font-weight: 700; color: var(--ink-3); }
 .idx-lg { display: inline-flex; align-items: center; gap: 6px; }
@@ -380,10 +396,9 @@ html.theme-dark .idx-tooltip { border: 1px solid #25507a; }
 .idx-lg-dash { display: inline-block; width: 18px; height: 0; border-top: 2px dashed var(--st-alert); }
 .idx-lg-hint { margin-left: auto; color: var(--ink-4); font-weight: 600; }
 
-.idx-insight { margin-top: 16px; display: flex; align-items: flex-start; gap: 12px; background: #0e2740; color: #eaf2fb; border-radius: 16px; padding: 15px 18px; font-size: 13.5px; line-height: 1.8; }
+.idx-insight { margin-top: 16px; display: flex; align-items: center; justify-content: center; background: #0e2740; color: #eaf2fb; border-radius: 16px; padding: 18px 20px; font-size: 14px; line-height: 1.8; }
 html.theme-dark .idx-insight { border: 1px solid #25507a; }
-.idx-insight-tag { flex: 0 0 auto; font-size: 11px; font-weight: 800; letter-spacing: 1px; color: #ffb86b; border: 1px solid rgba(255,184,107,.55); border-radius: 999px; padding: 2px 10px; margin-top: 2px; white-space: nowrap; }
-.idx-insight .lang-cn, .idx-insight .lang-jp { flex: 1 1 auto; min-width: 0; }
+.idx-insight-line { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: .3px; text-align: center; }
 .idx-note { margin-top: 10px; font-size: 11.5px; color: var(--ink-4); line-height: 1.7; }
 
 @media (max-width: 640px) {
@@ -488,7 +503,7 @@ html.theme-dark .idx-insight { border: 1px solid #25507a; }
 <tr class="idx-row st-watch" data-idx="2" tabindex="0" role="button" aria-label="查看大银行变动利率（最优惠）走势">
   <td class="idx-td-rank">03</td>
   <td class="idx-td-name"><span class="idx-st-dot"></span><span class="lang-cn">大银行变动利率（最优惠）</span><span class="lang-jp" data-jp="大手銀行変動金利（最優遇）">大手銀行変動金利（最優遇）</span></td>
-  <td class="idx-td-cur"><span class="lang-cn">1.445–1.775%（12月）</span><span class="lang-jp" data-jp="1.445–1.775%（12月）">1.445–1.775%（12月）</span></td>
+  <td class="idx-td-cur"><span class="lang-cn">1.445% / 1.775%（12月）</span><span class="lang-jp" data-jp="1.445% / 1.775%（12月）">1.445% / 1.775%（12月）</span></td>
   <td class="idx-td-thr"><span class="lang-cn">超过 2%</span><span class="lang-jp" data-jp="2%超">2%超</span></td>
   <td class="idx-td-src"><span class="lang-cn">各行公布</span><span class="lang-jp" data-jp="各行発表">各行発表</span></td>
 </tr>
@@ -523,7 +538,7 @@ html.theme-dark .idx-insight { border: 1px solid #25507a; }
 <tr class="idx-row st-watch" data-idx="7" tabindex="0" role="button" aria-label="查看不动产倒闭件数走势">
   <td class="idx-td-rank">08</td>
   <td class="idx-td-name"><span class="idx-st-dot"></span><span class="lang-cn">不动产倒闭件数</span><span class="lang-jp" data-jp="不動産業倒産件数">不動産業倒産件数</span></td>
-  <td class="idx-td-cur"><span class="lang-cn">136件（2025年）</span><span class="lang-jp" data-jp="136件（2025年）">136件（2025年）</span></td>
+  <td class="idx-td-cur"><span class="lang-cn">24件（11月，同比+14.2%）</span><span class="lang-jp" data-jp="24件（11月、前年同月比+14.2%）">24件（11月、前年同月比+14.2%）</span></td>
   <td class="idx-td-thr"><span class="lang-cn">月度同比 +30%</span><span class="lang-jp" data-jp="前年同月比 +30%">前年同月比 +30%</span></td>
   <td class="idx-td-src"><span class="lang-cn">东京商工リサーチ</span><span class="lang-jp" data-jp="東京商工リサーチ">東京商工リサーチ</span></td>
 </tr>
@@ -600,19 +615,20 @@ html.theme-dark .idx-insight { border: 1px solid #25507a; }
           <span class="idx-status"><span class="lang-cn">关注</span><span class="lang-jp" data-jp="注意">注意</span></span>
         </div>
         <div class="idx-info-now">
-          <span class="idx-val"><span class="lang-cn">1.445–1.775%（12月）</span><span class="lang-jp" data-jp="1.445–1.775%（12月）">1.445–1.775%（12月）</span></span>
-          <span class="idx-delta up"><span class="lang-cn">较11月 +0.25pt</span><span class="lang-jp" data-jp="11月比 +0.25pt">11月比 +0.25pt</span></span>
+          <span class="idx-val"><span class="lang-cn">1.445% / 1.775%（12月）</span><span class="lang-jp" data-jp="1.445% / 1.775%（12月）">1.445% / 1.775%（12月）</span></span>
+          <span class="idx-delta up"><span class="lang-cn">较3月 +0.50pt</span><span class="lang-jp" data-jp="3月比 +0.50pt">3月比 +0.50pt</span></span>
         </div>
       </div>
       <div class="idx-info-meta">
         <span><span class="lang-cn">警戒线：超过 2%</span><span class="lang-jp" data-jp="警戒線：2%超">警戒線：2%超</span></span>
-        <span class="idx-gap"><span class="lang-cn">距警戒线 0.225pt</span><span class="lang-jp" data-jp="警戒線まで 0.225pt">警戒線まで 0.225pt</span></span>
+        <span class="idx-gap"><span class="lang-cn">最高值距警戒线 0.225pt</span><span class="lang-jp" data-jp="最高値の警戒線まで 0.225pt">最高値の警戒線まで 0.225pt</span></span>
         <span><span class="lang-cn">出处：各行公布</span><span class="lang-jp" data-jp="出所：各行発表">出所：各行発表</span></span>
-        <span><span class="lang-cn">区间：2026年12月（月度序列待核实）</span><span class="lang-jp" data-jp="期間：2026年12月（月次系列は未確認）">期間：2026年12月（月次系列は未確認）</span></span>
-        <span class="idx-dstatus ds-pending"><span class="lang-cn">月度序列：待核实（仅现值）</span><span class="lang-jp" data-jp="月次：未確認（現値のみ）">月次：未確認（現値のみ）</span></span>
+        <span><span class="lang-cn">区间：2026年1–12月</span><span class="lang-jp" data-jp="期間：2026年1–12月">期間：2026年1–12月</span></span>
+        <span class="idx-dstatus ds-verified"><span class="lang-cn">月度序列：已核实</span><span class="lang-jp" data-jp="月次：確認済">月次：確認済</span></span>
       </div>
-      <p class="idx-memo"><span class="lang-cn">12月1日三菱UFJ最优惠变动利率 1.195%→1.445%、三井住友 1.775%；各行随加息分批调整，逐月序列尚未核实，暂不绘制曲线。</span><span class="lang-jp" data-jp="12月1日に三菱UFJの変動最優遇が1.195%→1.445%、三井住友は1.775%。月次系列は未確認のためグラフは未表示。">12月1日に三菱UFJの変動最優遇が1.195%→1.445%、三井住友は1.775%。月次系列は未確認のためグラフは未表示。</span></p>
-      <p class="idx-srcnote"><span class="lang-cn">数据来源：各行公布（三菱UFJ・三井住友等）2026年12月1日时点</span><span class="lang-jp" data-jp="出典：各行発表（三菱UFJ・三井住友等）2026年12月1日時点">出典：各行発表（三菱UFJ・三井住友等）2026年12月1日時点</span></p>
+      <p class="idx-memo"><span class="lang-cn">三菱UFJ与三井住友的最优惠变动利率：1–2月为0.670%／0.925%，3月分别上调0.275pt、0.25pt至0.945%／1.175%，9月各+0.25pt至1.195%／1.525%，12月1日再各+0.25pt至1.445%／1.775%。全年两家均累计上调0.775pt／0.85pt。</span><span class="lang-jp" data-jp="三菱UFJと三井住友の変動最優遇：1〜2月は0.670%／0.925%、3月に+0.275pt／+0.25ptで0.945%／1.175%、9月に各+0.25ptで1.195%／1.525%、12月1日に各+0.25ptで1.445%／1.775%。年間の上げ幅は0.775pt／0.85pt。">三菱UFJと三井住友の変動最優遇：1〜2月は0.670%／0.925%、3月に+0.275pt／+0.25ptで0.945%／1.175%、9月に各+0.25ptで1.195%／1.525%、12月1日に各+0.25ptで1.445%／1.775%。年間の上げ幅は0.775pt／0.85pt。</span></p>
+      <div class="idx-sleg-row"><span class="idx-sleg"><i class="idx-sleg-chip s1"></i><span class="lang-cn">三菱UFJ银行</span><span class="lang-jp" data-jp="三菱UFJ銀行">三菱UFJ銀行</span></span><span class="idx-sleg"><i class="idx-sleg-chip s2"></i><span class="lang-cn">三井住友银行</span><span class="lang-jp" data-jp="三井住友銀行">三井住友銀行</span></span></div>
+      <p class="idx-srcnote"><span class="lang-cn">数据来源：三菱UFJ銀行「変動金利の基準金利見直しについて」（2026年3月・9月・12月改定）、三井住友銀行発表、各紙報道（2026年3月・12月）</span><span class="lang-jp" data-jp="出典：三菱UFJ銀行「変動金利の基準金利見直しについて」（2026年3月・9月・12月改定）、三井住友銀行発表、各紙報道（2026年3月・12月）">出典：三菱UFJ銀行「変動金利の基準金利見直しについて」（2026年3月・9月・12月改定）、三井住友銀行発表、各紙報道（2026年3月・12月）</span></p>
     </div><div class="idx-info st-watch" data-idx="3">
       <div class="idx-info-head">
         <div class="idx-info-title">
@@ -622,18 +638,18 @@ html.theme-dark .idx-insight { border: 1px solid #25507a; }
         </div>
         <div class="idx-info-now">
           <span class="idx-val"><span class="lang-cn">3.85%（12月）</span><span class="lang-jp" data-jp="3.85%（12月）">3.85%（12月）</span></span>
-          <span class="idx-delta up"><span class="lang-cn">较2025年12月 +1.88pt</span><span class="lang-jp" data-jp="2025年12月比 +1.88pt">2025年12月比 +1.88pt</span></span>
+          <span class="idx-delta up"><span class="lang-cn">较1月 +1.77pt</span><span class="lang-jp" data-jp="1月比 +1.77pt">1月比 +1.77pt</span></span>
         </div>
       </div>
       <div class="idx-info-meta">
         <span><span class="lang-cn">警戒线：超过 4%</span><span class="lang-jp" data-jp="警戒線：4%超">警戒線：4%超</span></span>
         <span class="idx-gap"><span class="lang-cn">距警戒线 0.15pt</span><span class="lang-jp" data-jp="警戒線まで 0.15pt">警戒線まで 0.15pt</span></span>
         <span><span class="lang-cn">出处：住宅金融支援机构</span><span class="lang-jp" data-jp="出所：住宅金融支援機構">出所：住宅金融支援機構</span></span>
-        <span><span class="lang-cn">区间：2026年12月（月度序列待核实）</span><span class="lang-jp" data-jp="期間：2026年12月（月次系列は未確認）">期間：2026年12月（月次系列は未確認）</span></span>
-        <span class="idx-dstatus ds-pending"><span class="lang-cn">月度序列：待核实（仅现值）</span><span class="lang-jp" data-jp="月次：未確認（現値のみ）">月次：未確認（現値のみ）</span></span>
+        <span><span class="lang-cn">区间：2026年1–12月</span><span class="lang-jp" data-jp="期間：2026年1–12月">期間：2026年1–12月</span></span>
+        <span class="idx-dstatus ds-verified"><span class="lang-cn">月度序列：已核实</span><span class="lang-jp" data-jp="月次：確認済">月次：確認済</span></span>
       </div>
-      <p class="idx-memo"><span class="lang-cn">Flat35（21–35年、融资率9成以下、新机构团信）12月最低/最多金利 3.85%，为2017年10月现行制度以来最高；2025年12月为1.97%。逐月序列尚未核实，暂不绘制曲线。</span><span class="lang-jp" data-jp="フラット35（21～35年・融資率9割以下・新機構団信付き）の12月金利は3.85%で2017年10月以降の最高。2025年12月は1.97%。月次系列は未確認のためグラフは未表示。">フラット35（21～35年・融資率9割以下・新機構団信付き）の12月金利は3.85%で2017年10月以降の最高。2025年12月は1.97%。月次系列は未確認のためグラフは未表示。</span></p>
-      <p class="idx-srcnote"><span class="lang-cn">数据来源：住宅金融支援機構 2026年12月適用金利（12月1日公表）</span><span class="lang-jp" data-jp="出典：住宅金融支援機構 2026年12月適用金利（12月1日公表）">出典：住宅金融支援機構 2026年12月適用金利（12月1日公表）</span></p>
+      <p class="idx-memo"><span class="lang-cn">Flat35（21–35年、融资率9成以下、新机构团信）月度最低利率：1月 2.08% 逐月上行至6月 3.21%，10月 3.83%，12月 3.85%，为2017年10月现行制度以来最高；2025年12月为1.97%。</span><span class="lang-jp" data-jp="フラット35（21〜35年・融資率9割以下・新機構団信付き）の月次最低金利：1月2.08%から6月3.21%へ上昇、10月3.83%、12月3.85%で2017年10月以降の最高。2025年12月は1.97%。">フラット35（21〜35年・融資率9割以下・新機構団信付き）の月次最低金利：1月2.08%から6月3.21%へ上昇、10月3.83%、12月3.85%で2017年10月以降の最高。2025年12月は1.97%。</span></p>
+      <p class="idx-srcnote"><span class="lang-cn">数据来源：住宅金融支援機構「フラット35 借入金利の推移（最低〜最高）令和5年4月から」（令和8年12月1日現在）の最低金利系列を月次抽出</span><span class="lang-jp" data-jp="出典：住宅金融支援機構「フラット35 借入金利の推移（最低〜最高）令和5年4月から」（令和8年12月1日現在）の最低金利系列から月次抽出">出典：住宅金融支援機構「フラット35 借入金利の推移（最低〜最高）令和5年4月から」（令和8年12月1日現在）の最低金利系列から月次抽出</span></p>
     </div><div class="idx-info st-watch" data-idx="4">
       <div class="idx-info-head">
         <div class="idx-info-title">
@@ -705,19 +721,19 @@ html.theme-dark .idx-insight { border: 1px solid #25507a; }
           <span class="idx-status"><span class="lang-cn">关注</span><span class="lang-jp" data-jp="注意">注意</span></span>
         </div>
         <div class="idx-info-now">
-          <span class="idx-val"><span class="lang-cn">136件（2025年）</span><span class="lang-jp" data-jp="136件（2025年）">136件（2025年）</span></span>
-          <span class="idx-delta flat"><span class="lang-cn">原表值</span><span class="lang-jp" data-jp="原表値">原表値</span></span>
+          <span class="idx-val"><span class="lang-cn">24件（11月，同比+14.2%）</span><span class="lang-jp" data-jp="24件（11月、前年同月比+14.2%）">24件（11月、前年同月比+14.2%）</span></span>
+          <span class="idx-delta down"><span class="lang-cn">1–11月累计 290 件（同比 −4.9%）</span><span class="lang-jp" data-jp="1〜11月累計 290件（前年同期比 −4.9%）">1〜11月累計 290件（前年同期比 −4.9%）</span></span>
         </div>
       </div>
       <div class="idx-info-meta">
         <span><span class="lang-cn">参考线：月度同比 +30%</span><span class="lang-jp" data-jp="参考線：前年同月比 +30%">参考線：前年同月比 +30%</span></span>
-        <span class="idx-gap"><span class="lang-cn">月均 11.3 件</span><span class="lang-jp" data-jp="月平均 11.3件">月平均 11.3件</span></span>
+        <span class="idx-gap"><span class="lang-cn">月均 26.4 件（1–11月）</span><span class="lang-jp" data-jp="月平均 26.4件（1〜11月）">月平均 26.4件（1〜11月）</span></span>
         <span><span class="lang-cn">出处：东京商工リサーチ</span><span class="lang-jp" data-jp="出所：東京商工リサーチ">出所：東京商工リサーチ</span></span>
-        <span><span class="lang-cn">区间：2026年月次（待核实）</span><span class="lang-jp" data-jp="期間：2026年月次（未確認）">期間：2026年月次（未確認）</span></span>
+        <span><span class="lang-cn">区间：2026年11月（月次序列待核实）</span><span class="lang-jp" data-jp="期間：2026年11月（月次系列は未確認）">期間：2026年11月（月次系列は未確認）</span></span>
         <span class="idx-dstatus ds-pending"><span class="lang-cn">月度序列：待核实（仅现值）</span><span class="lang-jp" data-jp="月次：未確認（現値のみ）">月次：未確認（現値のみ）</span></span>
       </div>
-      <p class="idx-memo"><span class="lang-cn">原表列示 2025 年不动产倒产 136 件（月均 11.3 件）；2026 年月次数据未查到可靠公开来源，暂不绘制曲线。</span><span class="lang-jp" data-jp="原表は2025年の不動産業倒産136件（月平均11.3件）。2026年の月次データは未確認のためグラフは未表示。">原表は2025年の不動産業倒産136件（月平均11.3件）。2026年の月次データは未確認のためグラフは未表示。</span></p>
-      <p class="idx-srcnote"><span class="lang-cn">数据来源：东京商工リサーチ（2025年值来自原表）</span><span class="lang-jp" data-jp="出典：東京商工リサーチ（2025年値は原表由来）">出典：東京商工リサーチ（2025年値は原表由来）</span></p>
+      <p class="idx-memo"><span class="lang-cn">东京商工リサーチ：11月单月 24 件（同比 +14.2%）；1–11月累计 290 件，低于上年同期 305 件（−4.9%），负债总额 616.43 亿円。按此节奏全年仍在 300 件以上。逐月件数仅零散公开，暂不绘制曲线。</span><span class="lang-jp" data-jp="東京商工リサーチ：11月単月24件（前年同月比+14.2%）、1〜11月累計290件で前年同期305件を下回る（−4.9%）、負債総額616.43億円。このペースなら通年300件超。月別件数は断片的な公開のみでグラフは未表示。">東京商工リサーチ：11月単月24件（前年同月比+14.2%）、1〜11月累計290件で前年同期305件を下回る（−4.9%）、負債総額616.43億円。このペースなら通年300件超。月別件数は断片的な公開のみでグラフは未表示。</span></p>
+      <p class="idx-srcnote"><span class="lang-cn">数据来源：东京商工リサーチ 不動産業倒産月次（2026年11月分）／原表2025年値</span><span class="lang-jp" data-jp="出典：東京商工リサーチ 不動産業倒産月次（2026年11月分）／原表2025年値">出典：東京商工リサーチ 不動産業倒産月次（2026年11月分）／原表2025年値</span></p>
     </div><div class="idx-info st-watch" data-idx="8">
       <div class="idx-info-head">
         <div class="idx-info-title">
@@ -737,7 +753,7 @@ html.theme-dark .idx-insight { border: 1px solid #25507a; }
         <span><span class="lang-cn">区间：2026年月次（待核实）</span><span class="lang-jp" data-jp="期間：2026年月次（未確認）">期間：2026年月次（未確認）</span></span>
         <span class="idx-dstatus ds-pending"><span class="lang-cn">月度序列：待核实（仅现值）</span><span class="lang-jp" data-jp="月次：未確認（現値のみ）">月次：未確認（現値のみ）</span></span>
       </div>
-      <p class="idx-memo"><span class="lang-cn">配当要求终期公告件数（东京地裁）：原表记「月100件级、连续3个月破百触发」，但未查到公开月次序列，暂不绘制曲线。</span><span class="lang-jp" data-jp="配当要求終期公告の件数（東京地裁）：原表は「月100件級、3か月連続で100件超なら発動」だが、公開月次系列は未確認のためグラフは未表示。">配当要求終期公告の件数（東京地裁）：原表は「月100件級、3か月連続で100件超なら発動」だが、公開月次系列は未確認のためグラフは未表示。</span></p>
+      <p class="idx-memo"><span class="lang-cn">配当要求终期公告件数（东京地裁）：原表记「月100件级、连续3个月破百触发」。全网检索后仍未找到按月公开的件数序列（法院仅公开竞売手続说明与个别公告），暂不绘制曲线，沿用原表口径。</span><span class="lang-jp" data-jp="配当要求終期公告の件数（東京地裁）：原表は「月100件級、3か月連続で100件超なら発動」。公開されている月次件数系列は見当たらず（裁判所は競売手続の説明と個別公告のみ）、グラフは未表示のまま原表の口径を踏襲。">配当要求終期公告の件数（東京地裁）：原表は「月100件級、3か月連続で100件超なら発動」。公開されている月次件数系列は見当たらず（裁判所は競売手続の説明と個別公告のみ）、グラフは未表示のまま原表の口径を踏襲。</span></p>
       <p class="idx-srcnote"><span class="lang-cn">数据来源：东京地方法院 竞卖公告（原表值，月度序列待核实）</span><span class="lang-jp" data-jp="出典：東京地方裁判所 競売公告（原表値、月次系列は未確認）">出典：東京地方裁判所 競売公告（原表値、月次系列は未確認）</span></p>
     </div><div class="idx-info st-safe" data-idx="9">
       <div class="idx-info-head">
@@ -773,7 +789,7 @@ html.theme-dark .idx-insight { border: 1px solid #25507a; }
     <span class="idx-lg-hint"><span class="lang-cn">点击上方指标或表格行切换；鼠标移到图上查看每月数值</span><span class="lang-jp" data-jp="上のタブまたは表の行で切替。グラフにカーソルを合わせると月次の値が表示されます。">上のタブまたは表の行で切替。グラフにカーソルを合わせると月次の値が表示されます。</span></span>
   </div>
 </div>
-<script type="application/json" id="idxData">[{"rank": 1, "name_cn": "日银政策利率", "name_jp": "日銀政策金利", "short_cn": "政策利率", "short_jp": "政策金利", "decimals": 2, "chart_unit": "%", "diff_unit": "pt", "threshold_value": 2.0, "threshold_mode": "upper", "threshold_short": "2.0%", "threshold_short_jp": "2.0%", "data_status": "verified", "months": ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"], "values": [0.75, 0.75, 0.75, 0.75, 0.75, 1.0, 1.0, 1.0, 1.25, 1.25, 1.25, 1.5]}, {"rank": 2, "name_cn": "10年国债利率", "name_jp": "10年国債利回り", "short_cn": "10年国债", "short_jp": "10年国債", "decimals": 2, "chart_unit": "%", "diff_unit": "pt", "threshold_value": 3.0, "threshold_mode": "upper", "threshold_short": "3%", "threshold_short_jp": "3%", "data_status": "verified", "months": ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"], "values": [2.2, 2.2, 2.24, 2.42, 2.65, 2.65, 2.77, 2.87, 2.99, 2.97, 2.81, 2.7]}, {"rank": 3, "name_cn": "大银行变动利率（最优惠）", "name_jp": "大手銀行変動金利（最優遇）", "short_cn": "变动利率", "short_jp": "変動金利", "decimals": 3, "chart_unit": "%", "diff_unit": "pt", "threshold_value": 2.0, "threshold_mode": "upper", "threshold_short": "2%", "threshold_short_jp": "2%", "data_status": "pending", "months": ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"], "values": [null, null, null, null, null, null, null, null, null, null, null, null]}, {"rank": 4, "name_cn": "长期固定（21–35年）最低利率", "name_jp": "長期固定（21–35年）最低金利", "short_cn": "长期固定", "short_jp": "長期固定", "decimals": 2, "chart_unit": "%", "diff_unit": "pt", "threshold_value": 4.0, "threshold_mode": "upper", "threshold_short": "4%", "threshold_short_jp": "4%", "data_status": "pending", "months": ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"], "values": [null, null, null, null, null, null, null, null, null, null, null, null]}, {"rank": 5, "name_cn": "都心6区中古挂牌价", "name_jp": "都心6区中古マンション価格", "short_cn": "都心6区挂牌价", "short_jp": "都心6区価格", "decimals": 3, "chart_unit": "亿円", "diff_unit": "亿円", "threshold_value": 1.7003, "threshold_mode": "lower", "threshold_short": "同比−5%", "threshold_short_jp": "前年比−5%", "data_status": "verified", "months": ["2025-12", "2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11"], "values": [1.8586, 1.8796, 1.8761, 1.8732, 1.8822, 1.8748, 1.8512, 1.8195, 1.8068, 1.7786, 1.752, 1.7146]}, {"rank": 6, "name_cn": "首都圈中古成交单价同比", "name_jp": "首都圏中古成約単価 前年比", "short_cn": "成交单价同比", "short_jp": "成約単価前年比", "decimals": 1, "chart_unit": "%", "diff_unit": "pt", "threshold_value": -10.0, "threshold_mode": "lower", "threshold_short": "−10%", "threshold_short_jp": "−10%", "data_status": "partial", "months": ["2025-12", "2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11"], "values": [null, 6.3, null, 9.3, 5.9, -3.9, null, -1.5, -3.8, -4.8, -6.9, -8.7]}, {"rank": 7, "name_cn": "23区中古在库户数", "name_jp": "23区中古在庫戸数", "short_cn": "23区在库", "short_jp": "23区在庫", "decimals": 0, "chart_unit": "户", "diff_unit": "户", "threshold_value": 18000, "threshold_mode": "upper", "threshold_short": "18,000户", "threshold_short_jp": "18,000戸", "data_status": "verified", "months": ["2025-12", "2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11"], "values": [12781, 12812, 13277, 13264, 13487, 13758, 14428, 14869, 15218, 16416, 17533, 18240]}, {"rank": 8, "name_cn": "不动产倒闭件数", "name_jp": "不動産業倒産件数", "short_cn": "倒闭件数", "short_jp": "倒産件数", "decimals": 0, "chart_unit": "件", "diff_unit": "件", "threshold_value": null, "threshold_mode": "none", "threshold_short": "同比+30%", "threshold_short_jp": "前年比+30%", "data_status": "pending", "months": ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"], "values": [null, null, null, null, null, null, null, null, null, null, null, null]}, {"rank": 9, "name_cn": "法拍先行指标（配当要求终期公告）", "name_jp": "競売先行指標（配当要求終期公告）", "short_cn": "法拍先行", "short_jp": "競売先行", "decimals": 0, "chart_unit": "件", "diff_unit": "件", "threshold_value": 100, "threshold_mode": "upper", "threshold_short": "100件", "threshold_short_jp": "100件", "data_status": "pending", "months": ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"], "values": [null, null, null, null, null, null, null, null, null, null, null, null]}, {"rank": 10, "name_cn": "美元兑日元", "name_jp": "米ドル／円", "short_cn": "美元日元", "short_jp": "ドル円", "decimals": 2, "chart_unit": "円", "diff_unit": "円", "threshold_value": 150.0, "threshold_mode": "lower", "threshold_short": "150円", "threshold_short_jp": "150円", "data_status": "verified", "months": ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"], "values": [156.65, 155.1, 158.68, 159.12, 158.15, 160.77, 162.33, 158.85, 156.42, 157.97, 158.95, 161.21]}]</script>
+<script type="application/json" id="idxData">[{"rank": 1, "name_cn": "日银政策利率", "name_jp": "日銀政策金利", "short_cn": "政策利率", "short_jp": "政策金利", "decimals": 2, "chart_unit": "%", "diff_unit": "pt", "threshold_value": 2.0, "threshold_mode": "upper", "threshold_short": "2.0%", "threshold_short_jp": "2.0%", "data_status": "verified", "chart_type": "line", "series": [], "months": ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"], "values": [0.75, 0.75, 0.75, 0.75, 0.75, 1.0, 1.0, 1.0, 1.25, 1.25, 1.25, 1.5]}, {"rank": 2, "name_cn": "10年国债利率", "name_jp": "10年国債利回り", "short_cn": "10年国债", "short_jp": "10年国債", "decimals": 2, "chart_unit": "%", "diff_unit": "pt", "threshold_value": 3.0, "threshold_mode": "upper", "threshold_short": "3%", "threshold_short_jp": "3%", "data_status": "verified", "chart_type": "line", "series": [], "months": ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"], "values": [2.2, 2.2, 2.24, 2.42, 2.65, 2.65, 2.77, 2.87, 2.99, 2.97, 2.81, 2.7]}, {"rank": 3, "name_cn": "大银行变动利率（最优惠）", "name_jp": "大手銀行変動金利（最優遇）", "short_cn": "变动利率", "short_jp": "変動金利", "decimals": 3, "chart_unit": "%", "diff_unit": "pt", "threshold_value": 2.0, "threshold_mode": "upper", "threshold_short": "2%", "threshold_short_jp": "2%", "data_status": "verified", "chart_type": "bar", "series": [{"name_cn": "三菱UFJ银行", "name_jp": "三菱UFJ銀行", "short_cn": "三菱UFJ", "short_jp": "三菱UFJ", "values": [0.67, 0.67, 0.945, 0.945, 0.945, 0.945, 0.945, 0.945, 1.195, 1.195, 1.195, 1.445]}, {"name_cn": "三井住友银行", "name_jp": "三井住友銀行", "short_cn": "三井住友", "short_jp": "三井住友", "values": [0.925, 0.925, 1.175, 1.175, 1.175, 1.175, 1.175, 1.175, 1.525, 1.525, 1.525, 1.775]}], "months": ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"], "values": [0.67, 0.67, 0.945, 0.945, 0.945, 0.945, 0.945, 0.945, 1.195, 1.195, 1.195, 1.445]}, {"rank": 4, "name_cn": "长期固定（21–35年）最低利率", "name_jp": "長期固定（21–35年）最低金利", "short_cn": "长期固定", "short_jp": "長期固定", "decimals": 2, "chart_unit": "%", "diff_unit": "pt", "threshold_value": 4.0, "threshold_mode": "upper", "threshold_short": "4%", "threshold_short_jp": "4%", "data_status": "verified", "chart_type": "line", "series": [], "months": ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"], "values": [2.08, 2.26, 2.25, 2.49, 2.71, 3.21, 3.14, 3.29, 3.46, 3.83, 3.81, 3.85]}, {"rank": 5, "name_cn": "都心6区中古挂牌价", "name_jp": "都心6区中古マンション価格", "short_cn": "都心6区挂牌价", "short_jp": "都心6区価格", "decimals": 3, "chart_unit": "亿円", "diff_unit": "亿円", "threshold_value": 1.7003, "threshold_mode": "lower", "threshold_short": "同比−5%", "threshold_short_jp": "前年比−5%", "data_status": "verified", "chart_type": "line", "series": [], "months": ["2025-12", "2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11"], "values": [1.8586, 1.8796, 1.8761, 1.8732, 1.8822, 1.8748, 1.8512, 1.8195, 1.8068, 1.7786, 1.752, 1.7146]}, {"rank": 6, "name_cn": "首都圈中古成交单价同比", "name_jp": "首都圏中古成約単価 前年比", "short_cn": "成交单价同比", "short_jp": "成約単価前年比", "decimals": 1, "chart_unit": "%", "diff_unit": "pt", "threshold_value": -10.0, "threshold_mode": "lower", "threshold_short": "−10%", "threshold_short_jp": "−10%", "data_status": "partial", "chart_type": "line", "series": [], "months": ["2025-12", "2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11"], "values": [null, 6.3, null, 9.3, 5.9, -3.9, null, -1.5, -3.8, -4.8, -6.9, -8.7]}, {"rank": 7, "name_cn": "23区中古在库户数", "name_jp": "23区中古在庫戸数", "short_cn": "23区在库", "short_jp": "23区在庫", "decimals": 0, "chart_unit": "户", "diff_unit": "户", "threshold_value": 18000, "threshold_mode": "upper", "threshold_short": "18,000户", "threshold_short_jp": "18,000戸", "data_status": "verified", "chart_type": "line", "series": [], "months": ["2025-12", "2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11"], "values": [12781, 12812, 13277, 13264, 13487, 13758, 14428, 14869, 15218, 16416, 17533, 18240]}, {"rank": 8, "name_cn": "不动产倒闭件数", "name_jp": "不動産業倒産件数", "short_cn": "倒闭件数", "short_jp": "倒産件数", "decimals": 0, "chart_unit": "件", "diff_unit": "件", "threshold_value": null, "threshold_mode": "none", "threshold_short": "同比+30%", "threshold_short_jp": "前年比+30%", "data_status": "pending", "chart_type": "line", "series": [], "months": ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"], "values": [null, null, null, null, null, null, null, null, null, null, null, null]}, {"rank": 9, "name_cn": "法拍先行指标（配当要求终期公告）", "name_jp": "競売先行指標（配当要求終期公告）", "short_cn": "法拍先行", "short_jp": "競売先行", "decimals": 0, "chart_unit": "件", "diff_unit": "件", "threshold_value": 100, "threshold_mode": "upper", "threshold_short": "100件", "threshold_short_jp": "100件", "data_status": "pending", "chart_type": "line", "series": [], "months": ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"], "values": [null, null, null, null, null, null, null, null, null, null, null, null]}, {"rank": 10, "name_cn": "美元兑日元", "name_jp": "米ドル／円", "short_cn": "美元日元", "short_jp": "ドル円", "decimals": 2, "chart_unit": "円", "diff_unit": "円", "threshold_value": 150.0, "threshold_mode": "lower", "threshold_short": "150円", "threshold_short_jp": "150円", "data_status": "verified", "chart_type": "line", "series": [], "months": ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"], "values": [156.65, 155.1, 158.68, 159.12, 158.15, 160.77, 162.33, 158.85, 156.42, 157.97, 158.95, 161.21]}]</script>
 <script>
 (function () {
   var dataEl = document.getElementById('idxData');
@@ -811,6 +827,15 @@ html.theme-dark .idx-insight { border: 1px solid #25507a; }
 
   function scaleFor(d) {
     var pts = d.values.filter(function (v) { return v !== null && v !== undefined && !isNaN(v); });
+    if (d.chart_type === 'bar' && d.series && d.series.length) {
+      pts = [];
+      d.series.forEach(function (s) {
+        (s.values || []).forEach(function (v) {
+          if (v !== null && v !== undefined && !isNaN(v)) pts.push(v);
+        });
+      });
+      pts.push(0);
+    }
     if (d.threshold_value !== null && d.threshold_value !== undefined && d.threshold_mode !== 'none') {
       pts.push(d.threshold_value);
     }
@@ -861,7 +886,16 @@ html.theme-dark .idx-insight { border: 1px solid #25507a; }
     while (svg.firstChild) svg.removeChild(svg.firstChild);
 
     var vals = d.values, months = d.months, n = vals.length;
+    var isBar = (d.chart_type === 'bar') && d.series && d.series.length > 0;
     var nums = vals.filter(function (v) { return v !== null && v !== undefined && !isNaN(v); });
+    if (isBar) {
+      nums = [];
+      d.series.forEach(function (s) {
+        (s.values || []).forEach(function (v) {
+          if (v !== null && v !== undefined && !isNaN(v)) nums.push(v);
+        });
+      });
+    }
     if (!nums.length) {
       geo = { hasSeries: false };
       var PH = 200;
@@ -876,9 +910,10 @@ html.theme-dark .idx-insight { border: 1px solid #25507a; }
     }
     var sc = scaleFor(d);
     var L = narrow ? 46 : 62, R = W - 16, T = 20, B = H - 44;
-    function X(i) { return L + (R - L) * (i / (n - 1)); }
+    var band = (R - L) / n;
+    function X(i) { return isBar ? (L + band * (i + 0.5)) : (L + (R - L) * (i / (n - 1))); }
     function Y(v) { return B - (v - sc.min) / (sc.max - sc.min) * (B - T); }
-    geo = { X: X, Y: Y, L: L, R: R, T: T, B: B, W: W, H: H, vals: vals, months: months, d: d };
+    geo = { hasSeries: true, X: X, Y: Y, L: L, R: R, T: T, B: B, W: W, H: H, band: band, bar: isBar, series: isBar ? d.series : null, vals: vals, months: months, d: d };
 
     var mode = d.threshold_mode, thr = d.threshold_value;
     var hasThr = thr !== null && thr !== undefined && mode !== 'none';
@@ -921,6 +956,32 @@ html.theme-dark .idx-insight { border: 1px solid #25507a; }
       svg.appendChild(tx);
     });
 
+    if (isBar) {
+      var ns = d.series.length;
+      var bw = Math.min(band * (ns > 1 ? 0.34 : 0.5), narrow ? 11 : 22);
+      var bgap = Math.max(1.5, bw * 0.2);
+      var totW = ns * bw + (ns - 1) * bgap;
+      d.series.forEach(function (s, si) {
+        (s.values || []).forEach(function (v, i) {
+          if (v === null || v === undefined || isNaN(v)) return;
+          var x0 = L + band * i + (band - totW) / 2 + si * (bw + bgap);
+          var y0 = Y(v);
+          var h = Math.max(1.5, B - y0);
+          var rect = el('rect', {
+            x: x0.toFixed(1), y: y0.toFixed(1), width: bw.toFixed(1), height: h.toFixed(1),
+            rx: Math.min(3, bw / 3)
+          }, 'idx-bar s' + (si + 1));
+          rect.setAttribute('data-m', i);
+          rect.setAttribute('data-s', si);
+          svg.appendChild(rect);
+          if (!narrow) {
+            var bl = el('text', { x: (x0 + bw / 2).toFixed(1), y: (y0 - 5).toFixed(1), 'text-anchor': 'middle' }, 'idx-barlab');
+            bl.textContent = fmt(v, d.decimals);
+            svg.appendChild(bl);
+          }
+        });
+      });
+    } else {
     var lineD = '';
     var seg = [];
     vals.forEach(function (v, i) {
@@ -955,6 +1016,7 @@ html.theme-dark .idx-insight { border: 1px solid #25507a; }
         svg.appendChild(tx);
       });
     }
+    }
 
     var hline = el('line', { x1: 0, y1: T, x2: 0, y2: B }, 'idx-hover-line');
     hline.setAttribute('id', 'idxHoverLine');
@@ -966,8 +1028,65 @@ html.theme-dark .idx-insight { border: 1px solid #25507a; }
     svg.appendChild(hdot);
   }
 
+  function showBar(i) {
+    var d = geo.d, m = geo.months[i], jp = isJP();
+    var px = geo.X(i);
+    var hl = svg.querySelector('#idxHoverLine'), hd = svg.querySelector('#idxHoverDot');
+    if (hl) { hl.setAttribute('x1', px); hl.setAttribute('x2', px); hl.style.display = ''; }
+    if (hd) hd.style.display = 'none';
+    var html = '<div class="idx-tt-month">' + monthFull(m) + '</div>';
+    var hiV = null;
+    d.series.forEach(function (s, si) {
+      var v = (s.values || [])[i];
+      var has = v !== null && v !== undefined && !isNaN(v);
+      var name = jp ? (s.short_jp || s.name_jp || '') : (s.short_cn || s.name_cn || '');
+      var cell = has ? (fmt(v, d.decimals) + (d.chart_unit || '')) : '—';
+      var diffTxt = '';
+      if (has && i > 0) {
+        var pv = (s.values || [])[i - 1];
+        if (pv !== null && pv !== undefined && !isNaN(pv)) {
+          var df = v - pv;
+          if (Math.abs(df) > 1e-9) {
+            diffTxt = '<em class="idx-tt-diff">' + (df > 0 ? '+' : '') + fmt(df, d.decimals) + (d.diff_unit || d.chart_unit || '') + '</em>';
+          }
+        }
+      }
+      if (has && (hiV === null || v > hiV)) hiV = v;
+      html += '<div class="idx-tt-row"><span><i class="idx-tt-chip s' + (si + 1) + '"></i>' + name + '</span><b>' + cell + diffTxt + '</b></div>';
+    });
+    if (hiV !== null && d.threshold_value !== null && d.threshold_value !== undefined && d.threshold_mode !== 'none') {
+      var thr = d.threshold_value, gap, reached = false;
+      if (d.threshold_mode === 'lower') { gap = hiV - thr; reached = gap <= 0; }
+      else if (d.threshold_mode === 'upper') { gap = thr - hiV; reached = gap <= 0; }
+      if (d.threshold_mode === 'ref') {
+        html += '<div class="idx-tt-row"><span>' + (jp ? '\u53c2\u8003\u7dda' : '\u53c2\u8003\u7ebf') + '</span><b>'
+              + (jp ? (d.threshold_short_jp || d.threshold_short) : d.threshold_short) + '</b></div>';
+      } else {
+        html += '<div class="idx-tt-row"><span>' + (jp ? '\u8b66\u6212\u7dda\u307e\u3067' : '\u8ddd\u8b66\u6212\u7ebf') + '</span><b>'
+              + (reached ? (jp ? '\u5230\u9054' : '\u5df2\u89e6\u53ca') : fmt(Math.abs(gap), d.decimals) + (d.diff_unit || d.chart_unit || ''))
+              + '</b></div>';
+      }
+    }
+    tooltip.innerHTML = html;
+    tooltip.hidden = false;
+    var boxRectB = box.getBoundingClientRect();
+    var svgRectB = svg.getBoundingClientRect();
+    var pxPixB = svgRectB.left - boxRectB.left + px * (svgRectB.width / geo.W);
+    var pyPixB = svgRectB.top - boxRectB.top + geo.T * (svgRectB.height / geo.H);
+    var twB = tooltip.offsetWidth, thB = tooltip.offsetHeight;
+    var leftB = pxPixB + 14;
+    if (leftB + twB > boxRectB.width - 4) leftB = pxPixB - twB - 14;
+    if (leftB < 4) leftB = 4;
+    var topB = pyPixB - thB - 8;
+    if (topB < 4) topB = pyPixB + 16;
+    if (topB + thB > boxRectB.height - 4) topB = boxRectB.height - thB - 4;
+    tooltip.style.left = leftB + 'px';
+    tooltip.style.top = topB + 'px';
+  }
+
   function showAt(i) {
     if (!geo || !geo.hasSeries || i < 0 || i >= geo.vals.length) return;
+    if (geo.bar) { showBar(i); return; }
     var d = geo.d, v = geo.vals[i], m = geo.months[i];
     var missing = (v === null || v === undefined || isNaN(v));
     var px = geo.X(i), py = missing ? geo.B : geo.Y(v);
@@ -1047,7 +1166,12 @@ html.theme-dark .idx-insight { border: 1px solid #25507a; }
     var rect = svg.getBoundingClientRect();
     var x = (e.clientX - rect.left) * (geo.W / rect.width);
     var n = geo.vals.length;
-    var i = Math.round((x - geo.L) / (geo.R - geo.L) * (n - 1));
+    var i;
+    if (geo.bar) {
+      i = Math.floor((x - geo.L) / geo.band);
+    } else {
+      i = Math.round((x - geo.L) / (geo.R - geo.L) * (n - 1));
+    }
     if (i < 0) i = 0;
     if (i > n - 1) i = n - 1;
     return i;
@@ -1097,8 +1221,7 @@ html.theme-dark .idx-insight { border: 1px solid #25507a; }
 </script>
 
     <div class="idx-insight">
-      <span class="idx-insight-tag">なるほど</span>
-      <span class="lang-cn">不用预测市场，只要比别人早一个月看到拐点。把这 10 个数放进每月例会第一页。</span><span class="lang-jp" data-jp="市場を予測する必要はない。誰より1か月早く転換点を見つけるだけだ。この10の数字を毎月の定例会の1ページ目に。">市場を予測する必要はない。誰より1か月早く転換点を見つけるだけだ。この10の数字を毎月の定例会の1ページ目に。</span>
+      <p class="idx-insight-line">不用预测市场，只要比别人早一个月看到拐点。</p>
     </div>
     <p class="idx-note"><span class="lang-cn">口径说明：月度序列逐项来自公开原始统计（财务省国债利率、东京カンテイ、日本银行、FRED 等，出处见各指标）；「已核实」为12个月全部核实，「部分」为个别月份未查到（留空），「待核实」仅现值可确认、不绘制曲线。原表个别阈值与实际量级不符处已按实修正（见各指标说明）。</span><span class="lang-jp" data-jp="注記：月次系列は公開統計（財務省国債金利、東京カンテイ、日本銀行、FRED 等）に基づく。「確認済」は12か月すべて確認済、「一部」は未確認月あり（空白）、「未確認」は現値のみでグラフ非表示。原表の閾値で実勢と合わない箇所は修正済み。">注記：月次系列は公開統計（財務省国債金利、東京カンテイ、日本銀行、FRED 等）に基づく。「確認済」は12か月すべて確認済、「一部」は未確認月あり（空白）、「未確認」は現値のみでグラフ非表示。原表の閾値で実勢と合わない箇所は修正済み。</span></p>
   </section>

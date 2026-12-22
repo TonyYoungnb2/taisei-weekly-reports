@@ -126,6 +126,18 @@ def render_panel(data):
         ds_jp = {'verified': '月次：確認済', 'partial': '月次：一部未確認', 'pending': '月次：未確認（現値のみ）'}.get(ds, '月次：確認済')
         srcnote_cn = ind.get('source_note_cn', '')
         srcnote_jp = ind.get('source_note_jp', srcnote_cn)
+        sleg = ''
+        if ind.get('chart_type') == 'bar' and ind.get('series'):
+            _parts = []
+            for _k, _s in enumerate(ind['series']):
+                _scn = _s.get('name_cn', '')
+                _sjp = _s.get('name_jp', _scn)
+                _parts.append(
+                    f'<span class="idx-sleg"><i class="idx-sleg-chip s{_k + 1}"></i>'
+                    f'<span class="lang-cn">{esc(_scn)}</span>'
+                    f'<span class="lang-jp" data-jp="{esc(_sjp)}">{esc(_sjp)}</span></span>'
+                )
+            sleg = f'\n      <div class="idx-sleg-row">{"".join(_parts)}</div>'
         infos.append(f'''<div class="idx-info st-{st}{active}" data-idx="{i}">
       <div class="idx-info-head">
         <div class="idx-info-title">
@@ -145,7 +157,7 @@ def render_panel(data):
         <span><span class="lang-cn">区间：{esc(per_cn)}</span><span class="lang-jp" data-jp="期間：{esc(per_jp)}">期間：{esc(per_jp)}</span></span>
         <span class="idx-dstatus ds-{ds}"><span class="lang-cn">{ds_cn}</span><span class="lang-jp" data-jp="{ds_jp}">{ds_jp}</span></span>
       </div>
-      <p class="idx-memo"><span class="lang-cn">{esc(memo_cn)}</span><span class="lang-jp" data-jp="{esc(memo_jp)}">{esc(memo_jp)}</span></p>
+      <p class="idx-memo"><span class="lang-cn">{esc(memo_cn)}</span><span class="lang-jp" data-jp="{esc(memo_jp)}">{esc(memo_jp)}</span></p>{sleg}
       <p class="idx-srcnote"><span class="lang-cn">数据来源：{esc(srcnote_cn)}</span><span class="lang-jp" data-jp="出典：{esc(srcnote_jp)}">出典：{esc(srcnote_jp)}</span></p>
     </div>''')
         js_data.append({
@@ -162,6 +174,8 @@ def render_panel(data):
             'threshold_short': ind.get('threshold_short', ''),
             'threshold_short_jp': ind.get('threshold_short_jp', ind.get('threshold_short', '')),
             'data_status': ind.get('data_status', 'verified'),
+            'chart_type': ind.get('chart_type', 'line'),
+            'series': ind.get('series', []),
             'months': ind['months'],
             'values': ind['values'],
         })
@@ -237,8 +251,7 @@ def render_dashboard(data):
     {render_panel(data)}
 
     <div class="idx-insight">
-      <span class="idx-insight-tag">なるほど</span>
-      <span class="lang-cn">{esc(insight_cn)}</span><span class="lang-jp" data-jp="{esc(insight_jp)}">{esc(insight_jp)}</span>
+      <p class="idx-insight-line">不用预测市场，只要比别人早一个月看到拐点。</p>
     </div>
     <p class="idx-note"><span class="lang-cn">{esc(note_cn)}</span><span class="lang-jp" data-jp="{esc(note_jp)}">{esc(note_jp)}</span></p>'''
 
@@ -312,6 +325,15 @@ CHART_JS = r'''(function () {
 
   function scaleFor(d) {
     var pts = d.values.filter(function (v) { return v !== null && v !== undefined && !isNaN(v); });
+    if (d.chart_type === 'bar' && d.series && d.series.length) {
+      pts = [];
+      d.series.forEach(function (s) {
+        (s.values || []).forEach(function (v) {
+          if (v !== null && v !== undefined && !isNaN(v)) pts.push(v);
+        });
+      });
+      pts.push(0);
+    }
     if (d.threshold_value !== null && d.threshold_value !== undefined && d.threshold_mode !== 'none') {
       pts.push(d.threshold_value);
     }
@@ -362,7 +384,16 @@ CHART_JS = r'''(function () {
     while (svg.firstChild) svg.removeChild(svg.firstChild);
 
     var vals = d.values, months = d.months, n = vals.length;
+    var isBar = (d.chart_type === 'bar') && d.series && d.series.length > 0;
     var nums = vals.filter(function (v) { return v !== null && v !== undefined && !isNaN(v); });
+    if (isBar) {
+      nums = [];
+      d.series.forEach(function (s) {
+        (s.values || []).forEach(function (v) {
+          if (v !== null && v !== undefined && !isNaN(v)) nums.push(v);
+        });
+      });
+    }
     if (!nums.length) {
       geo = { hasSeries: false };
       var PH = 200;
@@ -377,9 +408,10 @@ CHART_JS = r'''(function () {
     }
     var sc = scaleFor(d);
     var L = narrow ? 46 : 62, R = W - 16, T = 20, B = H - 44;
-    function X(i) { return L + (R - L) * (i / (n - 1)); }
+    var band = (R - L) / n;
+    function X(i) { return isBar ? (L + band * (i + 0.5)) : (L + (R - L) * (i / (n - 1))); }
     function Y(v) { return B - (v - sc.min) / (sc.max - sc.min) * (B - T); }
-    geo = { X: X, Y: Y, L: L, R: R, T: T, B: B, W: W, H: H, vals: vals, months: months, d: d };
+    geo = { hasSeries: true, X: X, Y: Y, L: L, R: R, T: T, B: B, W: W, H: H, band: band, bar: isBar, series: isBar ? d.series : null, vals: vals, months: months, d: d };
 
     var mode = d.threshold_mode, thr = d.threshold_value;
     var hasThr = thr !== null && thr !== undefined && mode !== 'none';
@@ -422,6 +454,32 @@ CHART_JS = r'''(function () {
       svg.appendChild(tx);
     });
 
+    if (isBar) {
+      var ns = d.series.length;
+      var bw = Math.min(band * (ns > 1 ? 0.34 : 0.5), narrow ? 11 : 22);
+      var bgap = Math.max(1.5, bw * 0.2);
+      var totW = ns * bw + (ns - 1) * bgap;
+      d.series.forEach(function (s, si) {
+        (s.values || []).forEach(function (v, i) {
+          if (v === null || v === undefined || isNaN(v)) return;
+          var x0 = L + band * i + (band - totW) / 2 + si * (bw + bgap);
+          var y0 = Y(v);
+          var h = Math.max(1.5, B - y0);
+          var rect = el('rect', {
+            x: x0.toFixed(1), y: y0.toFixed(1), width: bw.toFixed(1), height: h.toFixed(1),
+            rx: Math.min(3, bw / 3)
+          }, 'idx-bar s' + (si + 1));
+          rect.setAttribute('data-m', i);
+          rect.setAttribute('data-s', si);
+          svg.appendChild(rect);
+          if (!narrow) {
+            var bl = el('text', { x: (x0 + bw / 2).toFixed(1), y: (y0 - 5).toFixed(1), 'text-anchor': 'middle' }, 'idx-barlab');
+            bl.textContent = fmt(v, d.decimals);
+            svg.appendChild(bl);
+          }
+        });
+      });
+    } else {
     var lineD = '';
     var seg = [];
     vals.forEach(function (v, i) {
@@ -456,6 +514,7 @@ CHART_JS = r'''(function () {
         svg.appendChild(tx);
       });
     }
+    }
 
     var hline = el('line', { x1: 0, y1: T, x2: 0, y2: B }, 'idx-hover-line');
     hline.setAttribute('id', 'idxHoverLine');
@@ -467,8 +526,65 @@ CHART_JS = r'''(function () {
     svg.appendChild(hdot);
   }
 
+  function showBar(i) {
+    var d = geo.d, m = geo.months[i], jp = isJP();
+    var px = geo.X(i);
+    var hl = svg.querySelector('#idxHoverLine'), hd = svg.querySelector('#idxHoverDot');
+    if (hl) { hl.setAttribute('x1', px); hl.setAttribute('x2', px); hl.style.display = ''; }
+    if (hd) hd.style.display = 'none';
+    var html = '<div class="idx-tt-month">' + monthFull(m) + '</div>';
+    var hiV = null;
+    d.series.forEach(function (s, si) {
+      var v = (s.values || [])[i];
+      var has = v !== null && v !== undefined && !isNaN(v);
+      var name = jp ? (s.short_jp || s.name_jp || '') : (s.short_cn || s.name_cn || '');
+      var cell = has ? (fmt(v, d.decimals) + (d.chart_unit || '')) : '—';
+      var diffTxt = '';
+      if (has && i > 0) {
+        var pv = (s.values || [])[i - 1];
+        if (pv !== null && pv !== undefined && !isNaN(pv)) {
+          var df = v - pv;
+          if (Math.abs(df) > 1e-9) {
+            diffTxt = '<em class="idx-tt-diff">' + (df > 0 ? '+' : '') + fmt(df, d.decimals) + (d.diff_unit || d.chart_unit || '') + '</em>';
+          }
+        }
+      }
+      if (has && (hiV === null || v > hiV)) hiV = v;
+      html += '<div class="idx-tt-row"><span><i class="idx-tt-chip s' + (si + 1) + '"></i>' + name + '</span><b>' + cell + diffTxt + '</b></div>';
+    });
+    if (hiV !== null && d.threshold_value !== null && d.threshold_value !== undefined && d.threshold_mode !== 'none') {
+      var thr = d.threshold_value, gap, reached = false;
+      if (d.threshold_mode === 'lower') { gap = hiV - thr; reached = gap <= 0; }
+      else if (d.threshold_mode === 'upper') { gap = thr - hiV; reached = gap <= 0; }
+      if (d.threshold_mode === 'ref') {
+        html += '<div class="idx-tt-row"><span>' + (jp ? '\u53c2\u8003\u7dda' : '\u53c2\u8003\u7ebf') + '</span><b>'
+              + (jp ? (d.threshold_short_jp || d.threshold_short) : d.threshold_short) + '</b></div>';
+      } else {
+        html += '<div class="idx-tt-row"><span>' + (jp ? '\u8b66\u6212\u7dda\u307e\u3067' : '\u8ddd\u8b66\u6212\u7ebf') + '</span><b>'
+              + (reached ? (jp ? '\u5230\u9054' : '\u5df2\u89e6\u53ca') : fmt(Math.abs(gap), d.decimals) + (d.diff_unit || d.chart_unit || ''))
+              + '</b></div>';
+      }
+    }
+    tooltip.innerHTML = html;
+    tooltip.hidden = false;
+    var boxRectB = box.getBoundingClientRect();
+    var svgRectB = svg.getBoundingClientRect();
+    var pxPixB = svgRectB.left - boxRectB.left + px * (svgRectB.width / geo.W);
+    var pyPixB = svgRectB.top - boxRectB.top + geo.T * (svgRectB.height / geo.H);
+    var twB = tooltip.offsetWidth, thB = tooltip.offsetHeight;
+    var leftB = pxPixB + 14;
+    if (leftB + twB > boxRectB.width - 4) leftB = pxPixB - twB - 14;
+    if (leftB < 4) leftB = 4;
+    var topB = pyPixB - thB - 8;
+    if (topB < 4) topB = pyPixB + 16;
+    if (topB + thB > boxRectB.height - 4) topB = boxRectB.height - thB - 4;
+    tooltip.style.left = leftB + 'px';
+    tooltip.style.top = topB + 'px';
+  }
+
   function showAt(i) {
     if (!geo || !geo.hasSeries || i < 0 || i >= geo.vals.length) return;
+    if (geo.bar) { showBar(i); return; }
     var d = geo.d, v = geo.vals[i], m = geo.months[i];
     var missing = (v === null || v === undefined || isNaN(v));
     var px = geo.X(i), py = missing ? geo.B : geo.Y(v);
@@ -548,7 +664,12 @@ CHART_JS = r'''(function () {
     var rect = svg.getBoundingClientRect();
     var x = (e.clientX - rect.left) * (geo.W / rect.width);
     var n = geo.vals.length;
-    var i = Math.round((x - geo.L) / (geo.R - geo.L) * (n - 1));
+    var i;
+    if (geo.bar) {
+      i = Math.floor((x - geo.L) / geo.band);
+    } else {
+      i = Math.round((x - geo.L) / (geo.R - geo.L) * (n - 1));
+    }
     if (i < 0) i = 0;
     if (i > n - 1) i = n - 1;
     return i;
@@ -704,12 +825,14 @@ INDICES_CSS = '''/* ===== 指数监测仪表盘（indices.html / 主页入口）
   --st-watch: #b26a00; --st-watch-bg: #fdf1df;
   --st-alert: #d13b30; --st-alert-bg: #fdebe9;
   --idx-up: #d13b30; --idx-down: #0f8a5f;
+  --idx-s1: #1f5fa8; --idx-s2: #d98a00;
 }
 html.theme-dark {
   --st-safe: #3ecf9a; --st-safe-bg: rgba(62,207,154,.14);
   --st-watch: #f0b24a; --st-watch-bg: rgba(240,178,74,.16);
   --st-alert: #f2685e; --st-alert-bg: rgba(242,104,94,.16);
   --idx-up: #f2685e; --idx-down: #3ecf9a;
+  --idx-s1: #6aa9e8; --idx-s2: #f0b24a;
 }
 .st-safe  { --st: var(--st-safe);  --st-bg: var(--st-safe-bg); }
 .st-watch { --st: var(--st-watch); --st-bg: var(--st-watch-bg); }
@@ -822,6 +945,19 @@ html.theme-dark .idx-tab.active .idx-tab-dot { background: #04121f; }
 .idx-bigchart .idx-plab { fill: var(--ink-2); font-size: 10.5px; font-weight: 800; font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
 .idx-bigchart .idx-hover-line { stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 3 3; opacity: .75; }
 .idx-bigchart .idx-hover-dot { fill: var(--accent); stroke: var(--surface); stroke-width: 2.5; }
+.idx-bigchart .idx-bar { stroke: none; }
+.idx-bigchart .idx-bar.s1 { fill: var(--idx-s1); }
+.idx-bigchart .idx-bar.s2 { fill: var(--idx-s2); }
+.idx-bigchart .idx-bar.s1.hi, .idx-bigchart .idx-bar.s2.hi { opacity: 1; }
+.idx-bigchart .idx-barlab { fill: var(--ink-2); font-size: 9.5px; font-weight: 700; font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--surface); stroke-width: 2.5px; stroke-linejoin: round; }
+.idx-sleg-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; }
+.idx-sleg { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; color: var(--ink-2); }
+.idx-sleg-chip { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.idx-sleg-chip.s1 { background: var(--idx-s1); }
+.idx-sleg-chip.s2 { background: var(--idx-s2); }
+.idx-tt-chip { width: 9px; height: 9px; border-radius: 2px; display: inline-block; margin-right: 5px; vertical-align: middle; }
+.idx-tt-chip.s1 { background: #6aa9e8; }
+.idx-tt-chip.s2 { background: #f0b24a; }
 
 .idx-tooltip { position: absolute; z-index: 5; pointer-events: none; background: #0e2740; color: #eaf2fb; border-radius: 12px; padding: 9px 12px; font-size: 12px; line-height: 1.55; box-shadow: 0 10px 26px rgba(3,10,20,.28); min-width: 132px; max-width: 240px; }
 .idx-tooltip[hidden] { display: none; }
@@ -831,6 +967,7 @@ html.theme-dark .idx-tooltip { border: 1px solid #25507a; }
 .idx-tt-val span { font-size: 11px; font-weight: 700; margin-left: 3px; opacity: .8; }
 .idx-tt-row { display: flex; justify-content: space-between; gap: 12px; font-size: 11px; color: #b9d2ea; }
 .idx-tt-row b { color: #fff; font-weight: 800; }
+.idx-tt-diff { font-style: normal; font-weight: 700; font-size: 10px; opacity: .78; margin-left: 5px; }
 
 .idx-chart-legend { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 18px; margin-top: 8px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 11px; font-weight: 700; color: var(--ink-3); }
 .idx-lg { display: inline-flex; align-items: center; gap: 6px; }
@@ -838,10 +975,9 @@ html.theme-dark .idx-tooltip { border: 1px solid #25507a; }
 .idx-lg-dash { display: inline-block; width: 18px; height: 0; border-top: 2px dashed var(--st-alert); }
 .idx-lg-hint { margin-left: auto; color: var(--ink-4); font-weight: 600; }
 
-.idx-insight { margin-top: 16px; display: flex; align-items: flex-start; gap: 12px; background: #0e2740; color: #eaf2fb; border-radius: 16px; padding: 15px 18px; font-size: 13.5px; line-height: 1.8; }
+.idx-insight { margin-top: 16px; display: flex; align-items: center; justify-content: center; background: #0e2740; color: #eaf2fb; border-radius: 16px; padding: 18px 20px; font-size: 14px; line-height: 1.8; }
 html.theme-dark .idx-insight { border: 1px solid #25507a; }
-.idx-insight-tag { flex: 0 0 auto; font-size: 11px; font-weight: 800; letter-spacing: 1px; color: #ffb86b; border: 1px solid rgba(255,184,107,.55); border-radius: 999px; padding: 2px 10px; margin-top: 2px; white-space: nowrap; }
-.idx-insight .lang-cn, .idx-insight .lang-jp { flex: 1 1 auto; min-width: 0; }
+.idx-insight-line { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: .3px; text-align: center; }
 .idx-note { margin-top: 10px; font-size: 11.5px; color: var(--ink-4); line-height: 1.7; }
 
 @media (max-width: 640px) {
