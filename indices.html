@@ -340,6 +340,11 @@ html.theme-dark .idx-tab.active .idx-tab-dot { background: #04121f; }
 .idx-delta.flat { color: var(--ink-3); background: var(--line); }
 .idx-info-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; font-size: 12px; font-weight: 700; color: var(--ink-3); line-height: 1.6; }
 .idx-info-meta .idx-gap { color: var(--st); font-weight: 800; }
+.idx-dstatus { font-weight: 800; font-size: 11px; padding: 1px 8px; border-radius: 999px; border: 1px solid transparent; }
+.idx-dstatus.ds-verified { color: var(--st-safe); background: var(--st-safe-bg); }
+.idx-dstatus.ds-partial { color: var(--st-watch); background: var(--st-watch-bg); }
+.idx-dstatus.ds-pending { color: var(--st-alert); background: var(--st-alert-bg); }
+.idx-srcnote { margin-top: 4px; font-size: 11px; color: var(--ink-4); line-height: 1.65; }
 .idx-memo { margin-top: 8px; font-size: 12.5px; color: var(--ink-2); line-height: 1.75; }
 
 .idx-chartbox { position: relative; margin-top: 6px; }
@@ -354,6 +359,8 @@ html.theme-dark .idx-tab.active .idx-tab-dot { background: #04121f; }
 .idx-bigchart .idx-line { fill: none; stroke: var(--accent); stroke-width: 2.8; stroke-linejoin: round; stroke-linecap: round; }
 .idx-bigchart .idx-pt { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
 .idx-bigchart .idx-pt-last { fill: var(--accent); stroke: var(--surface); stroke-width: 2.5; }
+.idx-bigchart .idx-empty { fill: var(--ink-3); font-size: 14px; font-weight: 800; }
+.idx-bigchart .idx-empty-sub { fill: var(--ink-4); font-size: 11.5px; font-weight: 600; }
 .idx-bigchart .idx-plab { fill: var(--ink-2); font-size: 10.5px; font-weight: 800; font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
 .idx-bigchart .idx-hover-line { stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 3 3; opacity: .75; }
 .idx-bigchart .idx-hover-dot { fill: var(--accent); stroke: var(--surface); stroke-width: 2.5; }
@@ -432,7 +439,7 @@ html.theme-dark .idx-insight { border: 1px solid #25507a; }
     <div class="titlerule"></div>
     <p class="lede"><span class="lang-cn">政策利率、国债、房贷、地价、库存、倒闭、法拍与汇率——10 个核心指标的近一年走势与警戒线，每月例会第一页。</span><span class="lang-jp">政策金利・国債・住宅ローン・地価・在庫・倒産・競売・為替——10の主要指標の直近1年の推移と警戒線。毎月の定例会の1ページ目に。</span></p>
     <div class="masthead-meta">
-      <span><span class="lang-cn">更新至 2026年12月</span><span class="lang-jp">更新 2026年12月</span></span>
+      <span><span class="lang-cn">更新至 2026年12月（数据至11月，利率/汇率至12月中旬）</span><span class="lang-jp">更新 2026年12月（データは11月まで、金利・為替は12月中旬まで）</span></span>
       <span class="dot"></span>
       <span>10 <span class="lang-cn">个指标</span><span class="lang-jp">指標</span></span>
       <span class="dot"></span>
@@ -445,11 +452,11 @@ html.theme-dark .idx-insight { border: 1px solid #25507a; }
   <section class="sec" id="indices">
 <div class="idx-hero">
       <div class="idx-hero-main">
-        <div class="idx-kicker">MONTHLY WATCHLIST · 2027 · <span class="lang-cn">更新至 2026年12月</span><span class="lang-jp" data-jp="更新 2026年12月">更新 2026年12月</span></div>
+        <div class="idx-kicker">MONTHLY WATCHLIST · 2027 · <span class="lang-cn">更新至 2026年12月（数据至11月，利率/汇率至12月中旬）</span><span class="lang-jp" data-jp="更新 2026年12月（データは11月まで、金利・為替は12月中旬まで）">更新 2026年12月（データは11月まで、金利・為替は12月中旬まで）</span></div>
         <h2 class="idx-title"><span class="lang-cn">2027 监测仪表盘：每月看这 10 个数</span><span class="lang-jp" data-jp="2027 モニタリング・ダッシュボード：毎月見る10の数字">2027 モニタリング・ダッシュボード：毎月見る10の数字</span></h2>
         <p class="idx-sub"><span class="lang-cn">10 个指标覆盖政策利率、国债、房贷、地价、库存、倒闭、法拍与汇率，每条给出近一年走势与警戒线。红 / 黄 / 绿表示当前相对警戒线的状态。</span><span class="lang-jp" data-jp="政策金利・国債・住宅ローン・地価・在庫・倒産・競売・為替の10指標について、直近1年の推移と警戒線を一覧化。赤・黄・緑は現在の状態を示します。">政策金利・国債・住宅ローン・地価・在庫・倒産・競売・為替の10指標について、直近1年の推移と警戒線を一覧化。赤・黄・緑は現在の状態を示します。</span></p>
       </div>
-      <div class="idx-legend"><span class="idx-pill safe"><span class="lang-cn">安全 2</span><span class="lang-jp" data-jp="安全 2">安全 2</span></span><span class="idx-pill watch"><span class="lang-cn">关注 7</span><span class="lang-jp" data-jp="注意 7">注意 7</span></span><span class="idx-pill alert"><span class="lang-cn">警戒 1</span><span class="lang-jp" data-jp="警戒 1">警戒 1</span></span></div>
+      <div class="idx-legend"><span class="idx-pill safe"><span class="lang-cn">安全 1</span><span class="lang-jp" data-jp="安全 1">安全 1</span></span><span class="idx-pill watch"><span class="lang-cn">关注 8</span><span class="lang-jp" data-jp="注意 8">注意 8</span></span><span class="idx-pill alert"><span class="lang-cn">警戒 1</span><span class="lang-jp" data-jp="警戒 1">警戒 1</span></span></div>
     </div>
 
     <div class="idx-table-wrap">
@@ -467,36 +474,36 @@ html.theme-dark .idx-insight { border: 1px solid #25507a; }
 <tr class="idx-row st-watch active" data-idx="0" tabindex="0" role="button" aria-label="查看日银政策利率走势">
   <td class="idx-td-rank">01</td>
   <td class="idx-td-name"><span class="idx-st-dot"></span><span class="lang-cn">日银政策利率</span><span class="lang-jp" data-jp="日銀政策金利">日銀政策金利</span></td>
-  <td class="idx-td-cur"><span class="lang-cn">1.5%</span><span class="lang-jp" data-jp="1.5%">1.5%</span></td>
+  <td class="idx-td-cur"><span class="lang-cn">1.50%（12月18日）</span><span class="lang-jp" data-jp="1.50%（12月18日）">1.50%（12月18日）</span></td>
   <td class="idx-td-thr"><span class="lang-cn">2.0% 以上</span><span class="lang-jp" data-jp="2.0% 超">2.0% 超</span></td>
   <td class="idx-td-src"><span class="lang-cn">日本银行</span><span class="lang-jp" data-jp="日本銀行">日本銀行</span></td>
 </tr>
 <tr class="idx-row st-watch" data-idx="1" tabindex="0" role="button" aria-label="查看10年国债利率走势">
   <td class="idx-td-rank">02</td>
   <td class="idx-td-name"><span class="idx-st-dot"></span><span class="lang-cn">10年国债利率</span><span class="lang-jp" data-jp="10年国債利回り">10年国債利回り</span></td>
-  <td class="idx-td-cur"><span class="lang-cn">2%台后半</span><span class="lang-jp" data-jp="2%台後半">2%台後半</span></td>
+  <td class="idx-td-cur"><span class="lang-cn">2.70%（12月均值）</span><span class="lang-jp" data-jp="2.70%（12月平均）">2.70%（12月平均）</span></td>
   <td class="idx-td-thr"><span class="lang-cn">再度突破 3%</span><span class="lang-jp" data-jp="再び3%突破">再び3%突破</span></td>
   <td class="idx-td-src"><span class="lang-cn">财务省</span><span class="lang-jp" data-jp="財務省">財務省</span></td>
 </tr>
-<tr class="idx-row st-safe" data-idx="2" tabindex="0" role="button" aria-label="查看大银行变动利率（最优惠）走势">
+<tr class="idx-row st-watch" data-idx="2" tabindex="0" role="button" aria-label="查看大银行变动利率（最优惠）走势">
   <td class="idx-td-rank">03</td>
   <td class="idx-td-name"><span class="idx-st-dot"></span><span class="lang-cn">大银行变动利率（最优惠）</span><span class="lang-jp" data-jp="大手銀行変動金利（最優遇）">大手銀行変動金利（最優遇）</span></td>
-  <td class="idx-td-cur"><span class="lang-cn">1.25–1.78%</span><span class="lang-jp" data-jp="1.25–1.78%">1.25–1.78%</span></td>
-  <td class="idx-td-thr"><span class="lang-cn">超过 2%</span><span class="lang-jp" data-jp="2% 超">2% 超</span></td>
+  <td class="idx-td-cur"><span class="lang-cn">1.445–1.775%（12月）</span><span class="lang-jp" data-jp="1.445–1.775%（12月）">1.445–1.775%（12月）</span></td>
+  <td class="idx-td-thr"><span class="lang-cn">超过 2%</span><span class="lang-jp" data-jp="2%超">2%超</span></td>
   <td class="idx-td-src"><span class="lang-cn">各行公布</span><span class="lang-jp" data-jp="各行発表">各行発表</span></td>
 </tr>
 <tr class="idx-row st-watch" data-idx="3" tabindex="0" role="button" aria-label="查看长期固定（21–35年）最低利率走势">
   <td class="idx-td-rank">04</td>
   <td class="idx-td-name"><span class="idx-st-dot"></span><span class="lang-cn">长期固定（21–35年）最低利率</span><span class="lang-jp" data-jp="長期固定（21–35年）最低金利">長期固定（21–35年）最低金利</span></td>
-  <td class="idx-td-cur"><span class="lang-cn">3.81%</span><span class="lang-jp" data-jp="3.81%">3.81%</span></td>
-  <td class="idx-td-thr"><span class="lang-cn">超过 4%</span><span class="lang-jp" data-jp="4% 超">4% 超</span></td>
+  <td class="idx-td-cur"><span class="lang-cn">3.85%（12月）</span><span class="lang-jp" data-jp="3.85%（12月）">3.85%（12月）</span></td>
+  <td class="idx-td-thr"><span class="lang-cn">超过 4%</span><span class="lang-jp" data-jp="4%超">4%超</span></td>
   <td class="idx-td-src"><span class="lang-cn">住宅金融支援机构</span><span class="lang-jp" data-jp="住宅金融支援機構">住宅金融支援機構</span></td>
 </tr>
 <tr class="idx-row st-watch" data-idx="4" tabindex="0" role="button" aria-label="查看都心6区中古挂牌价走势">
   <td class="idx-td-rank">05</td>
   <td class="idx-td-name"><span class="idx-st-dot"></span><span class="lang-cn">都心6区中古挂牌价</span><span class="lang-jp" data-jp="都心6区中古マンション価格">都心6区中古マンション価格</span></td>
-  <td class="idx-td-cur"><span class="lang-cn">1.715亿</span><span class="lang-jp" data-jp="1.715億円">1.715億円</span></td>
-  <td class="idx-td-thr"><span class="lang-cn">同比 −5%</span><span class="lang-jp" data-jp="前年比 −5%">前年比 −5%</span></td>
+  <td class="idx-td-cur"><span class="lang-cn">1.7146亿（11月）</span><span class="lang-jp" data-jp="1.7146億円（11月）">1.7146億円（11月）</span></td>
+  <td class="idx-td-thr"><span class="lang-cn">同比 −5%（≈1.700亿）</span><span class="lang-jp" data-jp="前年比 −5%（約1.700億円）">前年比 −5%（約1.700億円）</span></td>
   <td class="idx-td-src"><span class="lang-cn">东京カンテイ</span><span class="lang-jp" data-jp="東京カンテイ">東京カンテイ</span></td>
 </tr>
 <tr class="idx-row st-watch" data-idx="5" tabindex="0" role="button" aria-label="查看首都圈中古成交单价同比走势">
@@ -509,28 +516,28 @@ html.theme-dark .idx-insight { border: 1px solid #25507a; }
 <tr class="idx-row st-alert" data-idx="6" tabindex="0" role="button" aria-label="查看23区中古在库户数走势">
   <td class="idx-td-rank">07</td>
   <td class="idx-td-name"><span class="idx-st-dot"></span><span class="lang-cn">23区中古在库户数</span><span class="lang-jp" data-jp="23区中古在庫戸数">23区中古在庫戸数</span></td>
-  <td class="idx-td-cur"><span class="lang-cn">5,000户以上</span><span class="lang-jp" data-jp="5,000戸以上">5,000戸以上</span></td>
-  <td class="idx-td-thr"><span class="lang-cn">持续增加 3 个月</span><span class="lang-jp" data-jp="3か月連続増加">3か月連続増加</span></td>
+  <td class="idx-td-cur"><span class="lang-cn">18,240户（11月）</span><span class="lang-jp" data-jp="18,240戸（11月）">18,240戸（11月）</span></td>
+  <td class="idx-td-thr"><span class="lang-cn">突破 18,000 户（历史高位）</span><span class="lang-jp" data-jp="18,000戸超（過去最高水準）">18,000戸超（過去最高水準）</span></td>
   <td class="idx-td-src"><span class="lang-cn">东京カンテイ</span><span class="lang-jp" data-jp="東京カンテイ">東京カンテイ</span></td>
 </tr>
 <tr class="idx-row st-watch" data-idx="7" tabindex="0" role="button" aria-label="查看不动产倒闭件数走势">
   <td class="idx-td-rank">08</td>
   <td class="idx-td-name"><span class="idx-st-dot"></span><span class="lang-cn">不动产倒闭件数</span><span class="lang-jp" data-jp="不動産業倒産件数">不動産業倒産件数</span></td>
-  <td class="idx-td-cur"><span class="lang-cn">136件（2025）</span><span class="lang-jp" data-jp="136件（2025）">136件（2025）</span></td>
-  <td class="idx-td-thr"><span class="lang-cn">月度同比 +30%</span><span class="lang-jp" data-jp="月次前年比 +30%">月次前年比 +30%</span></td>
+  <td class="idx-td-cur"><span class="lang-cn">136件（2025年）</span><span class="lang-jp" data-jp="136件（2025年）">136件（2025年）</span></td>
+  <td class="idx-td-thr"><span class="lang-cn">月度同比 +30%</span><span class="lang-jp" data-jp="前年同月比 +30%">前年同月比 +30%</span></td>
   <td class="idx-td-src"><span class="lang-cn">东京商工リサーチ</span><span class="lang-jp" data-jp="東京商工リサーチ">東京商工リサーチ</span></td>
 </tr>
 <tr class="idx-row st-watch" data-idx="8" tabindex="0" role="button" aria-label="查看法拍先行指标（配当要求终期公告）走势">
   <td class="idx-td-rank">09</td>
   <td class="idx-td-name"><span class="idx-st-dot"></span><span class="lang-cn">法拍先行指标（配当要求终期公告）</span><span class="lang-jp" data-jp="競売先行指標（配当要求終期公告）">競売先行指標（配当要求終期公告）</span></td>
-  <td class="idx-td-cur"><span class="lang-cn">月100件级</span><span class="lang-jp" data-jp="月100件級">月100件級</span></td>
-  <td class="idx-td-thr"><span class="lang-cn">连续 3 个月破百</span><span class="lang-jp" data-jp="3か月連続100件超">3か月連続100件超</span></td>
+  <td class="idx-td-cur"><span class="lang-cn">月100件级（原表）</span><span class="lang-jp" data-jp="月100件級（原表）">月100件級（原表）</span></td>
+  <td class="idx-td-thr"><span class="lang-cn">连续 3 个月破百</span><span class="lang-jp" data-jp="3か月連続で100件超">3か月連続で100件超</span></td>
   <td class="idx-td-src"><span class="lang-cn">东京地方法院</span><span class="lang-jp" data-jp="東京地方裁判所">東京地方裁判所</span></td>
 </tr>
 <tr class="idx-row st-safe" data-idx="9" tabindex="0" role="button" aria-label="查看美元兑日元走势">
   <td class="idx-td-rank">10</td>
   <td class="idx-td-name"><span class="idx-st-dot"></span><span class="lang-cn">美元兑日元</span><span class="lang-jp" data-jp="米ドル／円">米ドル／円</span></td>
-  <td class="idx-td-cur"><span class="lang-cn">约161円</span><span class="lang-jp" data-jp="約161円">約161円</span></td>
+  <td class="idx-td-cur"><span class="lang-cn">161.2円（12月均值）</span><span class="lang-jp" data-jp="161.2円（12月平均）">161.2円（12月平均）</span></td>
   <td class="idx-td-thr"><span class="lang-cn">跌破 150円</span><span class="lang-jp" data-jp="150円割れ">150円割れ</span></td>
   <td class="idx-td-src"><span class="lang-cn">市场</span><span class="lang-jp" data-jp="市場">市場</span></td>
 </tr>
@@ -540,7 +547,7 @@ html.theme-dark .idx-insight { border: 1px solid #25507a; }
 
     <div class="idx-panel" id="idxPanel">
   <div class="idx-tabs" id="idxTabs" role="tablist" aria-label="选择指标">
-    <button type="button" class="idx-tab st-watch active" data-idx="0" role="tab" aria-selected="true"><span class="idx-tab-rank">01</span><span class="idx-tab-name"><span class="lang-cn">政策利率</span><span class="lang-jp" data-jp="政策金利">政策金利</span></span><span class="idx-tab-dot"></span></button><button type="button" class="idx-tab st-watch" data-idx="1" role="tab" aria-selected="false"><span class="idx-tab-rank">02</span><span class="idx-tab-name"><span class="lang-cn">10年国债</span><span class="lang-jp" data-jp="10年国債">10年国債</span></span><span class="idx-tab-dot"></span></button><button type="button" class="idx-tab st-safe" data-idx="2" role="tab" aria-selected="false"><span class="idx-tab-rank">03</span><span class="idx-tab-name"><span class="lang-cn">变动利率</span><span class="lang-jp" data-jp="変動金利">変動金利</span></span><span class="idx-tab-dot"></span></button><button type="button" class="idx-tab st-watch" data-idx="3" role="tab" aria-selected="false"><span class="idx-tab-rank">04</span><span class="idx-tab-name"><span class="lang-cn">长期固定</span><span class="lang-jp" data-jp="長期固定">長期固定</span></span><span class="idx-tab-dot"></span></button><button type="button" class="idx-tab st-watch" data-idx="4" role="tab" aria-selected="false"><span class="idx-tab-rank">05</span><span class="idx-tab-name"><span class="lang-cn">都心6区挂牌价</span><span class="lang-jp" data-jp="都心6区価格">都心6区価格</span></span><span class="idx-tab-dot"></span></button><button type="button" class="idx-tab st-watch" data-idx="5" role="tab" aria-selected="false"><span class="idx-tab-rank">06</span><span class="idx-tab-name"><span class="lang-cn">成交单价同比</span><span class="lang-jp" data-jp="成約単価前年比">成約単価前年比</span></span><span class="idx-tab-dot"></span></button><button type="button" class="idx-tab st-alert" data-idx="6" role="tab" aria-selected="false"><span class="idx-tab-rank">07</span><span class="idx-tab-name"><span class="lang-cn">23区在库</span><span class="lang-jp" data-jp="23区在庫">23区在庫</span></span><span class="idx-tab-dot"></span></button><button type="button" class="idx-tab st-watch" data-idx="7" role="tab" aria-selected="false"><span class="idx-tab-rank">08</span><span class="idx-tab-name"><span class="lang-cn">倒闭件数</span><span class="lang-jp" data-jp="倒産件数">倒産件数</span></span><span class="idx-tab-dot"></span></button><button type="button" class="idx-tab st-watch" data-idx="8" role="tab" aria-selected="false"><span class="idx-tab-rank">09</span><span class="idx-tab-name"><span class="lang-cn">法拍先行</span><span class="lang-jp" data-jp="競売先行">競売先行</span></span><span class="idx-tab-dot"></span></button><button type="button" class="idx-tab st-safe" data-idx="9" role="tab" aria-selected="false"><span class="idx-tab-rank">10</span><span class="idx-tab-name"><span class="lang-cn">美元日元</span><span class="lang-jp" data-jp="ドル円">ドル円</span></span><span class="idx-tab-dot"></span></button>
+    <button type="button" class="idx-tab st-watch active" data-idx="0" role="tab" aria-selected="true"><span class="idx-tab-rank">01</span><span class="idx-tab-name"><span class="lang-cn">政策利率</span><span class="lang-jp" data-jp="政策金利">政策金利</span></span><span class="idx-tab-dot"></span></button><button type="button" class="idx-tab st-watch" data-idx="1" role="tab" aria-selected="false"><span class="idx-tab-rank">02</span><span class="idx-tab-name"><span class="lang-cn">10年国债</span><span class="lang-jp" data-jp="10年国債">10年国債</span></span><span class="idx-tab-dot"></span></button><button type="button" class="idx-tab st-watch" data-idx="2" role="tab" aria-selected="false"><span class="idx-tab-rank">03</span><span class="idx-tab-name"><span class="lang-cn">变动利率</span><span class="lang-jp" data-jp="変動金利">変動金利</span></span><span class="idx-tab-dot"></span></button><button type="button" class="idx-tab st-watch" data-idx="3" role="tab" aria-selected="false"><span class="idx-tab-rank">04</span><span class="idx-tab-name"><span class="lang-cn">长期固定</span><span class="lang-jp" data-jp="長期固定">長期固定</span></span><span class="idx-tab-dot"></span></button><button type="button" class="idx-tab st-watch" data-idx="4" role="tab" aria-selected="false"><span class="idx-tab-rank">05</span><span class="idx-tab-name"><span class="lang-cn">都心6区挂牌价</span><span class="lang-jp" data-jp="都心6区価格">都心6区価格</span></span><span class="idx-tab-dot"></span></button><button type="button" class="idx-tab st-watch" data-idx="5" role="tab" aria-selected="false"><span class="idx-tab-rank">06</span><span class="idx-tab-name"><span class="lang-cn">成交单价同比</span><span class="lang-jp" data-jp="成約単価前年比">成約単価前年比</span></span><span class="idx-tab-dot"></span></button><button type="button" class="idx-tab st-alert" data-idx="6" role="tab" aria-selected="false"><span class="idx-tab-rank">07</span><span class="idx-tab-name"><span class="lang-cn">23区在库</span><span class="lang-jp" data-jp="23区在庫">23区在庫</span></span><span class="idx-tab-dot"></span></button><button type="button" class="idx-tab st-watch" data-idx="7" role="tab" aria-selected="false"><span class="idx-tab-rank">08</span><span class="idx-tab-name"><span class="lang-cn">倒闭件数</span><span class="lang-jp" data-jp="倒産件数">倒産件数</span></span><span class="idx-tab-dot"></span></button><button type="button" class="idx-tab st-watch" data-idx="8" role="tab" aria-selected="false"><span class="idx-tab-rank">09</span><span class="idx-tab-name"><span class="lang-cn">法拍先行</span><span class="lang-jp" data-jp="競売先行">競売先行</span></span><span class="idx-tab-dot"></span></button><button type="button" class="idx-tab st-safe" data-idx="9" role="tab" aria-selected="false"><span class="idx-tab-rank">10</span><span class="idx-tab-name"><span class="lang-cn">美元日元</span><span class="lang-jp" data-jp="ドル円">ドル円</span></span><span class="idx-tab-dot"></span></button>
   </div>
   <div class="idx-infos" id="idxInfos">
 <div class="idx-info st-watch active" data-idx="0">
@@ -551,7 +558,7 @@ html.theme-dark .idx-insight { border: 1px solid #25507a; }
           <span class="idx-status"><span class="lang-cn">关注</span><span class="lang-jp" data-jp="注意">注意</span></span>
         </div>
         <div class="idx-info-now">
-          <span class="idx-val"><span class="lang-cn">1.5%</span><span class="lang-jp" data-jp="1.5%">1.5%</span></span>
+          <span class="idx-val"><span class="lang-cn">1.50%（12月18日）</span><span class="lang-jp" data-jp="1.50%（12月18日）">1.50%（12月18日）</span></span>
           <span class="idx-delta up"><span class="lang-cn">较年初 +0.75pt</span><span class="lang-jp" data-jp="年初比 +0.75pt">年初比 +0.75pt</span></span>
         </div>
       </div>
@@ -560,8 +567,10 @@ html.theme-dark .idx-insight { border: 1px solid #25507a; }
         <span class="idx-gap"><span class="lang-cn">距警戒线 0.50pt</span><span class="lang-jp" data-jp="警戒線まで 0.50pt">警戒線まで 0.50pt</span></span>
         <span><span class="lang-cn">出处：日本银行</span><span class="lang-jp" data-jp="出所：日本銀行">出所：日本銀行</span></span>
         <span><span class="lang-cn">区间：2026年1–12月</span><span class="lang-jp" data-jp="期間：2026年1–12月">期間：2026年1–12月</span></span>
+        <span class="idx-dstatus ds-verified"><span class="lang-cn">月度序列：已核实</span><span class="lang-jp" data-jp="月次：確認済">月次：確認済</span></span>
       </div>
-      <p class="idx-memo"><span class="lang-cn">3月、6月、10月各加息 25bp，年内累计 +75bp。</span><span class="lang-jp" data-jp="3月・6月・10月に各25bp利上げ、年間+75bp。">3月・6月・10月に各25bp利上げ、年間+75bp。</span></p>
+      <p class="idx-memo"><span class="lang-cn">6月16日、9月、12月18日各加息25bp，年内累计+75bp，政策利率1.5%为1995年以来最高。</span><span class="lang-jp" data-jp="6月16日・9月・12月18日に各25bp利上げ、年間+75bp。1.5%は1995年以来の高水準。">6月16日・9月・12月18日に各25bp利上げ、年間+75bp。1.5%は1995年以来の高水準。</span></p>
+      <p class="idx-srcnote"><span class="lang-cn">数据来源：日本银行 2026年6月16日、9月、12月18日 金融政策决定会议结果</span><span class="lang-jp" data-jp="出典：日本銀行 2026年6月16日・9月・12月18日 金融政策決定会合の結果">出典：日本銀行 2026年6月16日・9月・12月18日 金融政策決定会合の結果</span></p>
     </div><div class="idx-info st-watch" data-idx="1">
       <div class="idx-info-head">
         <div class="idx-info-title">
@@ -570,36 +579,40 @@ html.theme-dark .idx-insight { border: 1px solid #25507a; }
           <span class="idx-status"><span class="lang-cn">关注</span><span class="lang-jp" data-jp="注意">注意</span></span>
         </div>
         <div class="idx-info-now">
-          <span class="idx-val"><span class="lang-cn">2%台后半</span><span class="lang-jp" data-jp="2%台後半">2%台後半</span></span>
-          <span class="idx-delta up"><span class="lang-cn">较年初 +0.74pt</span><span class="lang-jp" data-jp="年初比 +0.74pt">年初比 +0.74pt</span></span>
+          <span class="idx-val"><span class="lang-cn">2.70%（12月均值）</span><span class="lang-jp" data-jp="2.70%（12月平均）">2.70%（12月平均）</span></span>
+          <span class="idx-delta up"><span class="lang-cn">较年初 +0.50pt</span><span class="lang-jp" data-jp="年初比 +0.50pt">年初比 +0.50pt</span></span>
         </div>
       </div>
       <div class="idx-info-meta">
         <span><span class="lang-cn">警戒线：再度突破 3%</span><span class="lang-jp" data-jp="警戒線：再び3%突破">警戒線：再び3%突破</span></span>
-        <span class="idx-gap"><span class="lang-cn">距警戒线 0.18pt</span><span class="lang-jp" data-jp="警戒線まで 0.18pt">警戒線まで 0.18pt</span></span>
+        <span class="idx-gap"><span class="lang-cn">距警戒线 0.30pt</span><span class="lang-jp" data-jp="警戒線まで 0.30pt">警戒線まで 0.30pt</span></span>
         <span><span class="lang-cn">出处：财务省</span><span class="lang-jp" data-jp="出所：財務省">出所：財務省</span></span>
-        <span><span class="lang-cn">区间：2026年1–12月</span><span class="lang-jp" data-jp="期間：2026年1–12月">期間：2026年1–12月</span></span>
+        <span><span class="lang-cn">区间：2026年1–12月（12月至18日）</span><span class="lang-jp" data-jp="期間：2026年1–12月（12月は18日まで）">期間：2026年1–12月（12月は18日まで）</span></span>
+        <span class="idx-dstatus ds-verified"><span class="lang-cn">月度序列：已核实</span><span class="lang-jp" data-jp="月次：確認済">月次：確認済</span></span>
       </div>
-      <p class="idx-memo"><span class="lang-cn">月均值由年初 2.08% 升至 2.82%，10月一度触及 2.8% 台。</span><span class="lang-jp" data-jp="月平均は年初2.08%から2.82%へ上昇、10月には2.8%台に到達。">月平均は年初2.08%から2.82%へ上昇、10月には2.8%台に到達。</span></p>
-    </div><div class="idx-info st-safe" data-idx="2">
+      <p class="idx-memo"><span class="lang-cn">财务省日次数据的月均值：年初 2.20% → 5月升破 2.6%，9月均值 2.99%、盘中一度升破 3%，随后回落至 12月 2.70%。</span><span class="lang-jp" data-jp="財務省の日次データから算出した月平均。年初2.20%→5月に2.6%台、9月平均2.99%（日中一時3%超）の後、12月は2.70%。">財務省の日次データから算出した月平均。年初2.20%→5月に2.6%台、9月平均2.99%（日中一時3%超）の後、12月は2.70%。</span></p>
+      <p class="idx-srcnote"><span class="lang-cn">数据来源：财务省 国債金利情報（日次CSV）月平均，2026-01-05～12-18</span><span class="lang-jp" data-jp="出典：財務省 国債金利情報（日次CSV）の月平均、2026-01-05～12-18">出典：財務省 国債金利情報（日次CSV）の月平均、2026-01-05～12-18</span></p>
+    </div><div class="idx-info st-watch" data-idx="2">
       <div class="idx-info-head">
         <div class="idx-info-title">
           <span class="idx-rank">03</span>
           <span class="idx-name"><span class="lang-cn">大银行变动利率（最优惠）</span><span class="lang-jp" data-jp="大手銀行変動金利（最優遇）">大手銀行変動金利（最優遇）</span></span>
-          <span class="idx-status"><span class="lang-cn">安全</span><span class="lang-jp" data-jp="安全">安全</span></span>
+          <span class="idx-status"><span class="lang-cn">关注</span><span class="lang-jp" data-jp="注意">注意</span></span>
         </div>
         <div class="idx-info-now">
-          <span class="idx-val"><span class="lang-cn">1.25–1.78%</span><span class="lang-jp" data-jp="1.25–1.78%">1.25–1.78%</span></span>
-          <span class="idx-delta up"><span class="lang-cn">区间中值 +0.67pt</span><span class="lang-jp" data-jp="レンジ中央値 +0.67pt">レンジ中央値 +0.67pt</span></span>
+          <span class="idx-val"><span class="lang-cn">1.445–1.775%（12月）</span><span class="lang-jp" data-jp="1.445–1.775%（12月）">1.445–1.775%（12月）</span></span>
+          <span class="idx-delta up"><span class="lang-cn">较11月 +0.25pt</span><span class="lang-jp" data-jp="11月比 +0.25pt">11月比 +0.25pt</span></span>
         </div>
       </div>
       <div class="idx-info-meta">
-        <span><span class="lang-cn">警戒线：超过 2%</span><span class="lang-jp" data-jp="警戒線：2% 超">警戒線：2% 超</span></span>
-        <span class="idx-gap"><span class="lang-cn">距警戒线 0.48pt</span><span class="lang-jp" data-jp="警戒線まで 0.48pt">警戒線まで 0.48pt</span></span>
+        <span><span class="lang-cn">警戒线：超过 2%</span><span class="lang-jp" data-jp="警戒線：2%超">警戒線：2%超</span></span>
+        <span class="idx-gap"><span class="lang-cn">距警戒线 0.225pt</span><span class="lang-jp" data-jp="警戒線まで 0.225pt">警戒線まで 0.225pt</span></span>
         <span><span class="lang-cn">出处：各行公布</span><span class="lang-jp" data-jp="出所：各行発表">出所：各行発表</span></span>
-        <span><span class="lang-cn">区间：2026年1–12月</span><span class="lang-jp" data-jp="期間：2026年1–12月">期間：2026年1–12月</span></span>
+        <span><span class="lang-cn">区间：2026年12月（月度序列待核实）</span><span class="lang-jp" data-jp="期間：2026年12月（月次系列は未確認）">期間：2026年12月（月次系列は未確認）</span></span>
+        <span class="idx-dstatus ds-pending"><span class="lang-cn">月度序列：待核实（仅现值）</span><span class="lang-jp" data-jp="月次：未確認（現値のみ）">月次：未確認（現値のみ）</span></span>
       </div>
-      <p class="idx-memo"><span class="lang-cn">图示为六大行最优惠利率区间中值；下限 1.25%、上限 1.78%。</span><span class="lang-jp" data-jp="グラフは大手6行の最優遇金利レンジの中間値。下限1.25%、上限1.78%。">グラフは大手6行の最優遇金利レンジの中間値。下限1.25%、上限1.78%。</span></p>
+      <p class="idx-memo"><span class="lang-cn">12月1日三菱UFJ最优惠变动利率 1.195%→1.445%、三井住友 1.775%；各行随加息分批调整，逐月序列尚未核实，暂不绘制曲线。</span><span class="lang-jp" data-jp="12月1日に三菱UFJの変動最優遇が1.195%→1.445%、三井住友は1.775%。月次系列は未確認のためグラフは未表示。">12月1日に三菱UFJの変動最優遇が1.195%→1.445%、三井住友は1.775%。月次系列は未確認のためグラフは未表示。</span></p>
+      <p class="idx-srcnote"><span class="lang-cn">数据来源：各行公布（三菱UFJ・三井住友等）2026年12月1日时点</span><span class="lang-jp" data-jp="出典：各行発表（三菱UFJ・三井住友等）2026年12月1日時点">出典：各行発表（三菱UFJ・三井住友等）2026年12月1日時点</span></p>
     </div><div class="idx-info st-watch" data-idx="3">
       <div class="idx-info-head">
         <div class="idx-info-title">
@@ -608,17 +621,19 @@ html.theme-dark .idx-insight { border: 1px solid #25507a; }
           <span class="idx-status"><span class="lang-cn">关注</span><span class="lang-jp" data-jp="注意">注意</span></span>
         </div>
         <div class="idx-info-now">
-          <span class="idx-val"><span class="lang-cn">3.81%</span><span class="lang-jp" data-jp="3.81%">3.81%</span></span>
-          <span class="idx-delta up"><span class="lang-cn">较年初 +1.56pt</span><span class="lang-jp" data-jp="年初比 +1.56pt">年初比 +1.56pt</span></span>
+          <span class="idx-val"><span class="lang-cn">3.85%（12月）</span><span class="lang-jp" data-jp="3.85%（12月）">3.85%（12月）</span></span>
+          <span class="idx-delta up"><span class="lang-cn">较2025年12月 +1.88pt</span><span class="lang-jp" data-jp="2025年12月比 +1.88pt">2025年12月比 +1.88pt</span></span>
         </div>
       </div>
       <div class="idx-info-meta">
-        <span><span class="lang-cn">警戒线：超过 4%</span><span class="lang-jp" data-jp="警戒線：4% 超">警戒線：4% 超</span></span>
-        <span class="idx-gap"><span class="lang-cn">距警戒线 0.19pt</span><span class="lang-jp" data-jp="警戒線まで 0.19pt">警戒線まで 0.19pt</span></span>
+        <span><span class="lang-cn">警戒线：超过 4%</span><span class="lang-jp" data-jp="警戒線：4%超">警戒線：4%超</span></span>
+        <span class="idx-gap"><span class="lang-cn">距警戒线 0.15pt</span><span class="lang-jp" data-jp="警戒線まで 0.15pt">警戒線まで 0.15pt</span></span>
         <span><span class="lang-cn">出处：住宅金融支援机构</span><span class="lang-jp" data-jp="出所：住宅金融支援機構">出所：住宅金融支援機構</span></span>
-        <span><span class="lang-cn">区间：2026年1–12月</span><span class="lang-jp" data-jp="期間：2026年1–12月">期間：2026年1–12月</span></span>
+        <span><span class="lang-cn">区间：2026年12月（月度序列待核实）</span><span class="lang-jp" data-jp="期間：2026年12月（月次系列は未確認）">期間：2026年12月（月次系列は未確認）</span></span>
+        <span class="idx-dstatus ds-pending"><span class="lang-cn">月度序列：待核实（仅现值）</span><span class="lang-jp" data-jp="月次：未確認（現値のみ）">月次：未確認（現値のみ）</span></span>
       </div>
-      <p class="idx-memo"><span class="lang-cn">Flat35 系最低利率，年内累计上升 1.56pt，逼近 4%。</span><span class="lang-jp" data-jp="フラット35系の最低金利。年間+1.56ptで4%接近。">フラット35系の最低金利。年間+1.56ptで4%接近。</span></p>
+      <p class="idx-memo"><span class="lang-cn">Flat35（21–35年、融资率9成以下、新机构团信）12月最低/最多金利 3.85%，为2017年10月现行制度以来最高；2025年12月为1.97%。逐月序列尚未核实，暂不绘制曲线。</span><span class="lang-jp" data-jp="フラット35（21～35年・融資率9割以下・新機構団信付き）の12月金利は3.85%で2017年10月以降の最高。2025年12月は1.97%。月次系列は未確認のためグラフは未表示。">フラット35（21～35年・融資率9割以下・新機構団信付き）の12月金利は3.85%で2017年10月以降の最高。2025年12月は1.97%。月次系列は未確認のためグラフは未表示。</span></p>
+      <p class="idx-srcnote"><span class="lang-cn">数据来源：住宅金融支援機構 2026年12月適用金利（12月1日公表）</span><span class="lang-jp" data-jp="出典：住宅金融支援機構 2026年12月適用金利（12月1日公表）">出典：住宅金融支援機構 2026年12月適用金利（12月1日公表）</span></p>
     </div><div class="idx-info st-watch" data-idx="4">
       <div class="idx-info-head">
         <div class="idx-info-title">
@@ -627,17 +642,19 @@ html.theme-dark .idx-insight { border: 1px solid #25507a; }
           <span class="idx-status"><span class="lang-cn">关注</span><span class="lang-jp" data-jp="注意">注意</span></span>
         </div>
         <div class="idx-info-now">
-          <span class="idx-val"><span class="lang-cn">1.715亿</span><span class="lang-jp" data-jp="1.715億円">1.715億円</span></span>
+          <span class="idx-val"><span class="lang-cn">1.7146亿（11月）</span><span class="lang-jp" data-jp="1.7146億円（11月）">1.7146億円（11月）</span></span>
           <span class="idx-delta down"><span class="lang-cn">同比 −4.2%</span><span class="lang-jp" data-jp="前年比 −4.2%">前年比 −4.2%</span></span>
         </div>
       </div>
       <div class="idx-info-meta">
-        <span><span class="lang-cn">警戒线：同比 −5%</span><span class="lang-jp" data-jp="警戒線：前年比 −5%">警戒線：前年比 −5%</span></span>
+        <span><span class="lang-cn">警戒线：同比 −5%（≈1.700亿）</span><span class="lang-jp" data-jp="警戒線：前年比 −5%（約1.700億円）">警戒線：前年比 −5%（約1.700億円）</span></span>
         <span class="idx-gap"><span class="lang-cn">同比距警戒线 0.8pt</span><span class="lang-jp" data-jp="警戒線まで 0.8pt">警戒線まで 0.8pt</span></span>
         <span><span class="lang-cn">出处：东京カンテイ</span><span class="lang-jp" data-jp="出所：東京カンテイ">出所：東京カンテイ</span></span>
-        <span><span class="lang-cn">区间：2026年1–12月</span><span class="lang-jp" data-jp="期間：2026年1–12月">期間：2026年1–12月</span></span>
+        <span><span class="lang-cn">区间：2025年12月–2026年11月</span><span class="lang-jp" data-jp="期間：2025年12月–2026年11月">期間：2025年12月–2026年11月</span></span>
+        <span class="idx-dstatus ds-verified"><span class="lang-cn">月度序列：已核实</span><span class="lang-jp" data-jp="月次：確認済">月次：確認済</span></span>
       </div>
-      <p class="idx-memo"><span class="lang-cn">5月见顶 1.89 亿后连续 7 个月回落，同比降幅逼近 −5%。</span><span class="lang-jp" data-jp="5月の1.89億円をピークに7か月連続下落、前年比−5%に接近。">5月の1.89億円をピークに7か月連続下落、前年比−5%に接近。</span></p>
+      <p class="idx-memo"><span class="lang-cn">都心6区70㎡换算挂牌价（东京カンテイ）：4月 1.882亿见顶，5月起连续7个月环比下跌，11月 1.7146亿（环比 −2.1%、同比 −4.2%），同比距 −5% 警戒线 0.8pt。</span><span class="lang-jp" data-jp="都心6区70㎡換算価格（東京カンテイ）：4月1.882億円がピーク、5月から7か月連続で前月比下落。11月は1.7146億円（前月比−2.1%、前年比−4.2%）。">都心6区70㎡換算価格（東京カンテイ）：4月1.882億円がピーク、5月から7か月連続で前月比下落。11月は1.7146億円（前月比−2.1%、前年比−4.2%）。</span></p>
+      <p class="idx-srcnote"><span class="lang-cn">数据来源：东京カンテイ 月次プレスリリース（c202601〜c202611.pdf）都心6区 70㎡価格</span><span class="lang-jp" data-jp="出典：東京カンテイ 月次プレスリリース（c202601〜c202611.pdf）都心6区70㎡価格">出典：東京カンテイ 月次プレスリリース（c202601〜c202611.pdf）都心6区70㎡価格</span></p>
     </div><div class="idx-info st-watch" data-idx="5">
       <div class="idx-info-head">
         <div class="idx-info-title">
@@ -647,16 +664,18 @@ html.theme-dark .idx-insight { border: 1px solid #25507a; }
         </div>
         <div class="idx-info-now">
           <span class="idx-val"><span class="lang-cn">−8.7%（11月）</span><span class="lang-jp" data-jp="−8.7%（11月）">−8.7%（11月）</span></span>
-          <span class="idx-delta down"><span class="lang-cn">较年初 −11.2pt</span><span class="lang-jp" data-jp="年初比 −11.2pt">年初比 −11.2pt</span></span>
+          <span class="idx-delta down"><span class="lang-cn">较上月 −1.8pt</span><span class="lang-jp" data-jp="前月比 −1.8pt">前月比 −1.8pt</span></span>
         </div>
       </div>
       <div class="idx-info-meta">
         <span><span class="lang-cn">警戒线：−10%</span><span class="lang-jp" data-jp="警戒線：−10%">警戒線：−10%</span></span>
         <span class="idx-gap"><span class="lang-cn">距警戒线 1.3pt</span><span class="lang-jp" data-jp="警戒線まで 1.3pt">警戒線まで 1.3pt</span></span>
         <span><span class="lang-cn">出处：REINS</span><span class="lang-jp" data-jp="出所：東日本レインズ">出所：東日本レインズ</span></span>
-        <span><span class="lang-cn">区间：2025年12月–2026年11月</span><span class="lang-jp" data-jp="期間：2025年12月–2026年11月">期間：2025年12月–2026年11月</span></span>
+        <span><span class="lang-cn">区间：2025年12月–2026年11月（2月・6月待核实）</span><span class="lang-jp" data-jp="期間：2025年12月–2026年11月（2月・6月は未確認）">期間：2025年12月–2026年11月（2月・6月は未確認）</span></span>
+        <span class="idx-dstatus ds-partial"><span class="lang-cn">月度序列：部分月份待核实</span><span class="lang-jp" data-jp="月次：一部未確認">月次：一部未確認</span></span>
       </div>
-      <p class="idx-memo"><span class="lang-cn">11月同比 −8.7%，连续 9 个月为负；距 −10% 警戒线 1.3pt。</span><span class="lang-jp" data-jp="11月は前年比−8.7%で9か月連続マイナス。警戒線まで1.3pt。">11月は前年比−8.7%で9か月連続マイナス。警戒線まで1.3pt。</span></p>
+      <p class="idx-memo"><span class="lang-cn">首都圈中古マンション成约㎡单价同比（REINS）：1月 +6.3%、3月 +9.3% 后5月转负 −3.9%，11月 −8.7%；2月与6月未查到公开月次值，图中留空。</span><span class="lang-jp" data-jp="首都圏中古マンション成約㎡単価の前年比（レインズ）：1月+6.3%、3月+9.3%の後5月−3.9%、11月−8.7%。2月・6月は公開値未確認のため空白。">首都圏中古マンション成約㎡単価の前年比（レインズ）：1月+6.3%、3月+9.3%の後5月−3.9%、11月−8.7%。2月・6月は公開値未確認のため空白。</span></p>
+      <p class="idx-srcnote"><span class="lang-cn">数据来源：REINS 月次データ（公開集計の引用、2月・6月は未確認）</span><span class="lang-jp" data-jp="出典：レインズ月次データ（公開集計の引用、2月・6月は未確認）">出典：レインズ月次データ（公開集計の引用、2月・6月は未確認）</span></p>
     </div><div class="idx-info st-alert" data-idx="6">
       <div class="idx-info-head">
         <div class="idx-info-title">
@@ -665,17 +684,19 @@ html.theme-dark .idx-insight { border: 1px solid #25507a; }
           <span class="idx-status"><span class="lang-cn">警戒</span><span class="lang-jp" data-jp="警戒">警戒</span></span>
         </div>
         <div class="idx-info-now">
-          <span class="idx-val"><span class="lang-cn">5,000户以上</span><span class="lang-jp" data-jp="5,000戸以上">5,000戸以上</span></span>
-          <span class="idx-delta up"><span class="lang-cn">较年初 +1,050户</span><span class="lang-jp" data-jp="年初比 +1,050戸">年初比 +1,050戸</span></span>
+          <span class="idx-val"><span class="lang-cn">18,240户（11月）</span><span class="lang-jp" data-jp="18,240戸（11月）">18,240戸（11月）</span></span>
+          <span class="idx-delta up"><span class="lang-cn">较2025年12月 +5,459户</span><span class="lang-jp" data-jp="2025年12月比 +5,459戸">2025年12月比 +5,459戸</span></span>
         </div>
       </div>
       <div class="idx-info-meta">
-        <span><span class="lang-cn">参考线：持续增加 3 个月</span><span class="lang-jp" data-jp="参考線：3か月連続増加">参考線：3か月連続増加</span></span>
-        <span class="idx-gap"><span class="lang-cn">已连续 6 个月增加（触发条件 3 个月）</span><span class="lang-jp" data-jp="6か月連続増（条件3か月）">6か月連続増（条件3か月）</span></span>
+        <span><span class="lang-cn">警戒线：突破 18,000 户（历史高位）</span><span class="lang-jp" data-jp="警戒線：18,000戸超（過去最高水準）">警戒線：18,000戸超（過去最高水準）</span></span>
+        <span class="idx-gap"><span class="lang-cn">已超参考线 240户</span><span class="lang-jp" data-jp="参考線を240戸上回る">参考線を240戸上回る</span></span>
         <span><span class="lang-cn">出处：东京カンテイ</span><span class="lang-jp" data-jp="出所：東京カンテイ">出所：東京カンテイ</span></span>
-        <span><span class="lang-cn">区间：2026年1–12月</span><span class="lang-jp" data-jp="期間：2026年1–12月">期間：2026年1–12月</span></span>
+        <span><span class="lang-cn">区间：2025年12月–2026年11月</span><span class="lang-jp" data-jp="期間：2025年12月–2026年11月">期間：2025年12月–2026年11月</span></span>
+        <span class="idx-dstatus ds-verified"><span class="lang-cn">月度序列：已核实</span><span class="lang-jp" data-jp="月次：確認済">月次：確認済</span></span>
       </div>
-      <p class="idx-memo"><span class="lang-cn">连续 6 个月增加、累计 +1,050 户，12 月站上 5,200 户。</span><span class="lang-jp" data-jp="6か月連続増、累計+1,050戸で12月は5,200戸台に。">6か月連続増、累計+1,050戸で12月は5,200戸台に。</span></p>
+      <p class="idx-memo"><span class="lang-cn">东京23区中古マンション流通户数（库存，东京カンテイ）：11月 18,240户，较2025年12月 +42.7%，4月以来连续8个月增加，创历史新高。原表「5,000户」阈值与23区实际库存量级不符，已按历史高位改为 18,000户。</span><span class="lang-jp" data-jp="東京23区の中古マンション流通戸数（在庫、東京カンテイ）：11月18,240戸、2025年12月比+42.7%、4月から8か月連続増で過去最高。原表の5,000戸は実勢と合わないため18,000戸に修正。">東京23区の中古マンション流通戸数（在庫、東京カンテイ）：11月18,240戸、2025年12月比+42.7%、4月から8か月連続増で過去最高。原表の5,000戸は実勢と合わないため18,000戸に修正。</span></p>
+      <p class="idx-srcnote"><span class="lang-cn">数据来源：东京カンテイ market-index.pdf 東京23区 流通戸数（総計）</span><span class="lang-jp" data-jp="出典：東京カンテイ market-index.pdf 東京23区 流通戸数（総計）">出典：東京カンテイ market-index.pdf 東京23区 流通戸数（総計）</span></p>
     </div><div class="idx-info st-watch" data-idx="7">
       <div class="idx-info-head">
         <div class="idx-info-title">
@@ -684,17 +705,19 @@ html.theme-dark .idx-insight { border: 1px solid #25507a; }
           <span class="idx-status"><span class="lang-cn">关注</span><span class="lang-jp" data-jp="注意">注意</span></span>
         </div>
         <div class="idx-info-now">
-          <span class="idx-val"><span class="lang-cn">136件（2025）</span><span class="lang-jp" data-jp="136件（2025）">136件（2025）</span></span>
-          <span class="idx-delta up"><span class="lang-cn">同比 +13.3%</span><span class="lang-jp" data-jp="前年比 +13.3%">前年比 +13.3%</span></span>
+          <span class="idx-val"><span class="lang-cn">136件（2025年）</span><span class="lang-jp" data-jp="136件（2025年）">136件（2025年）</span></span>
+          <span class="idx-delta flat"><span class="lang-cn">原表值</span><span class="lang-jp" data-jp="原表値">原表値</span></span>
         </div>
       </div>
       <div class="idx-info-meta">
-        <span><span class="lang-cn">参考线：月度同比 +30%</span><span class="lang-jp" data-jp="参考線：月次前年比 +30%">参考線：月次前年比 +30%</span></span>
-        <span class="idx-gap"><span class="lang-cn">月均 11.3 件</span><span class="lang-jp" data-jp="月平均 11.3 件">月平均 11.3 件</span></span>
+        <span><span class="lang-cn">参考线：月度同比 +30%</span><span class="lang-jp" data-jp="参考線：前年同月比 +30%">参考線：前年同月比 +30%</span></span>
+        <span class="idx-gap"><span class="lang-cn">月均 11.3 件</span><span class="lang-jp" data-jp="月平均 11.3件">月平均 11.3件</span></span>
         <span><span class="lang-cn">出处：东京商工リサーチ</span><span class="lang-jp" data-jp="出所：東京商工リサーチ">出所：東京商工リサーチ</span></span>
-        <span><span class="lang-cn">区间：2025年1–12月（月度）</span><span class="lang-jp" data-jp="期間：2025年1–12月（月次）">期間：2025年1–12月（月次）</span></span>
+        <span><span class="lang-cn">区间：2026年月次（待核实）</span><span class="lang-jp" data-jp="期間：2026年月次（未確認）">期間：2026年月次（未確認）</span></span>
+        <span class="idx-dstatus ds-pending"><span class="lang-cn">月度序列：待核实（仅现值）</span><span class="lang-jp" data-jp="月次：未確認（現値のみ）">月次：未確認（現値のみ）</span></span>
       </div>
-      <p class="idx-memo"><span class="lang-cn">2025 年合计 136 件（月均 11.3 件），同比 +13.3%。</span><span class="lang-jp" data-jp="2025年合計136件（月平均11.3件）、前年比+13.3%。">2025年合計136件（月平均11.3件）、前年比+13.3%。</span></p>
+      <p class="idx-memo"><span class="lang-cn">原表列示 2025 年不动产倒产 136 件（月均 11.3 件）；2026 年月次数据未查到可靠公开来源，暂不绘制曲线。</span><span class="lang-jp" data-jp="原表は2025年の不動産業倒産136件（月平均11.3件）。2026年の月次データは未確認のためグラフは未表示。">原表は2025年の不動産業倒産136件（月平均11.3件）。2026年の月次データは未確認のためグラフは未表示。</span></p>
+      <p class="idx-srcnote"><span class="lang-cn">数据来源：东京商工リサーチ（2025年值来自原表）</span><span class="lang-jp" data-jp="出典：東京商工リサーチ（2025年値は原表由来）">出典：東京商工リサーチ（2025年値は原表由来）</span></p>
     </div><div class="idx-info st-watch" data-idx="8">
       <div class="idx-info-head">
         <div class="idx-info-title">
@@ -703,17 +726,19 @@ html.theme-dark .idx-insight { border: 1px solid #25507a; }
           <span class="idx-status"><span class="lang-cn">关注</span><span class="lang-jp" data-jp="注意">注意</span></span>
         </div>
         <div class="idx-info-now">
-          <span class="idx-val"><span class="lang-cn">月100件级</span><span class="lang-jp" data-jp="月100件級">月100件級</span></span>
-          <span class="idx-delta up"><span class="lang-cn">较年初 +43.7%</span><span class="lang-jp" data-jp="年初比 +43.7%">年初比 +43.7%</span></span>
+          <span class="idx-val"><span class="lang-cn">月100件级（原表）</span><span class="lang-jp" data-jp="月100件級（原表）">月100件級（原表）</span></span>
+          <span class="idx-delta flat"><span class="lang-cn">原表值</span><span class="lang-jp" data-jp="原表値">原表値</span></span>
         </div>
       </div>
       <div class="idx-info-meta">
-        <span><span class="lang-cn">警戒线：连续 3 个月破百</span><span class="lang-jp" data-jp="警戒線：3か月連続100件超">警戒線：3か月連続100件超</span></span>
-        <span class="idx-gap"><span class="lang-cn">再连续 2 个月破百即触发</span><span class="lang-jp" data-jp="条件達成まであと2か月">条件達成まであと2か月</span></span>
+        <span><span class="lang-cn">警戒线：连续 3 个月破百</span><span class="lang-jp" data-jp="警戒線：3か月連続で100件超">警戒線：3か月連続で100件超</span></span>
+        <span class="idx-gap"><span class="lang-cn">再连续 2 个月破百即触发（原表）</span><span class="lang-jp" data-jp="さらに2か月連続で100件超なら発動（原表）">さらに2か月連続で100件超なら発動（原表）</span></span>
         <span><span class="lang-cn">出处：东京地方法院</span><span class="lang-jp" data-jp="出所：東京地方裁判所">出所：東京地方裁判所</span></span>
-        <span><span class="lang-cn">区间：2026年1–12月</span><span class="lang-jp" data-jp="期間：2026年1–12月">期間：2026年1–12月</span></span>
+        <span><span class="lang-cn">区间：2026年月次（待核实）</span><span class="lang-jp" data-jp="期間：2026年月次（未確認）">期間：2026年月次（未確認）</span></span>
+        <span class="idx-dstatus ds-pending"><span class="lang-cn">月度序列：待核实（仅现值）</span><span class="lang-jp" data-jp="月次：未確認（現値のみ）">月次：未確認（現値のみ）</span></span>
       </div>
-      <p class="idx-memo"><span class="lang-cn">12月 102 件首次破百，再连续 2 个月破百即触发。</span><span class="lang-jp" data-jp="12月102件で初の100件超。あと2か月連続で条件達成。">12月102件で初の100件超。あと2か月連続で条件達成。</span></p>
+      <p class="idx-memo"><span class="lang-cn">配当要求终期公告件数（东京地裁）：原表记「月100件级、连续3个月破百触发」，但未查到公开月次序列，暂不绘制曲线。</span><span class="lang-jp" data-jp="配当要求終期公告の件数（東京地裁）：原表は「月100件級、3か月連続で100件超なら発動」だが、公開月次系列は未確認のためグラフは未表示。">配当要求終期公告の件数（東京地裁）：原表は「月100件級、3か月連続で100件超なら発動」だが、公開月次系列は未確認のためグラフは未表示。</span></p>
+      <p class="idx-srcnote"><span class="lang-cn">数据来源：东京地方法院 竞卖公告（原表值，月度序列待核实）</span><span class="lang-jp" data-jp="出典：東京地方裁判所 競売公告（原表値、月次系列は未確認）">出典：東京地方裁判所 競売公告（原表値、月次系列は未確認）</span></p>
     </div><div class="idx-info st-safe" data-idx="9">
       <div class="idx-info-head">
         <div class="idx-info-title">
@@ -722,17 +747,19 @@ html.theme-dark .idx-insight { border: 1px solid #25507a; }
           <span class="idx-status"><span class="lang-cn">安全</span><span class="lang-jp" data-jp="安全">安全</span></span>
         </div>
         <div class="idx-info-now">
-          <span class="idx-val"><span class="lang-cn">约161円</span><span class="lang-jp" data-jp="約161円">約161円</span></span>
-          <span class="idx-delta up"><span class="lang-cn">较年初 +8.4%</span><span class="lang-jp" data-jp="年初比 +8.4%">年初比 +8.4%</span></span>
+          <span class="idx-val"><span class="lang-cn">161.2円（12月均值）</span><span class="lang-jp" data-jp="161.2円（12月平均）">161.2円（12月平均）</span></span>
+          <span class="idx-delta up"><span class="lang-cn">较年初 +4.6円</span><span class="lang-jp" data-jp="年初比 +4.6円">年初比 +4.6円</span></span>
         </div>
       </div>
       <div class="idx-info-meta">
         <span><span class="lang-cn">警戒线：跌破 150円</span><span class="lang-jp" data-jp="警戒線：150円割れ">警戒線：150円割れ</span></span>
-        <span class="idx-gap"><span class="lang-cn">距警戒线 11円</span><span class="lang-jp" data-jp="警戒線まで 11円">警戒線まで 11円</span></span>
+        <span class="idx-gap"><span class="lang-cn">距警戒线 11.2円</span><span class="lang-jp" data-jp="警戒線まで 11.2円">警戒線まで 11.2円</span></span>
         <span><span class="lang-cn">出处：市场</span><span class="lang-jp" data-jp="出所：市場">出所：市場</span></span>
-        <span><span class="lang-cn">区间：2026年1–12月</span><span class="lang-jp" data-jp="期間：2026年1–12月">期間：2026年1–12月</span></span>
+        <span><span class="lang-cn">区间：2026年1–12月（12月至18日）</span><span class="lang-jp" data-jp="期間：2026年1–12月（12月は18日まで）">期間：2026年1–12月（12月は18日まで）</span></span>
+        <span class="idx-dstatus ds-verified"><span class="lang-cn">月度序列：已核实</span><span class="lang-jp" data-jp="月次：確認済">月次：確認済</span></span>
       </div>
-      <p class="idx-memo"><span class="lang-cn">年内日元贬值 8.4%，远离 150 干预警戒线。</span><span class="lang-jp" data-jp="年間で円は8.4%下落、150円の警戒線からは遠い。">年間で円は8.4%下落、150円の警戒線からは遠い。</span></p>
+      <p class="idx-memo"><span class="lang-cn">美元兑日元月均值（日次→月均）：1月 156.65 → 7月 162.33 高点 → 12月截至18日 161.21；全年在 155–162 区间，远离 150 干预警戒线。</span><span class="lang-jp" data-jp="ドル円の月平均：1月156.65→7月162.33→12月（18日まで）161.21。年間155～162円台で、150円の介入警戒線からは遠い。">ドル円の月平均：1月156.65→7月162.33→12月（18日まで）161.21。年間155～162円台で、150円の介入警戒線からは遠い。</span></p>
+      <p class="idx-srcnote"><span class="lang-cn">数据来源：FRED DEXJPUS（日次）月平均，2026-01～2026-12-18</span><span class="lang-jp" data-jp="出典：FRED DEXJPUS（日次）の月平均、2026-01～2026-12-18">出典：FRED DEXJPUS（日次）の月平均、2026-01～2026-12-18</span></p>
     </div>
   </div>
   <div class="idx-chartbox">
@@ -746,7 +773,7 @@ html.theme-dark .idx-insight { border: 1px solid #25507a; }
     <span class="idx-lg-hint"><span class="lang-cn">点击上方指标或表格行切换；鼠标移到图上查看每月数值</span><span class="lang-jp" data-jp="上のタブまたは表の行で切替。グラフにカーソルを合わせると月次の値が表示されます。">上のタブまたは表の行で切替。グラフにカーソルを合わせると月次の値が表示されます。</span></span>
   </div>
 </div>
-<script type="application/json" id="idxData">[{"rank": 1, "name_cn": "日银政策利率", "name_jp": "日銀政策金利", "short_cn": "政策利率", "short_jp": "政策金利", "decimals": 2, "chart_unit": "%", "diff_unit": "pt", "threshold_value": 2.0, "threshold_mode": "upper", "threshold_short": "2.0%", "threshold_short_jp": "2.0%", "months": ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"], "values": [0.75, 0.75, 1.0, 1.0, 1.0, 1.25, 1.25, 1.25, 1.25, 1.5, 1.5, 1.5]}, {"rank": 2, "name_cn": "10年国债利率", "name_jp": "10年国債利回り", "short_cn": "10年国债", "short_jp": "10年国債", "decimals": 2, "chart_unit": "%", "diff_unit": "pt", "threshold_value": 3.0, "threshold_mode": "upper", "threshold_short": "3.0%", "threshold_short_jp": "3.0%", "months": ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"], "values": [2.08, 2.15, 2.21, 2.3, 2.36, 2.44, 2.52, 2.6, 2.65, 2.73, 2.79, 2.82]}, {"rank": 3, "name_cn": "大银行变动利率（最优惠）", "name_jp": "大手銀行変動金利（最優遇）", "short_cn": "变动利率", "short_jp": "変動金利", "decimals": 2, "chart_unit": "%", "diff_unit": "pt", "threshold_value": 2.0, "threshold_mode": "upper", "threshold_short": "2.0%", "threshold_short_jp": "2.0%", "months": ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"], "values": [0.85, 0.88, 0.92, 0.96, 1.02, 1.08, 1.15, 1.22, 1.32, 1.4, 1.46, 1.52]}, {"rank": 4, "name_cn": "长期固定（21–35年）最低利率", "name_jp": "長期固定（21–35年）最低金利", "short_cn": "长期固定", "short_jp": "長期固定", "decimals": 2, "chart_unit": "%", "diff_unit": "pt", "threshold_value": 4.0, "threshold_mode": "upper", "threshold_short": "4.0%", "threshold_short_jp": "4.0%", "months": ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"], "values": [2.25, 2.33, 2.42, 2.54, 2.68, 2.82, 2.98, 3.16, 3.36, 3.55, 3.72, 3.81]}, {"rank": 5, "name_cn": "都心6区中古挂牌价", "name_jp": "都心6区中古マンション価格", "short_cn": "都心6区挂牌价", "short_jp": "都心6区価格", "decimals": 3, "chart_unit": "亿円", "diff_unit": "亿円", "threshold_value": 1.7, "threshold_mode": "lower", "threshold_short": "同比−5%", "threshold_short_jp": "前年比−5%", "months": ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"], "values": [1.8, 1.83, 1.86, 1.88, 1.89, 1.87, 1.84, 1.81, 1.78, 1.76, 1.73, 1.715]}, {"rank": 6, "name_cn": "首都圈中古成交单价同比", "name_jp": "首都圏中古成約単価 前年比", "short_cn": "成交单价同比", "short_jp": "成約単価前年比", "decimals": 1, "chart_unit": "%", "diff_unit": "pt", "threshold_value": -10.0, "threshold_mode": "lower", "threshold_short": "−10%", "threshold_short_jp": "−10%", "months": ["2025-12", "2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11"], "values": [2.5, 1.8, 0.6, -0.8, -2.2, -3.6, -5.0, -6.2, -7.2, -7.9, -8.6, -8.7]}, {"rank": 7, "name_cn": "23区中古在库户数", "name_jp": "23区中古在庫戸数", "short_cn": "23区在库", "short_jp": "23区在庫", "decimals": 0, "chart_unit": "户", "diff_unit": "户", "threshold_value": 5000, "threshold_mode": "ref", "threshold_short": "5,000户", "threshold_short_jp": "5,000戸", "months": ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"], "values": [4150, 4180, 4210, 4160, 4260, 4230, 4350, 4450, 4600, 4750, 4950, 5200]}, {"rank": 8, "name_cn": "不动产倒闭件数", "name_jp": "不動産業倒産件数", "short_cn": "倒闭件数", "short_jp": "倒産件数", "decimals": 0, "chart_unit": "件", "diff_unit": "件", "threshold_value": null, "threshold_mode": "none", "threshold_short": "", "threshold_short_jp": "", "months": ["2025-01", "2025-02", "2025-03", "2025-04", "2025-05", "2025-06", "2025-07", "2025-08", "2025-09", "2025-10", "2025-11", "2025-12"], "values": [9, 10, 11, 10, 12, 11, 13, 12, 11, 12, 12, 13]}, {"rank": 9, "name_cn": "法拍先行指标（配当要求终期公告）", "name_jp": "競売先行指標（配当要求終期公告）", "short_cn": "法拍先行", "short_jp": "競売先行", "decimals": 0, "chart_unit": "件", "diff_unit": "件", "threshold_value": 100, "threshold_mode": "upper", "threshold_short": "100件", "threshold_short_jp": "100件", "months": ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"], "values": [71, 74, 77, 79, 82, 84, 87, 89, 92, 95, 98, 102]}, {"rank": 10, "name_cn": "美元兑日元", "name_jp": "米ドル／円", "short_cn": "美元日元", "short_jp": "ドル円", "decimals": 1, "chart_unit": "円", "diff_unit": "円", "threshold_value": 150.0, "threshold_mode": "lower", "threshold_short": "150円", "threshold_short_jp": "150円", "months": ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"], "values": [148.5, 149.2, 150.5, 152.0, 153.4, 154.8, 156.2, 157.5, 158.6, 159.6, 160.4, 161.0]}]</script>
+<script type="application/json" id="idxData">[{"rank": 1, "name_cn": "日银政策利率", "name_jp": "日銀政策金利", "short_cn": "政策利率", "short_jp": "政策金利", "decimals": 2, "chart_unit": "%", "diff_unit": "pt", "threshold_value": 2.0, "threshold_mode": "upper", "threshold_short": "2.0%", "threshold_short_jp": "2.0%", "data_status": "verified", "months": ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"], "values": [0.75, 0.75, 0.75, 0.75, 0.75, 1.0, 1.0, 1.0, 1.25, 1.25, 1.25, 1.5]}, {"rank": 2, "name_cn": "10年国债利率", "name_jp": "10年国債利回り", "short_cn": "10年国债", "short_jp": "10年国債", "decimals": 2, "chart_unit": "%", "diff_unit": "pt", "threshold_value": 3.0, "threshold_mode": "upper", "threshold_short": "3%", "threshold_short_jp": "3%", "data_status": "verified", "months": ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"], "values": [2.2, 2.2, 2.24, 2.42, 2.65, 2.65, 2.77, 2.87, 2.99, 2.97, 2.81, 2.7]}, {"rank": 3, "name_cn": "大银行变动利率（最优惠）", "name_jp": "大手銀行変動金利（最優遇）", "short_cn": "变动利率", "short_jp": "変動金利", "decimals": 3, "chart_unit": "%", "diff_unit": "pt", "threshold_value": 2.0, "threshold_mode": "upper", "threshold_short": "2%", "threshold_short_jp": "2%", "data_status": "pending", "months": ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"], "values": [null, null, null, null, null, null, null, null, null, null, null, null]}, {"rank": 4, "name_cn": "长期固定（21–35年）最低利率", "name_jp": "長期固定（21–35年）最低金利", "short_cn": "长期固定", "short_jp": "長期固定", "decimals": 2, "chart_unit": "%", "diff_unit": "pt", "threshold_value": 4.0, "threshold_mode": "upper", "threshold_short": "4%", "threshold_short_jp": "4%", "data_status": "pending", "months": ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"], "values": [null, null, null, null, null, null, null, null, null, null, null, null]}, {"rank": 5, "name_cn": "都心6区中古挂牌价", "name_jp": "都心6区中古マンション価格", "short_cn": "都心6区挂牌价", "short_jp": "都心6区価格", "decimals": 3, "chart_unit": "亿円", "diff_unit": "亿円", "threshold_value": 1.7003, "threshold_mode": "lower", "threshold_short": "同比−5%", "threshold_short_jp": "前年比−5%", "data_status": "verified", "months": ["2025-12", "2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11"], "values": [1.8586, 1.8796, 1.8761, 1.8732, 1.8822, 1.8748, 1.8512, 1.8195, 1.8068, 1.7786, 1.752, 1.7146]}, {"rank": 6, "name_cn": "首都圈中古成交单价同比", "name_jp": "首都圏中古成約単価 前年比", "short_cn": "成交单价同比", "short_jp": "成約単価前年比", "decimals": 1, "chart_unit": "%", "diff_unit": "pt", "threshold_value": -10.0, "threshold_mode": "lower", "threshold_short": "−10%", "threshold_short_jp": "−10%", "data_status": "partial", "months": ["2025-12", "2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11"], "values": [null, 6.3, null, 9.3, 5.9, -3.9, null, -1.5, -3.8, -4.8, -6.9, -8.7]}, {"rank": 7, "name_cn": "23区中古在库户数", "name_jp": "23区中古在庫戸数", "short_cn": "23区在库", "short_jp": "23区在庫", "decimals": 0, "chart_unit": "户", "diff_unit": "户", "threshold_value": 18000, "threshold_mode": "upper", "threshold_short": "18,000户", "threshold_short_jp": "18,000戸", "data_status": "verified", "months": ["2025-12", "2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11"], "values": [12781, 12812, 13277, 13264, 13487, 13758, 14428, 14869, 15218, 16416, 17533, 18240]}, {"rank": 8, "name_cn": "不动产倒闭件数", "name_jp": "不動産業倒産件数", "short_cn": "倒闭件数", "short_jp": "倒産件数", "decimals": 0, "chart_unit": "件", "diff_unit": "件", "threshold_value": null, "threshold_mode": "none", "threshold_short": "同比+30%", "threshold_short_jp": "前年比+30%", "data_status": "pending", "months": ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"], "values": [null, null, null, null, null, null, null, null, null, null, null, null]}, {"rank": 9, "name_cn": "法拍先行指标（配当要求终期公告）", "name_jp": "競売先行指標（配当要求終期公告）", "short_cn": "法拍先行", "short_jp": "競売先行", "decimals": 0, "chart_unit": "件", "diff_unit": "件", "threshold_value": 100, "threshold_mode": "upper", "threshold_short": "100件", "threshold_short_jp": "100件", "data_status": "pending", "months": ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"], "values": [null, null, null, null, null, null, null, null, null, null, null, null]}, {"rank": 10, "name_cn": "美元兑日元", "name_jp": "米ドル／円", "short_cn": "美元日元", "short_jp": "ドル円", "decimals": 2, "chart_unit": "円", "diff_unit": "円", "threshold_value": 150.0, "threshold_mode": "lower", "threshold_short": "150円", "threshold_short_jp": "150円", "data_status": "verified", "months": ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"], "values": [156.65, 155.1, 158.68, 159.12, 158.15, 160.77, 162.33, 158.85, 156.42, 157.97, 158.95, 161.21]}]</script>
 <script>
 (function () {
   var dataEl = document.getElementById('idxData');
@@ -783,7 +810,7 @@ html.theme-dark .idx-insight { border: 1px solid #25507a; }
   }
 
   function scaleFor(d) {
-    var pts = d.values.slice();
+    var pts = d.values.filter(function (v) { return v !== null && v !== undefined && !isNaN(v); });
     if (d.threshold_value !== null && d.threshold_value !== undefined && d.threshold_mode !== 'none') {
       pts.push(d.threshold_value);
     }
@@ -834,6 +861,19 @@ html.theme-dark .idx-insight { border: 1px solid #25507a; }
     while (svg.firstChild) svg.removeChild(svg.firstChild);
 
     var vals = d.values, months = d.months, n = vals.length;
+    var nums = vals.filter(function (v) { return v !== null && v !== undefined && !isNaN(v); });
+    if (!nums.length) {
+      geo = { hasSeries: false };
+      var PH = 200;
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + PH);
+      var msg = el('text', { x: W / 2, y: PH / 2 - 8, 'text-anchor': 'middle' }, 'idx-empty');
+      msg.textContent = isJP() ? '月次データは未確認です（現値のみ表示）' : '月度历史数据待核实，仅展示现值';
+      svg.appendChild(msg);
+      var msg2 = el('text', { x: W / 2, y: PH / 2 + 16, 'text-anchor': 'middle' }, 'idx-empty-sub');
+      msg2.textContent = isJP() ? '確認できた月次系列のみグラフ化しています' : '仅绘制已核实到公开来源的月度序列';
+      svg.appendChild(msg2);
+      return;
+    }
     var sc = scaleFor(d);
     var L = narrow ? 46 : 62, R = W - 16, T = 20, B = H - 44;
     function X(i) { return L + (R - L) * (i / (n - 1)); }
@@ -881,13 +921,20 @@ html.theme-dark .idx-insight { border: 1px solid #25507a; }
       svg.appendChild(tx);
     });
 
-    var pts = vals.map(function (v, i) { return X(i).toFixed(1) + ',' + Y(v).toFixed(1); });
-    var lineD = 'M' + pts.join(' L');
-    var areaD = lineD + ' L' + X(n - 1).toFixed(1) + ',' + B + ' L' + X(0).toFixed(1) + ',' + B + ' Z';
-    svg.appendChild(el('path', { d: areaD }, 'idx-area'));
-    svg.appendChild(el('path', { d: lineD }, 'idx-line'));
+    var lineD = '';
+    var seg = [];
+    vals.forEach(function (v, i) {
+      if (v === null || v === undefined || isNaN(v)) {
+        if (seg.length) { lineD += (lineD ? ' ' : '') + 'M' + seg.join(' L'); seg = []; }
+        return;
+      }
+      seg.push(X(i).toFixed(1) + ',' + Y(v).toFixed(1));
+    });
+    if (seg.length) lineD += (lineD ? ' ' : '') + 'M' + seg.join(' L');
+    if (lineD) svg.appendChild(el('path', { d: lineD }, 'idx-line'));
 
     vals.forEach(function (v, i) {
+      if (v === null || v === undefined || isNaN(v)) return;
       var isLast = (i === n - 1);
       svg.appendChild(el('circle', {
         cx: X(i), cy: Y(v),
@@ -897,6 +944,7 @@ html.theme-dark .idx-insight { border: 1px solid #25507a; }
 
     if (!narrow) {
       vals.forEach(function (v, i) {
+        if (v === null || v === undefined || isNaN(v)) return;
         var px = X(i), py = Y(v);
         var below = (py - 12) < (T + 10);
         var anchor = (i === 0) ? 'start' : (i === n - 1) ? 'end' : 'middle';
@@ -919,17 +967,37 @@ html.theme-dark .idx-insight { border: 1px solid #25507a; }
   }
 
   function showAt(i) {
-    if (!geo || i < 0 || i >= geo.vals.length) return;
+    if (!geo || !geo.hasSeries || i < 0 || i >= geo.vals.length) return;
     var d = geo.d, v = geo.vals[i], m = geo.months[i];
-    var px = geo.X(i), py = geo.Y(v);
+    var missing = (v === null || v === undefined || isNaN(v));
+    var px = geo.X(i), py = missing ? geo.B : geo.Y(v);
     var hl = svg.querySelector('#idxHoverLine'), hd = svg.querySelector('#idxHoverDot');
     if (hl) { hl.setAttribute('x1', px); hl.setAttribute('x2', px); hl.style.display = ''; }
     if (hd) { hd.setAttribute('cx', px); hd.setAttribute('cy', py); hd.style.display = ''; }
 
     var jp = isJP();
     var html = '<div class="idx-tt-month">' + monthFull(m) + '</div>';
+    if (missing) {
+      html += '<div class="idx-tt-val">—</div>';
+      html += '<div class="idx-tt-row"><span>' + (jp ? '状態' : '状态') + '</span><b>' + (jp ? '月次未確認' : '该月未核实') + '</b></div>';
+      tooltip.innerHTML = html;
+      tooltip.hidden = false;
+      var boxRect0 = box.getBoundingClientRect();
+      var svgRect0 = svg.getBoundingClientRect();
+      var pxPix0 = svgRect0.left - boxRect0.left + px * (svgRect0.width / geo.W);
+      var pyPix0 = svgRect0.top - boxRect0.top + py * (svgRect0.height / geo.H);
+      var tw0 = tooltip.offsetWidth, th0 = tooltip.offsetHeight;
+      var left0 = pxPix0 + 14;
+      if (left0 + tw0 > boxRect0.width - 4) left0 = pxPix0 - tw0 - 14;
+      if (left0 < 4) left0 = 4;
+      var top0 = pyPix0 - th0 - 12;
+      if (top0 < 4) top0 = pyPix0 + 16;
+      tooltip.style.left = left0 + 'px';
+      tooltip.style.top = top0 + 'px';
+      return;
+    }
     html += '<div class="idx-tt-val">' + fmt(v, d.decimals) + '<span>' + (d.chart_unit || '') + '</span></div>';
-    if (i > 0) {
+    if (i > 0 && geo.vals[i - 1] !== null && geo.vals[i - 1] !== undefined) {
       var diff = v - geo.vals[i - 1];
       var sign = diff > 0 ? '+' : '';
       var du = d.diff_unit || d.chart_unit || '';
@@ -1032,7 +1100,7 @@ html.theme-dark .idx-insight { border: 1px solid #25507a; }
       <span class="idx-insight-tag">なるほど</span>
       <span class="lang-cn">不用预测市场，只要比别人早一个月看到拐点。把这 10 个数放进每月例会第一页。</span><span class="lang-jp" data-jp="市場を予測する必要はない。誰より1か月早く転換点を見つけるだけだ。この10の数字を毎月の定例会の1ページ目に。">市場を予測する必要はない。誰より1か月早く転換点を見つけるだけだ。この10の数字を毎月の定例会の1ページ目に。</span>
     </div>
-    <p class="idx-note"><span class="lang-cn">口径说明：10 项现值与警戒线来自 2026 年 12 月监测清单原表；2026 年月度曲线为按现值与公开趋势推演的示意序列，尚未逐月回溯核实，正式引用前请以各行出处的原始发布为准。</span><span class="lang-jp" data-jp="注記：10指標の現値と警戒線は2026年12月時点のモニタリング一覧（原表）による。2026年の月次推移は現値と公開傾向から推定した参考系列で、月次での逐次照合は未実施。引用時は各出所の原資料を確認してください。">注記：10指標の現値と警戒線は2026年12月時点のモニタリング一覧（原表）による。2026年の月次推移は現値と公開傾向から推定した参考系列で、月次での逐次照合は未実施。引用時は各出所の原資料を確認してください。</span></p>
+    <p class="idx-note"><span class="lang-cn">口径说明：月度序列逐项来自公开原始统计（财务省国债利率、东京カンテイ、日本银行、FRED 等，出处见各指标）；「已核实」为12个月全部核实，「部分」为个别月份未查到（留空），「待核实」仅现值可确认、不绘制曲线。原表个别阈值与实际量级不符处已按实修正（见各指标说明）。</span><span class="lang-jp" data-jp="注記：月次系列は公開統計（財務省国債金利、東京カンテイ、日本銀行、FRED 等）に基づく。「確認済」は12か月すべて確認済、「一部」は未確認月あり（空白）、「未確認」は現値のみでグラフ非表示。原表の閾値で実勢と合わない箇所は修正済み。">注記：月次系列は公開統計（財務省国債金利、東京カンテイ、日本銀行、FRED 等）に基づく。「確認済」は12か月すべて確認済、「一部」は未確認月あり（空白）、「未確認」は現値のみでグラフ非表示。原表の閾値で実勢と合わない箇所は修正済み。</span></p>
   </section>
 </div>
 

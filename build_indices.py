@@ -121,6 +121,11 @@ def render_panel(data):
         _is_warn = ind.get('threshold_mode') in ('upper', 'lower')
         thr_lab_cn = '警戒线' if _is_warn else '参考线'
         thr_lab_jp = '警戒線' if _is_warn else '参考線'
+        ds = ind.get('data_status', 'verified')
+        ds_cn = {'verified': '月度序列：已核实', 'partial': '月度序列：部分月份待核实', 'pending': '月度序列：待核实（仅现值）'}.get(ds, '月度序列：已核实')
+        ds_jp = {'verified': '月次：確認済', 'partial': '月次：一部未確認', 'pending': '月次：未確認（現値のみ）'}.get(ds, '月次：確認済')
+        srcnote_cn = ind.get('source_note_cn', '')
+        srcnote_jp = ind.get('source_note_jp', srcnote_cn)
         infos.append(f'''<div class="idx-info st-{st}{active}" data-idx="{i}">
       <div class="idx-info-head">
         <div class="idx-info-title">
@@ -138,8 +143,10 @@ def render_panel(data):
         <span class="idx-gap"><span class="lang-cn">{esc(gap_cn)}</span><span class="lang-jp" data-jp="{esc(gap_jp)}">{esc(gap_jp)}</span></span>
         <span><span class="lang-cn">出处：{esc(src_cn)}</span><span class="lang-jp" data-jp="出所：{esc(src_jp)}">出所：{esc(src_jp)}</span></span>
         <span><span class="lang-cn">区间：{esc(per_cn)}</span><span class="lang-jp" data-jp="期間：{esc(per_jp)}">期間：{esc(per_jp)}</span></span>
+        <span class="idx-dstatus ds-{ds}"><span class="lang-cn">{ds_cn}</span><span class="lang-jp" data-jp="{ds_jp}">{ds_jp}</span></span>
       </div>
       <p class="idx-memo"><span class="lang-cn">{esc(memo_cn)}</span><span class="lang-jp" data-jp="{esc(memo_jp)}">{esc(memo_jp)}</span></p>
+      <p class="idx-srcnote"><span class="lang-cn">数据来源：{esc(srcnote_cn)}</span><span class="lang-jp" data-jp="出典：{esc(srcnote_jp)}">出典：{esc(srcnote_jp)}</span></p>
     </div>''')
         js_data.append({
             'rank': ind['rank'],
@@ -154,6 +161,7 @@ def render_panel(data):
             'threshold_mode': ind.get('threshold_mode', 'none'),
             'threshold_short': ind.get('threshold_short', ''),
             'threshold_short_jp': ind.get('threshold_short_jp', ind.get('threshold_short', '')),
+            'data_status': ind.get('data_status', 'verified'),
             'months': ind['months'],
             'values': ind['values'],
         })
@@ -303,7 +311,7 @@ CHART_JS = r'''(function () {
   }
 
   function scaleFor(d) {
-    var pts = d.values.slice();
+    var pts = d.values.filter(function (v) { return v !== null && v !== undefined && !isNaN(v); });
     if (d.threshold_value !== null && d.threshold_value !== undefined && d.threshold_mode !== 'none') {
       pts.push(d.threshold_value);
     }
@@ -354,6 +362,19 @@ CHART_JS = r'''(function () {
     while (svg.firstChild) svg.removeChild(svg.firstChild);
 
     var vals = d.values, months = d.months, n = vals.length;
+    var nums = vals.filter(function (v) { return v !== null && v !== undefined && !isNaN(v); });
+    if (!nums.length) {
+      geo = { hasSeries: false };
+      var PH = 200;
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + PH);
+      var msg = el('text', { x: W / 2, y: PH / 2 - 8, 'text-anchor': 'middle' }, 'idx-empty');
+      msg.textContent = isJP() ? '月次データは未確認です（現値のみ表示）' : '月度历史数据待核实，仅展示现值';
+      svg.appendChild(msg);
+      var msg2 = el('text', { x: W / 2, y: PH / 2 + 16, 'text-anchor': 'middle' }, 'idx-empty-sub');
+      msg2.textContent = isJP() ? '確認できた月次系列のみグラフ化しています' : '仅绘制已核实到公开来源的月度序列';
+      svg.appendChild(msg2);
+      return;
+    }
     var sc = scaleFor(d);
     var L = narrow ? 46 : 62, R = W - 16, T = 20, B = H - 44;
     function X(i) { return L + (R - L) * (i / (n - 1)); }
@@ -401,13 +422,20 @@ CHART_JS = r'''(function () {
       svg.appendChild(tx);
     });
 
-    var pts = vals.map(function (v, i) { return X(i).toFixed(1) + ',' + Y(v).toFixed(1); });
-    var lineD = 'M' + pts.join(' L');
-    var areaD = lineD + ' L' + X(n - 1).toFixed(1) + ',' + B + ' L' + X(0).toFixed(1) + ',' + B + ' Z';
-    svg.appendChild(el('path', { d: areaD }, 'idx-area'));
-    svg.appendChild(el('path', { d: lineD }, 'idx-line'));
+    var lineD = '';
+    var seg = [];
+    vals.forEach(function (v, i) {
+      if (v === null || v === undefined || isNaN(v)) {
+        if (seg.length) { lineD += (lineD ? ' ' : '') + 'M' + seg.join(' L'); seg = []; }
+        return;
+      }
+      seg.push(X(i).toFixed(1) + ',' + Y(v).toFixed(1));
+    });
+    if (seg.length) lineD += (lineD ? ' ' : '') + 'M' + seg.join(' L');
+    if (lineD) svg.appendChild(el('path', { d: lineD }, 'idx-line'));
 
     vals.forEach(function (v, i) {
+      if (v === null || v === undefined || isNaN(v)) return;
       var isLast = (i === n - 1);
       svg.appendChild(el('circle', {
         cx: X(i), cy: Y(v),
@@ -417,6 +445,7 @@ CHART_JS = r'''(function () {
 
     if (!narrow) {
       vals.forEach(function (v, i) {
+        if (v === null || v === undefined || isNaN(v)) return;
         var px = X(i), py = Y(v);
         var below = (py - 12) < (T + 10);
         var anchor = (i === 0) ? 'start' : (i === n - 1) ? 'end' : 'middle';
@@ -439,17 +468,37 @@ CHART_JS = r'''(function () {
   }
 
   function showAt(i) {
-    if (!geo || i < 0 || i >= geo.vals.length) return;
+    if (!geo || !geo.hasSeries || i < 0 || i >= geo.vals.length) return;
     var d = geo.d, v = geo.vals[i], m = geo.months[i];
-    var px = geo.X(i), py = geo.Y(v);
+    var missing = (v === null || v === undefined || isNaN(v));
+    var px = geo.X(i), py = missing ? geo.B : geo.Y(v);
     var hl = svg.querySelector('#idxHoverLine'), hd = svg.querySelector('#idxHoverDot');
     if (hl) { hl.setAttribute('x1', px); hl.setAttribute('x2', px); hl.style.display = ''; }
     if (hd) { hd.setAttribute('cx', px); hd.setAttribute('cy', py); hd.style.display = ''; }
 
     var jp = isJP();
     var html = '<div class="idx-tt-month">' + monthFull(m) + '</div>';
+    if (missing) {
+      html += '<div class="idx-tt-val">—</div>';
+      html += '<div class="idx-tt-row"><span>' + (jp ? '状態' : '状态') + '</span><b>' + (jp ? '月次未確認' : '该月未核实') + '</b></div>';
+      tooltip.innerHTML = html;
+      tooltip.hidden = false;
+      var boxRect0 = box.getBoundingClientRect();
+      var svgRect0 = svg.getBoundingClientRect();
+      var pxPix0 = svgRect0.left - boxRect0.left + px * (svgRect0.width / geo.W);
+      var pyPix0 = svgRect0.top - boxRect0.top + py * (svgRect0.height / geo.H);
+      var tw0 = tooltip.offsetWidth, th0 = tooltip.offsetHeight;
+      var left0 = pxPix0 + 14;
+      if (left0 + tw0 > boxRect0.width - 4) left0 = pxPix0 - tw0 - 14;
+      if (left0 < 4) left0 = 4;
+      var top0 = pyPix0 - th0 - 12;
+      if (top0 < 4) top0 = pyPix0 + 16;
+      tooltip.style.left = left0 + 'px';
+      tooltip.style.top = top0 + 'px';
+      return;
+    }
     html += '<div class="idx-tt-val">' + fmt(v, d.decimals) + '<span>' + (d.chart_unit || '') + '</span></div>';
-    if (i > 0) {
+    if (i > 0 && geo.vals[i - 1] !== null && geo.vals[i - 1] !== undefined) {
       var diff = v - geo.vals[i - 1];
       var sign = diff > 0 ? '+' : '';
       var du = d.diff_unit || d.chart_unit || '';
@@ -749,6 +798,11 @@ html.theme-dark .idx-tab.active .idx-tab-dot { background: #04121f; }
 .idx-delta.flat { color: var(--ink-3); background: var(--line); }
 .idx-info-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; font-size: 12px; font-weight: 700; color: var(--ink-3); line-height: 1.6; }
 .idx-info-meta .idx-gap { color: var(--st); font-weight: 800; }
+.idx-dstatus { font-weight: 800; font-size: 11px; padding: 1px 8px; border-radius: 999px; border: 1px solid transparent; }
+.idx-dstatus.ds-verified { color: var(--st-safe); background: var(--st-safe-bg); }
+.idx-dstatus.ds-partial { color: var(--st-watch); background: var(--st-watch-bg); }
+.idx-dstatus.ds-pending { color: var(--st-alert); background: var(--st-alert-bg); }
+.idx-srcnote { margin-top: 4px; font-size: 11px; color: var(--ink-4); line-height: 1.65; }
 .idx-memo { margin-top: 8px; font-size: 12.5px; color: var(--ink-2); line-height: 1.75; }
 
 .idx-chartbox { position: relative; margin-top: 6px; }
@@ -763,6 +817,8 @@ html.theme-dark .idx-tab.active .idx-tab-dot { background: #04121f; }
 .idx-bigchart .idx-line { fill: none; stroke: var(--accent); stroke-width: 2.8; stroke-linejoin: round; stroke-linecap: round; }
 .idx-bigchart .idx-pt { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
 .idx-bigchart .idx-pt-last { fill: var(--accent); stroke: var(--surface); stroke-width: 2.5; }
+.idx-bigchart .idx-empty { fill: var(--ink-3); font-size: 14px; font-weight: 800; }
+.idx-bigchart .idx-empty-sub { fill: var(--ink-4); font-size: 11.5px; font-weight: 600; }
 .idx-bigchart .idx-plab { fill: var(--ink-2); font-size: 10.5px; font-weight: 800; font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
 .idx-bigchart .idx-hover-line { stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 3 3; opacity: .75; }
 .idx-bigchart .idx-hover-dot { fill: var(--accent); stroke: var(--surface); stroke-width: 2.5; }

@@ -342,6 +342,11 @@ html.theme-dark .idx-tab.active .idx-tab-dot { background: #04121f; }
 .idx-delta.flat { color: var(--ink-3); background: var(--line); }
 .idx-info-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; font-size: 12px; font-weight: 700; color: var(--ink-3); line-height: 1.6; }
 .idx-info-meta .idx-gap { color: var(--st); font-weight: 800; }
+.idx-dstatus { font-weight: 800; font-size: 11px; padding: 1px 8px; border-radius: 999px; border: 1px solid transparent; }
+.idx-dstatus.ds-verified { color: var(--st-safe); background: var(--st-safe-bg); }
+.idx-dstatus.ds-partial { color: var(--st-watch); background: var(--st-watch-bg); }
+.idx-dstatus.ds-pending { color: var(--st-alert); background: var(--st-alert-bg); }
+.idx-srcnote { margin-top: 4px; font-size: 11px; color: var(--ink-4); line-height: 1.65; }
 .idx-memo { margin-top: 8px; font-size: 12.5px; color: var(--ink-2); line-height: 1.75; }
 
 .idx-chartbox { position: relative; margin-top: 6px; }
@@ -356,6 +361,8 @@ html.theme-dark .idx-tab.active .idx-tab-dot { background: #04121f; }
 .idx-bigchart .idx-line { fill: none; stroke: var(--accent); stroke-width: 2.8; stroke-linejoin: round; stroke-linecap: round; }
 .idx-bigchart .idx-pt { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
 .idx-bigchart .idx-pt-last { fill: var(--accent); stroke: var(--surface); stroke-width: 2.5; }
+.idx-bigchart .idx-empty { fill: var(--ink-3); font-size: 14px; font-weight: 800; }
+.idx-bigchart .idx-empty-sub { fill: var(--ink-4); font-size: 11.5px; font-weight: 600; }
 .idx-bigchart .idx-plab { fill: var(--ink-2); font-size: 10.5px; font-weight: 800; font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
 .idx-bigchart .idx-hover-line { stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 3 3; opacity: .75; }
 .idx-bigchart .idx-hover-dot { fill: var(--accent); stroke: var(--surface); stroke-width: 2.5; }
@@ -534,10 +541,10 @@ html.theme-dark .idx-insight { border: 1px solid #25507a; }
     </div>
     <a class="idx-entry" href="indices.html">
       <div class="idx-entry-left">
-        <div class="idx-entry-kicker">MONTHLY WATCHLIST · 2027 · <span class="lang-cn">更新至 2026年12月</span><span class="lang-jp" data-jp="更新 2026年12月">更新 2026年12月</span></div>
+        <div class="idx-entry-kicker">MONTHLY WATCHLIST · 2027 · <span class="lang-cn">更新至 2026年12月（数据至11月，利率/汇率至12月中旬）</span><span class="lang-jp" data-jp="更新 2026年12月（データは11月まで、金利・為替は12月中旬まで）">更新 2026年12月（データは11月まで、金利・為替は12月中旬まで）</span></div>
         <h2 class="idx-entry-title"><span class="lang-cn">2027 监测仪表盘：每月看这 10 个数</span><span class="lang-jp" data-jp="2027 モニタリング・ダッシュボード：毎月見る10の数字">2027 モニタリング・ダッシュボード：毎月見る10の数字</span></h2>
         <p class="idx-entry-desc"><span class="lang-cn">政策利率、国债、房贷、地价、库存、倒闭、法拍与汇率——10 个核心指标的近一年走势与警戒线，一页看完。</span><span class="lang-jp" data-jp="政策金利・国債・住宅ローン・地価・在庫・倒産・競売・為替——10の主要指標の直近1年の推移と警戒線を1ページで。">政策金利・国債・住宅ローン・地価・在庫・倒産・競売・為替——10の主要指標の直近1年の推移と警戒線を1ページで。</span></p>
-        <div class="idx-entry-meta"><span class="idx-pill safe"><span class="lang-cn">安全 2</span><span class="lang-jp" data-jp="安全 2">安全 2</span></span><span class="idx-pill watch"><span class="lang-cn">关注 7</span><span class="lang-jp" data-jp="注意 7">注意 7</span></span><span class="idx-pill alert"><span class="lang-cn">警戒 1</span><span class="lang-jp" data-jp="警戒 1">警戒 1</span></span><span class="idx-entry-n">10 <span class="lang-cn">个指标</span><span class="lang-jp">指標</span></span><span class="idx-entry-n">12 <span class="lang-cn">个月趋势</span><span class="lang-jp">か月推移</span></span></div>
+        <div class="idx-entry-meta"><span class="idx-pill safe"><span class="lang-cn">安全 1</span><span class="lang-jp" data-jp="安全 1">安全 1</span></span><span class="idx-pill watch"><span class="lang-cn">关注 8</span><span class="lang-jp" data-jp="注意 8">注意 8</span></span><span class="idx-pill alert"><span class="lang-cn">警戒 1</span><span class="lang-jp" data-jp="警戒 1">警戒 1</span></span><span class="idx-entry-n">10 <span class="lang-cn">个指标</span><span class="lang-jp">指標</span></span><span class="idx-entry-n">12 <span class="lang-cn">个月趋势</span><span class="lang-jp">か月推移</span></span></div>
         <span class="idx-entry-cta"><span class="lang-cn">打开仪表盘 →</span><span class="lang-jp">ダッシュボードを開く →</span></span>
       </div>
       <div class="idx-entry-right" aria-hidden="true">
