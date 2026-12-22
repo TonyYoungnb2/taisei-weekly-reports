@@ -5,9 +5,9 @@ build_indices.py — 指数监测仪表盘（独立页 + 主页入口）生成�
 
 读取 data/monitor_indices.json（10 个监测指标 + 近一年月度序列），生成：
 
-  1) indices.html        独立页面：完整仪表盘（汇总表 + 10 张 SVG 趋势图卡片 + 点评）
-  2) index.html          主页只注入一个紧凑入口卡片（链接到 indices.html），
-                         不把 10 张图全部铺在主页
+  1) indices.html   独立页面：汇总表（可点击行）+ 一张可切换指标的大趋势图
+                    （顶部 10 个指标标签切换；悬停精确到月份，显示数值/环比/距警戒线）
+  2) index.html     主页只注入一个紧凑入口卡片（链接到 indices.html）
 
 主页注入标记（可重复运行、幂等）：
   <!-- INDICES_CSS_START --> ... <!-- INDICES_CSS_END -->
@@ -41,152 +41,6 @@ def esc(s):
     return _html.escape(str(s), quote=True)
 
 
-def fmt_val(v, decimals):
-    return f'{float(v):,.{int(decimals)}f}'
-
-
-def nice_range(values, thr):
-    pts = [float(x) for x in values]
-    if thr is not None:
-        pts.append(float(thr))
-    lo, hi = min(pts), max(pts)
-    if hi == lo:
-        pad = max(abs(hi) * 0.1, 1.0)
-    else:
-        pad = (hi - lo) * 0.14
-    return lo - pad, hi + pad
-
-
-def month_axis_labels(months):
-    years = {m[:4] for m in months}
-    same_year = len(years) == 1
-
-    def lab(m):
-        y, mo = m.split('-')
-        return f'{int(mo)}月' if same_year else f'{int(y) % 100}/{int(mo)}'
-
-    n = len(months)
-    return [lab(months[0]), lab(months[(n - 1) // 2]), lab(months[-1])]
-
-
-def render_svg(ind):
-    months = ind['months']
-    vals = [float(x) for x in ind['values']]
-    n = len(vals)
-    dec = ind.get('decimals', 2)
-    unit = ind.get('chart_unit', '')
-    thr = ind.get('threshold_value')
-    mode = ind.get('threshold_mode', 'none')
-    thr_for_range = thr if mode in ('upper', 'lower', 'ref') else None
-    ymin, ymax = nice_range(vals, thr_for_range)
-
-    W, H = 300, 108
-    L, R, T, B = 12, 288, 12, 86
-
-    def x(i):
-        return L + (R - L) * (i / (n - 1)) if n > 1 else (L + R) / 2
-
-    def y(v):
-        return B - (v - ymin) / (ymax - ymin) * (B - T)
-
-    pts = [(x(i), y(v)) for i, v in enumerate(vals)]
-    line_d = 'M' + ' L'.join(f'{px:.1f},{py:.1f}' for px, py in pts)
-    area_d = line_d + f' L{pts[-1][0]:.1f},{B:.1f} L{pts[0][0]:.1f},{B:.1f} Z'
-
-    parts = [
-        f'<svg class="idx-chart" viewBox="0 0 {W} {H}" role="img" '
-        f'aria-label="{esc(ind["name_cn"])} 一年走势">'
-    ]
-    for gy in (T, (T + B) / 2, B):
-        parts.append(f'<line class="idx-gridline" x1="{L}" y1="{gy:.1f}" x2="{R}" y2="{gy:.1f}"/>')
-    if thr_for_range is not None:
-        ty = y(float(thr))
-        if T - 0.5 <= ty <= B + 0.5:
-            parts.append(
-                f'<line class="idx-thr-line" x1="{L}" y1="{ty:.1f}" x2="{R}" y2="{ty:.1f}"/>'
-            )
-            lab = ind.get('threshold_short') or ''
-            if lab:
-                # 标签固定放左侧，避免与右端最新数据点重叠
-                ly = ty - 4 if ty > T + 12 else ty + 10
-                parts.append(
-                    f'<text class="idx-thr-lab" x="{L + 2}" y="{ly:.1f}" '
-                    f'text-anchor="start">{esc(lab)}</text>'
-                )
-    parts.append(f'<path class="idx-area" d="{area_d}"/>')
-    parts.append(f'<path class="idx-line" d="{line_d}"/>')
-    for i, (px, py) in enumerate(pts):
-        tip = f'{months[i]}：{fmt_val(vals[i], dec)}{unit}'
-        if i == n - 1:
-            parts.append(
-                f'<circle class="idx-dot-last" cx="{px:.1f}" cy="{py:.1f}" r="3.4">'
-                f'<title>{esc(tip)}</title></circle>'
-            )
-        parts.append(
-            f'<circle class="idx-hit" cx="{px:.1f}" cy="{py:.1f}" r="6">'
-            f'<title>{esc(tip)}</title></circle>'
-        )
-    parts.append('</svg>')
-    return '\n'.join(parts)
-
-
-def render_card(ind):
-    st = ind.get('status', 'watch')
-    ddir = ind.get('delta_dir', 'flat')
-    axis = month_axis_labels(ind['months'])
-    name_cn, name_jp = ind['name_cn'], ind.get('name_jp', ind['name_cn'])
-    status_cn = ind.get('status_cn', '')
-    status_jp = ind.get('status_jp', status_cn)
-    thr_cn = ind.get('threshold_cn', '')
-    thr_jp = ind.get('threshold_jp', thr_cn)
-    gap_cn = ind.get('gap_cn', '')
-    gap_jp = ind.get('gap_jp', gap_cn)
-    memo_cn = ind.get('memo_cn', '')
-    memo_jp = ind.get('memo_jp', memo_cn)
-    delta_cn = ind.get('delta_cn', '')
-    delta_jp = ind.get('delta_jp', delta_cn)
-    cur_cn = ind.get('current', '')
-    cur_jp = ind.get('current_jp', cur_cn)
-    return f'''<article class="idx-card st-{st}">
-  <div class="idx-card-head">
-    <span class="idx-rank">{ind["rank"]:02d}</span>
-    <span class="idx-name"><span class="lang-cn">{esc(name_cn)}</span><span class="lang-jp" data-jp="{esc(name_jp)}">{esc(name_jp)}</span></span>
-    <span class="idx-status"><span class="lang-cn">{esc(status_cn)}</span><span class="lang-jp" data-jp="{esc(status_jp)}">{esc(status_jp)}</span></span>
-  </div>
-  <div class="idx-now">
-    <span class="idx-val"><span class="lang-cn">{esc(cur_cn)}</span><span class="lang-jp" data-jp="{esc(cur_jp)}">{esc(cur_jp)}</span></span>
-    <span class="idx-delta {ddir}"><span class="lang-cn">{esc(delta_cn)}</span><span class="lang-jp" data-jp="{esc(delta_jp)}">{esc(delta_jp)}</span></span>
-  </div>
-  <div class="idx-chart-wrap">
-{render_svg(ind)}
-  </div>
-  <div class="idx-axis"><span>{esc(axis[0])}</span><span>{esc(axis[1])}</span><span>{esc(axis[2])}</span></div>
-  <div class="idx-card-foot">
-    <span class="idx-thr"><span class="lang-cn">警戒线：{esc(thr_cn)}</span><span class="lang-jp" data-jp="警戒線：{esc(thr_jp)}">警戒線：{esc(thr_jp)}</span></span>
-    <span class="idx-gap"><span class="lang-cn">{esc(gap_cn)}</span><span class="lang-jp" data-jp="{esc(gap_jp)}">{esc(gap_jp)}</span></span>
-  </div>
-  <div class="idx-memo"><span class="lang-cn">{esc(memo_cn)}</span><span class="lang-jp" data-jp="{esc(memo_jp)}">{esc(memo_jp)}</span></div>
-</article>'''
-
-
-def render_row(ind):
-    st = ind.get('status', 'watch')
-    name_cn, name_jp = ind['name_cn'], ind.get('name_jp', ind['name_cn'])
-    thr_cn = ind.get('threshold_cn', '')
-    thr_jp = ind.get('threshold_jp', thr_cn)
-    src_cn = ind.get('source_cn', '')
-    src_jp = ind.get('source_jp', src_cn)
-    cur_cn = ind.get('current', '')
-    cur_jp = ind.get('current_jp', cur_cn)
-    return f'''<tr class="st-{st}">
-  <td class="idx-td-rank">{ind["rank"]:02d}</td>
-  <td class="idx-td-name"><span class="idx-st-dot"></span><span class="lang-cn">{esc(name_cn)}</span><span class="lang-jp" data-jp="{esc(name_jp)}">{esc(name_jp)}</span></td>
-  <td class="idx-td-cur"><span class="lang-cn">{esc(cur_cn)}</span><span class="lang-jp" data-jp="{esc(cur_jp)}">{esc(cur_jp)}</span></td>
-  <td class="idx-td-thr"><span class="lang-cn">{esc(thr_cn)}</span><span class="lang-jp" data-jp="{esc(thr_jp)}">{esc(thr_jp)}</span></td>
-  <td class="idx-td-src"><span class="lang-cn">{esc(src_cn)}</span><span class="lang-jp" data-jp="{esc(src_jp)}">{esc(src_jp)}</span></td>
-</tr>'''
-
-
 def _status_counts(inds):
     counts = {'safe': 0, 'watch': 0, 'alert': 0}
     for ind in inds:
@@ -208,12 +62,132 @@ def _legend(counts):
     return out
 
 
+def render_row(ind, idx):
+    st = ind.get('status', 'watch')
+    name_cn, name_jp = ind['name_cn'], ind.get('name_jp', ind['name_cn'])
+    thr_cn = ind.get('threshold_cn', '')
+    thr_jp = ind.get('threshold_jp', thr_cn)
+    src_cn = ind.get('source_cn', '')
+    src_jp = ind.get('source_jp', src_cn)
+    cur_cn = ind.get('current', '')
+    cur_jp = ind.get('current_jp', cur_cn)
+    active = ' active' if idx == 0 else ''
+    return f'''<tr class="idx-row st-{st}{active}" data-idx="{idx}" tabindex="0" role="button" aria-label="查看{esc(name_cn)}走势">
+  <td class="idx-td-rank">{ind["rank"]:02d}</td>
+  <td class="idx-td-name"><span class="idx-st-dot"></span><span class="lang-cn">{esc(name_cn)}</span><span class="lang-jp" data-jp="{esc(name_jp)}">{esc(name_jp)}</span></td>
+  <td class="idx-td-cur"><span class="lang-cn">{esc(cur_cn)}</span><span class="lang-jp" data-jp="{esc(cur_jp)}">{esc(cur_jp)}</span></td>
+  <td class="idx-td-thr"><span class="lang-cn">{esc(thr_cn)}</span><span class="lang-jp" data-jp="{esc(thr_jp)}">{esc(thr_jp)}</span></td>
+  <td class="idx-td-src"><span class="lang-cn">{esc(src_cn)}</span><span class="lang-jp" data-jp="{esc(src_jp)}">{esc(src_jp)}</span></td>
+</tr>'''
+
+
+def render_panel(data):
+    """大趋势图面板：指标标签 + 当前指标详情 + 可交互 SVG 图表。"""
+    inds = data['indicators']
+    tabs = []
+    infos = []
+    js_data = []
+    for i, ind in enumerate(inds):
+        st = ind.get('status', 'watch')
+        active = ' active' if i == 0 else ''
+        short_cn = ind.get('short_cn') or ind['name_cn']
+        short_jp = ind.get('short_jp') or short_cn
+        tabs.append(
+            f'<button type="button" class="idx-tab st-{st}{active}" data-idx="{i}" role="tab" '
+            f'aria-selected="{"true" if i == 0 else "false"}">'
+            f'<span class="idx-tab-rank">{ind["rank"]:02d}</span>'
+            f'<span class="idx-tab-name"><span class="lang-cn">{esc(short_cn)}</span>'
+            f'<span class="lang-jp" data-jp="{esc(short_jp)}">{esc(short_jp)}</span></span>'
+            f'<span class="idx-tab-dot"></span></button>'
+        )
+        name_cn, name_jp = ind['name_cn'], ind.get('name_jp', ind['name_cn'])
+        status_cn = ind.get('status_cn', '')
+        status_jp = ind.get('status_jp', status_cn)
+        cur_cn = ind.get('current', '')
+        cur_jp = ind.get('current_jp', cur_cn)
+        delta_cn = ind.get('delta_cn', '')
+        delta_jp = ind.get('delta_jp', delta_cn)
+        ddir = ind.get('delta_dir', 'flat')
+        thr_cn = ind.get('threshold_cn', '')
+        thr_jp = ind.get('threshold_jp', thr_cn)
+        gap_cn = ind.get('gap_cn', '')
+        gap_jp = ind.get('gap_jp', gap_cn)
+        src_cn = ind.get('source_cn', '')
+        src_jp = ind.get('source_jp', src_cn)
+        per_cn = ind.get('period_cn', '')
+        per_jp = ind.get('period_jp', per_cn)
+        memo_cn = ind.get('memo_cn', '')
+        memo_jp = ind.get('memo_jp', memo_cn)
+        _is_warn = ind.get('threshold_mode') in ('upper', 'lower')
+        thr_lab_cn = '警戒线' if _is_warn else '参考线'
+        thr_lab_jp = '警戒線' if _is_warn else '参考線'
+        infos.append(f'''<div class="idx-info st-{st}{active}" data-idx="{i}">
+      <div class="idx-info-head">
+        <div class="idx-info-title">
+          <span class="idx-rank">{ind["rank"]:02d}</span>
+          <span class="idx-name"><span class="lang-cn">{esc(name_cn)}</span><span class="lang-jp" data-jp="{esc(name_jp)}">{esc(name_jp)}</span></span>
+          <span class="idx-status"><span class="lang-cn">{esc(status_cn)}</span><span class="lang-jp" data-jp="{esc(status_jp)}">{esc(status_jp)}</span></span>
+        </div>
+        <div class="idx-info-now">
+          <span class="idx-val"><span class="lang-cn">{esc(cur_cn)}</span><span class="lang-jp" data-jp="{esc(cur_jp)}">{esc(cur_jp)}</span></span>
+          <span class="idx-delta {ddir}"><span class="lang-cn">{esc(delta_cn)}</span><span class="lang-jp" data-jp="{esc(delta_jp)}">{esc(delta_jp)}</span></span>
+        </div>
+      </div>
+      <div class="idx-info-meta">
+        <span><span class="lang-cn">{thr_lab_cn}：{esc(thr_cn)}</span><span class="lang-jp" data-jp="{thr_lab_jp}：{esc(thr_jp)}">{thr_lab_jp}：{esc(thr_jp)}</span></span>
+        <span class="idx-gap"><span class="lang-cn">{esc(gap_cn)}</span><span class="lang-jp" data-jp="{esc(gap_jp)}">{esc(gap_jp)}</span></span>
+        <span><span class="lang-cn">出处：{esc(src_cn)}</span><span class="lang-jp" data-jp="出所：{esc(src_jp)}">出所：{esc(src_jp)}</span></span>
+        <span><span class="lang-cn">区间：{esc(per_cn)}</span><span class="lang-jp" data-jp="期間：{esc(per_jp)}">期間：{esc(per_jp)}</span></span>
+      </div>
+      <p class="idx-memo"><span class="lang-cn">{esc(memo_cn)}</span><span class="lang-jp" data-jp="{esc(memo_jp)}">{esc(memo_jp)}</span></p>
+    </div>''')
+        js_data.append({
+            'rank': ind['rank'],
+            'name_cn': name_cn,
+            'name_jp': name_jp,
+            'short_cn': short_cn,
+            'short_jp': short_jp,
+            'decimals': ind.get('decimals', 2),
+            'chart_unit': ind.get('chart_unit', ''),
+            'diff_unit': ind.get('diff_unit', ind.get('chart_unit', '')),
+            'threshold_value': ind.get('threshold_value'),
+            'threshold_mode': ind.get('threshold_mode', 'none'),
+            'threshold_short': ind.get('threshold_short', ''),
+            'threshold_short_jp': ind.get('threshold_short_jp', ind.get('threshold_short', '')),
+            'months': ind['months'],
+            'values': ind['values'],
+        })
+
+    json_data = json.dumps(js_data, ensure_ascii=False).replace('</', '<\\/')
+    return f'''<div class="idx-panel" id="idxPanel">
+  <div class="idx-tabs" id="idxTabs" role="tablist" aria-label="选择指标">
+    {''.join(tabs)}
+  </div>
+  <div class="idx-infos" id="idxInfos">
+{''.join(infos)}
+  </div>
+  <div class="idx-chartbox">
+    <svg id="idxBigChart" class="idx-bigchart" viewBox="0 0 900 380" role="img" aria-label="指数一年走势图"></svg>
+    <div class="idx-tooltip" id="idxTooltip" hidden></div>
+    <noscript><p class="idx-note">请启用 JavaScript 查看交互式趋势图。</p></noscript>
+  </div>
+  <div class="idx-chart-legend">
+    <span class="idx-lg"><i class="idx-lg-line"></i><span class="lang-cn">所选指标（月度）</span><span class="lang-jp" data-jp="選択指標（月次）">選択指標（月次）</span></span>
+    <span class="idx-lg"><i class="idx-lg-dash"></i><span class="lang-cn">警戒线 / 参考线</span><span class="lang-jp" data-jp="警戒線・参考線">警戒線・参考線</span></span>
+    <span class="idx-lg-hint"><span class="lang-cn">点击上方指标或表格行切换；鼠标移到图上查看每月数值</span><span class="lang-jp" data-jp="上のタブまたは表の行で切替。グラフにカーソルを合わせると月次の値が表示されます。">上のタブまたは表の行で切替。グラフにカーソルを合わせると月次の値が表示されます。</span></span>
+  </div>
+</div>
+<script type="application/json" id="idxData">{json_data}</script>
+<script>
+{CHART_JS}
+</script>'''
+
+
 def render_dashboard(data):
     """完整仪表盘内容（用于 indices.html 正文）。"""
     inds = data['indicators']
     counts = _status_counts(inds)
-    rows = '\n'.join(render_row(i) for i in inds)
-    cards = '\n'.join(render_card(i) for i in inds)
+    rows = '\n'.join(render_row(ind, i) for i, ind in enumerate(inds))
     title_cn = data.get('title_cn', '')
     title_jp = data.get('title_jp', title_cn)
     sub_cn = data.get('sub_cn', '')
@@ -252,9 +226,7 @@ def render_dashboard(data):
       </table>
     </div>
 
-    <div class="idx-grid">
-{cards}
-    </div>
+    {render_panel(data)}
 
     <div class="idx-insight">
       <span class="idx-insight-tag">なるほど</span>
@@ -264,7 +236,7 @@ def render_dashboard(data):
 
 
 def render_entry(data):
-    """主页上的紧凑入口卡片（不展开 10 张图）。"""
+    """主页上的紧凑入口卡片（不展开图表）。"""
     inds = data['indicators']
     counts = _status_counts(inds)
     title_cn = data.get('title_cn', '')
@@ -296,13 +268,292 @@ def render_entry(data):
   </section>'''
 
 
+CHART_JS = r'''(function () {
+  var dataEl = document.getElementById('idxData');
+  var svg = document.getElementById('idxBigChart');
+  if (!dataEl || !svg) return;
+  var IND = JSON.parse(dataEl.textContent);
+  var box = svg.parentNode;
+  var tooltip = document.getElementById('idxTooltip');
+  var tabs = [].slice.call(document.querySelectorAll('.idx-tab'));
+  var infos = [].slice.call(document.querySelectorAll('.idx-info'));
+  var rows = [].slice.call(document.querySelectorAll('.idx-row'));
+  var NS = 'http://www.w3.org/2000/svg';
+  var cur = 0;
+  var geo = null;
+
+  function isJP() { return document.documentElement.classList.contains('lang-jp'); }
+
+  function fmt(v, dec) {
+    var n = Number(v);
+    var s = Math.abs(n).toFixed(dec);
+    var p = s.split('.');
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (n < 0 ? '\u2212' : '') + p.join('.');
+  }
+
+  function niceNum(range, round) {
+    if (range <= 0) return 1;
+    var exp = Math.floor(Math.log(range) / Math.LN10);
+    var f = range / Math.pow(10, exp);
+    var nf;
+    if (round) nf = f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10;
+    else nf = f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10;
+    return nf * Math.pow(10, exp);
+  }
+
+  function scaleFor(d) {
+    var pts = d.values.slice();
+    if (d.threshold_value !== null && d.threshold_value !== undefined && d.threshold_mode !== 'none') {
+      pts.push(d.threshold_value);
+    }
+    var lo = Math.min.apply(null, pts), hi = Math.max.apply(null, pts);
+    if (hi === lo) { var pad = Math.max(Math.abs(lo) * 0.1, 1); lo -= pad; hi += pad; }
+    var step = niceNum(niceNum(hi - lo, false) / 4, true);
+    var min = Math.floor(lo / step) * step;
+    var max = Math.ceil(hi / step) * step;
+    var ticks = [];
+    for (var v = min; v <= max + step * 0.5; v += step) ticks.push(Number(v.toFixed(10)));
+    return { min: min, max: max, step: step, ticks: ticks };
+  }
+
+  function tickDec(step) {
+    if (step >= 1) return (Math.abs(step % 1) > 1e-9) ? 1 : 0;
+    return Math.min(4, Math.max(0, Math.ceil(-Math.log(step) / Math.LN10)));
+  }
+
+  function monthShort(m, sameYear) {
+    var y = m.slice(2, 4), mo = String(parseInt(m.slice(5, 7), 10));
+    return sameYear ? mo + '\u6708' : y + '/' + mo;
+  }
+  function monthFull(m) {
+    return m.slice(0, 4) + '\u5e74' + parseInt(m.slice(5, 7), 10) + '\u6708';
+  }
+  function el(tag, attrs, cls) {
+    var e = document.createElementNS(NS, tag);
+    if (cls) e.setAttribute('class', cls);
+    for (var k in attrs) if (attrs.hasOwnProperty(k)) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+
+  function render(idx) {
+    cur = idx;
+    tooltip.hidden = true;
+    var d = IND[idx];
+    tabs.forEach(function (t, i) {
+      t.classList.toggle('active', i === idx);
+      t.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+    });
+    infos.forEach(function (n, i) { n.classList.toggle('active', i === idx); });
+    rows.forEach(function (r, i) { r.classList.toggle('active', i === idx); });
+
+    var W = Math.max(320, Math.floor(box.clientWidth));
+    var narrow = W < 560;
+    var H = narrow ? 300 : 380;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+    var vals = d.values, months = d.months, n = vals.length;
+    var sc = scaleFor(d);
+    var L = narrow ? 46 : 62, R = W - 16, T = 20, B = H - 44;
+    function X(i) { return L + (R - L) * (i / (n - 1)); }
+    function Y(v) { return B - (v - sc.min) / (sc.max - sc.min) * (B - T); }
+    geo = { X: X, Y: Y, L: L, R: R, T: T, B: B, W: W, H: H, vals: vals, months: months, d: d };
+
+    var mode = d.threshold_mode, thr = d.threshold_value;
+    var hasThr = thr !== null && thr !== undefined && mode !== 'none';
+
+    if (hasThr) {
+      var ty = Y(thr);
+      var bandY = (mode === 'lower') ? ty : T;
+      var bandH = (mode === 'lower') ? (B - ty) : (ty - T);
+      if (bandH > 0 && mode !== 'ref') svg.appendChild(el('rect', { x: L, y: bandY, width: R - L, height: bandH }, 'idx-thr-band'));
+    }
+
+    var tdec = tickDec(sc.step);
+    sc.ticks.forEach(function (t) {
+      var yy = Y(t);
+      svg.appendChild(el('line', { x1: L, y1: yy, x2: R, y2: yy }, 'idx-gridline'));
+      var tx = el('text', { x: L - 8, y: yy + 4, 'text-anchor': 'end' }, 'idx-ylab');
+      tx.textContent = fmt(t, tdec);
+      svg.appendChild(tx);
+    });
+
+    if (hasThr) {
+      var tyy = Y(thr);
+      svg.appendChild(el('line', { x1: L, y1: tyy, x2: R, y2: tyy }, 'idx-thr-line'));
+      var lab = isJP() ? (d.threshold_short_jp || d.threshold_short) : d.threshold_short;
+      if (lab) {
+        var lt = el('text', { x: L + 4, y: tyy - 6 }, 'idx-thr-lab');
+        var isRef = (mode === 'ref');
+        lt.textContent = (isJP()
+          ? (isRef ? '\u53c2\u8003\u7dda ' : '\u8b66\u6212\u7dda ')
+          : (isRef ? '\u53c2\u8003\u7ebf ' : '\u8b66\u6212\u7ebf ')) + lab;
+        svg.appendChild(lt);
+      }
+    }
+
+    var sameYear = months[0].slice(0, 4) === months[n - 1].slice(0, 4);
+    months.forEach(function (m, i) {
+      if (narrow && ((n - 1 - i) % 2 === 1)) return;
+      var tx = el('text', { x: X(i), y: B + 22, 'text-anchor': 'middle' }, 'idx-xlab');
+      tx.textContent = monthShort(m, sameYear);
+      svg.appendChild(tx);
+    });
+
+    var pts = vals.map(function (v, i) { return X(i).toFixed(1) + ',' + Y(v).toFixed(1); });
+    var lineD = 'M' + pts.join(' L');
+    var areaD = lineD + ' L' + X(n - 1).toFixed(1) + ',' + B + ' L' + X(0).toFixed(1) + ',' + B + ' Z';
+    svg.appendChild(el('path', { d: areaD }, 'idx-area'));
+    svg.appendChild(el('path', { d: lineD }, 'idx-line'));
+
+    vals.forEach(function (v, i) {
+      var isLast = (i === n - 1);
+      svg.appendChild(el('circle', {
+        cx: X(i), cy: Y(v),
+        r: isLast ? (narrow ? 4.5 : 5.2) : (narrow ? 3 : 3.6)
+      }, isLast ? 'idx-pt-last' : 'idx-pt'));
+    });
+
+    if (!narrow) {
+      vals.forEach(function (v, i) {
+        var px = X(i), py = Y(v);
+        var below = (py - 12) < (T + 10);
+        var anchor = (i === 0) ? 'start' : (i === n - 1) ? 'end' : 'middle';
+        var tx = el('text', {
+          x: px, y: below ? py + 20 : py - 11, 'text-anchor': anchor
+        }, 'idx-plab');
+        tx.textContent = fmt(v, d.decimals);
+        svg.appendChild(tx);
+      });
+    }
+
+    var hline = el('line', { x1: 0, y1: T, x2: 0, y2: B }, 'idx-hover-line');
+    hline.setAttribute('id', 'idxHoverLine');
+    hline.style.display = 'none';
+    svg.appendChild(hline);
+    var hdot = el('circle', { cx: 0, cy: 0, r: 6.5 }, 'idx-hover-dot');
+    hdot.setAttribute('id', 'idxHoverDot');
+    hdot.style.display = 'none';
+    svg.appendChild(hdot);
+  }
+
+  function showAt(i) {
+    if (!geo || i < 0 || i >= geo.vals.length) return;
+    var d = geo.d, v = geo.vals[i], m = geo.months[i];
+    var px = geo.X(i), py = geo.Y(v);
+    var hl = svg.querySelector('#idxHoverLine'), hd = svg.querySelector('#idxHoverDot');
+    if (hl) { hl.setAttribute('x1', px); hl.setAttribute('x2', px); hl.style.display = ''; }
+    if (hd) { hd.setAttribute('cx', px); hd.setAttribute('cy', py); hd.style.display = ''; }
+
+    var jp = isJP();
+    var html = '<div class="idx-tt-month">' + monthFull(m) + '</div>';
+    html += '<div class="idx-tt-val">' + fmt(v, d.decimals) + '<span>' + (d.chart_unit || '') + '</span></div>';
+    if (i > 0) {
+      var diff = v - geo.vals[i - 1];
+      var sign = diff > 0 ? '+' : '';
+      var du = d.diff_unit || d.chart_unit || '';
+      html += '<div class="idx-tt-row"><span>' + (jp ? '\u524d\u6708\u6bd4' : '\u8f83\u4e0a\u6708') + '</span><b>'
+            + (diff === 0 ? '0' : sign + fmt(diff, d.decimals)) + du + '</b></div>';
+    }
+    if (d.threshold_value !== null && d.threshold_value !== undefined && d.threshold_mode !== 'none') {
+      var thr = d.threshold_value, gap, reached = false;
+      if (d.threshold_mode === 'lower') { gap = v - thr; reached = gap <= 0; }
+      else if (d.threshold_mode === 'upper') { gap = thr - v; reached = gap <= 0; }
+      if (d.threshold_mode === 'ref') {
+        html += '<div class="idx-tt-row"><span>' + (jp ? '\u53c2\u8003\u7dda' : '\u53c2\u8003\u7ebf') + '</span><b>'
+              + (jp ? (d.threshold_short_jp || d.threshold_short) : d.threshold_short) + '</b></div>';
+      } else {
+        html += '<div class="idx-tt-row"><span>' + (jp ? '\u8b66\u6212\u7dda\u307e\u3067' : '\u8ddd\u8b66\u6212\u7ebf') + '</span><b>'
+              + (reached ? (jp ? '\u5230\u9054' : '\u5df2\u89e6\u53ca') : fmt(Math.abs(gap), d.decimals) + (d.diff_unit || d.chart_unit || ''))
+              + '</b></div>';
+      }
+    }
+    tooltip.innerHTML = html;
+    tooltip.hidden = false;
+
+    var boxRect = box.getBoundingClientRect();
+    var svgRect = svg.getBoundingClientRect();
+    var pxPix = svgRect.left - boxRect.left + px * (svgRect.width / geo.W);
+    var pyPix = svgRect.top - boxRect.top + py * (svgRect.height / geo.H);
+    var tw = tooltip.offsetWidth, th = tooltip.offsetHeight;
+    var left = pxPix + 14;
+    if (left + tw > boxRect.width - 4) left = pxPix - tw - 14;
+    if (left < 4) left = 4;
+    var top = pyPix - th - 12;
+    if (top < 4) top = pyPix + 16;
+    if (top + th > boxRect.height - 4) top = boxRect.height - th - 4;
+    tooltip.style.left = left + 'px';
+    tooltip.style.top = top + 'px';
+  }
+
+  function hideHover() {
+    var hl = svg.querySelector('#idxHoverLine'), hd = svg.querySelector('#idxHoverDot');
+    if (hl) hl.style.display = 'none';
+    if (hd) hd.style.display = 'none';
+    tooltip.hidden = true;
+  }
+
+  function idxFromEvent(e) {
+    if (!geo) return -1;
+    var rect = svg.getBoundingClientRect();
+    var x = (e.clientX - rect.left) * (geo.W / rect.width);
+    var n = geo.vals.length;
+    var i = Math.round((x - geo.L) / (geo.R - geo.L) * (n - 1));
+    if (i < 0) i = 0;
+    if (i > n - 1) i = n - 1;
+    return i;
+  }
+
+  svg.addEventListener('pointermove', function (e) { showAt(idxFromEvent(e)); });
+  svg.addEventListener('pointerdown', function (e) { showAt(idxFromEvent(e)); });
+  svg.addEventListener('pointerleave', hideHover);
+
+  function select(i, scroll) {
+    render(i);
+    if (scroll) {
+      var panel = document.getElementById('idxPanel');
+      if (panel && panel.scrollIntoView) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      select(parseInt(t.getAttribute('data-idx'), 10), false);
+    });
+  });
+  rows.forEach(function (r) {
+    r.addEventListener('click', function () {
+      select(parseInt(r.getAttribute('data-idx'), 10), true);
+    });
+    r.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        select(parseInt(r.getAttribute('data-idx'), 10), true);
+      }
+    });
+  });
+
+  var rt;
+  window.addEventListener('resize', function () {
+    clearTimeout(rt);
+    rt = setTimeout(function () { render(cur); }, 150);
+  });
+
+  var lastJP = isJP();
+  new MutationObserver(function () {
+    if (isJP() !== lastJP) { lastJP = isJP(); render(cur); }
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+
+  render(0);
+})();'''
+
+
 def render_page(data, base_css):
     """独立页面 indices.html（沿用主页设计令牌与顶栏/页脚）。"""
     dash = render_dashboard(data)
     upd_cn = data.get('updated_cn', '')
     upd_jp = data.get('updated_jp', upd_cn)
     title_cn = data.get('title_cn', '指数监测仪表盘')
-    title_jp = data.get('title_jp', title_cn)
     css = base_css + '\n' + INDICES_CSS
     return f'''<!DOCTYPE html>
 <html lang="zh-CN" class="lang-cn">
@@ -437,7 +688,7 @@ html.theme-dark .idx-entry-cta { color: #04121f; }
 .idx-masthead { padding: 42px 22px 34px; }
 .idx-masthead h1 { font-size: clamp(26px, 5vw, 40px); }
 
-/* 状态图例 */
+/* 标题区 / 状态图例 */
 .idx-hero { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px 22px; flex-wrap: wrap; margin-bottom: 16px; }
 .idx-hero-main { min-width: 0; flex: 1 1 420px; }
 .idx-kicker { font-size: 10px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); }
@@ -450,7 +701,7 @@ html.theme-dark .idx-entry-cta { color: #04121f; }
 .idx-pill.alert { --st: var(--st-alert); --st-bg: var(--st-alert-bg); }
 .idx-pill::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 
-/* 汇总表 */
+/* 汇总表（行可点击切换） */
 .idx-table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow-sm); -webkit-overflow-scrolling: touch; }
 .idx-table { width: 100%; border-collapse: collapse; min-width: 620px; font-size: 13px; }
 .idx-table th { text-align: left; padding: 13px 16px 11px; font-size: 10.5px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: var(--ink-4); border-bottom: 2px solid var(--ink); white-space: nowrap; background: var(--surface); }
@@ -458,7 +709,11 @@ html.theme-dark .idx-entry-cta { color: #04121f; }
 .idx-table tbody tr:last-child td { border-bottom: 0; }
 .idx-table tbody tr { transition: background .12s; }
 .idx-table tbody tr:hover { background: #f3f8ff; }
+.idx-table tbody tr.idx-row { cursor: pointer; }
+.idx-table tbody tr.idx-row.active { background: #e9f3ff; box-shadow: inset 3px 0 0 var(--accent); }
+.idx-table tbody tr.idx-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 html.theme-dark .idx-table tbody tr:hover { background: #14304e; }
+html.theme-dark .idx-table tbody tr.idx-row.active { background: #17334f; }
 .idx-td-rank { width: 38px; font-weight: 800; color: var(--ink-4); font-variant-numeric: tabular-nums; }
 .idx-td-name { font-weight: 700; color: var(--ink); min-width: 190px; }
 .idx-td-cur { font-weight: 800; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -466,33 +721,67 @@ html.theme-dark .idx-table tbody tr:hover { background: #14304e; }
 .idx-td-src { color: var(--ink-3); white-space: nowrap; font-size: 12px; }
 .idx-st-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; background: var(--st, var(--accent)); }
 
-/* 趋势图卡片 */
-.idx-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
-.idx-card { position: relative; display: flex; flex-direction: column; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px 14px 20px; box-shadow: var(--shadow-sm); overflow: hidden; }
-.idx-card::before { content: ''; position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px; border-radius: 0 999px 999px 0; background: var(--st, var(--accent)); }
-.idx-card-head { display: flex; align-items: center; gap: 8px; min-width: 0; }
-.idx-rank { flex: 0 0 auto; font-size: 11px; font-weight: 800; color: var(--ink-4); font-variant-numeric: tabular-nums; letter-spacing: .5px; }
-.idx-name { flex: 1 1 auto; min-width: 0; font-size: 13.5px; font-weight: 800; color: var(--ink); line-height: 1.4; }
+/* 大趋势图面板 */
+.idx-panel { margin-top: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow-sm); padding: 16px 18px 14px; scroll-margin-top: 70px; }
+.idx-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.idx-tab { display: inline-flex; align-items: center; gap: 6px; background: transparent; border: 1px solid var(--line); color: var(--ink-2); font-family: inherit; font-size: 12px; font-weight: 700; padding: 6px 11px; border-radius: 999px; cursor: pointer; line-height: 1.2; transition: background .15s, border-color .15s, color .15s; }
+.idx-tab:hover { border-color: var(--accent-2); color: var(--ink); }
+.idx-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.idx-tab-rank { font-size: 10px; font-weight: 800; opacity: .7; font-variant-numeric: tabular-nums; }
+.idx-tab-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--st, var(--accent)); flex: 0 0 auto; }
+.idx-tab.active .idx-tab-dot { background: #fff; opacity: .9; }
+html.theme-dark .idx-tab.active { color: #04121f; }
+html.theme-dark .idx-tab.active .idx-tab-dot { background: #04121f; }
+
+.idx-infos { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+.idx-info { display: none; }
+.idx-info.active { display: block; }
+.idx-info-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px 18px; flex-wrap: wrap; }
+.idx-info-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.idx-info-title .idx-rank { font-size: 11px; font-weight: 800; color: var(--ink-4); font-variant-numeric: tabular-nums; }
+.idx-info-title .idx-name { font-size: 16px; font-weight: 800; color: var(--ink); line-height: 1.4; }
 .idx-status { flex: 0 0 auto; font-size: 10px; font-weight: 800; letter-spacing: .5px; padding: 3px 9px; border-radius: 999px; color: var(--st); background: var(--st-bg); white-space: nowrap; }
-.idx-now { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
-.idx-val { font-size: 25px; font-weight: 800; color: var(--ink); line-height: 1.15; letter-spacing: -.5px; font-variant-numeric: tabular-nums; }
+.idx-info-now { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.idx-val { font-size: 30px; font-weight: 800; color: var(--ink); line-height: 1.15; letter-spacing: -.5px; font-variant-numeric: tabular-nums; }
 .idx-delta { font-size: 11.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
 .idx-delta.up { color: var(--idx-up); background: var(--st-alert-bg); }
 .idx-delta.down { color: var(--idx-down); background: var(--st-safe-bg); }
 .idx-delta.flat { color: var(--ink-3); background: var(--line); }
-.idx-chart-wrap { margin-top: 8px; }
-.idx-chart { display: block; width: 100%; height: auto; overflow: visible; }
-.idx-chart .idx-gridline { stroke: var(--line); stroke-width: 1; }
-.idx-chart .idx-thr-line { stroke: var(--st-alert); stroke-width: 1.2; stroke-dasharray: 4 4; opacity: .8; }
-.idx-chart .idx-thr-lab { fill: var(--st-alert); font-size: 8px; font-weight: 800; }
-.idx-chart .idx-area { fill: var(--accent); opacity: .10; }
-.idx-chart .idx-line { fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
-.idx-chart .idx-hit { fill: transparent; cursor: crosshair; }
-.idx-chart .idx-dot-last { fill: var(--accent); stroke: var(--surface); stroke-width: 1.5; }
-.idx-axis { display: flex; justify-content: space-between; font-size: 10px; font-weight: 700; color: var(--ink-4); letter-spacing: .5px; margin-top: 2px; padding: 0 2px; }
-.idx-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 11px; font-weight: 700; color: var(--ink-3); line-height: 1.5; }
-.idx-card-foot .idx-gap { color: var(--st); font-weight: 800; }
-.idx-memo { margin-top: 8px; font-size: 12px; color: var(--ink-2); line-height: 1.7; }
+.idx-info-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; font-size: 12px; font-weight: 700; color: var(--ink-3); line-height: 1.6; }
+.idx-info-meta .idx-gap { color: var(--st); font-weight: 800; }
+.idx-memo { margin-top: 8px; font-size: 12.5px; color: var(--ink-2); line-height: 1.75; }
+
+.idx-chartbox { position: relative; margin-top: 6px; }
+.idx-bigchart { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y; }
+.idx-bigchart .idx-gridline { stroke: var(--line); stroke-width: 1; }
+.idx-bigchart .idx-ylab { fill: var(--ink-4); font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.idx-bigchart .idx-xlab { fill: var(--ink-3); font-size: 11px; font-weight: 700; }
+.idx-bigchart .idx-thr-band { fill: var(--st-alert); opacity: .05; }
+.idx-bigchart .idx-thr-line { stroke: var(--st-alert); stroke-width: 1.4; stroke-dasharray: 5 5; opacity: .85; }
+.idx-bigchart .idx-thr-lab { fill: var(--st-alert); font-size: 11px; font-weight: 800; }
+.idx-bigchart .idx-area { fill: var(--accent); opacity: .10; }
+.idx-bigchart .idx-line { fill: none; stroke: var(--accent); stroke-width: 2.8; stroke-linejoin: round; stroke-linecap: round; }
+.idx-bigchart .idx-pt { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
+.idx-bigchart .idx-pt-last { fill: var(--accent); stroke: var(--surface); stroke-width: 2.5; }
+.idx-bigchart .idx-plab { fill: var(--ink-2); font-size: 10.5px; font-weight: 800; font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
+.idx-bigchart .idx-hover-line { stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 3 3; opacity: .75; }
+.idx-bigchart .idx-hover-dot { fill: var(--accent); stroke: var(--surface); stroke-width: 2.5; }
+
+.idx-tooltip { position: absolute; z-index: 5; pointer-events: none; background: #0e2740; color: #eaf2fb; border-radius: 12px; padding: 9px 12px; font-size: 12px; line-height: 1.55; box-shadow: 0 10px 26px rgba(3,10,20,.28); min-width: 132px; max-width: 240px; }
+.idx-tooltip[hidden] { display: none; }
+html.theme-dark .idx-tooltip { border: 1px solid #25507a; }
+.idx-tt-month { font-size: 11px; font-weight: 700; color: #9fc4e8; letter-spacing: .5px; }
+.idx-tt-val { font-size: 20px; font-weight: 800; line-height: 1.25; margin: 1px 0 3px; font-variant-numeric: tabular-nums; }
+.idx-tt-val span { font-size: 11px; font-weight: 700; margin-left: 3px; opacity: .8; }
+.idx-tt-row { display: flex; justify-content: space-between; gap: 12px; font-size: 11px; color: #b9d2ea; }
+.idx-tt-row b { color: #fff; font-weight: 800; }
+
+.idx-chart-legend { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 18px; margin-top: 8px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 11px; font-weight: 700; color: var(--ink-3); }
+.idx-lg { display: inline-flex; align-items: center; gap: 6px; }
+.idx-lg-line { display: inline-block; width: 18px; height: 0; border-top: 3px solid var(--accent); border-radius: 2px; }
+.idx-lg-dash { display: inline-block; width: 18px; height: 0; border-top: 2px dashed var(--st-alert); }
+.idx-lg-hint { margin-left: auto; color: var(--ink-4); font-weight: 600; }
+
 .idx-insight { margin-top: 16px; display: flex; align-items: flex-start; gap: 12px; background: #0e2740; color: #eaf2fb; border-radius: 16px; padding: 15px 18px; font-size: 13.5px; line-height: 1.8; }
 html.theme-dark .idx-insight { border: 1px solid #25507a; }
 .idx-insight-tag { flex: 0 0 auto; font-size: 11px; font-weight: 800; letter-spacing: 1px; color: #ffb86b; border: 1px solid rgba(255,184,107,.55); border-radius: 999px; padding: 2px 10px; margin-top: 2px; white-space: nowrap; }
@@ -514,18 +803,16 @@ html.theme-dark .idx-insight { border: 1px solid #25507a; }
   .idx-ring { width: 88px; height: 88px; }
   .idx-ring-num { font-size: 28px; }
 }
-@media (max-width: 760px) {
-  .idx-grid { grid-template-columns: minmax(0, 1fr); }
-}
 @media (max-width: 640px) {
   .idx-entry { flex-direction: column; align-items: flex-start; padding: 20px 18px; border-radius: 18px; }
   .idx-entry-right { flex-direction: row; align-items: center; gap: 12px; }
   .idx-ring { width: 64px; height: 64px; }
   .idx-ring-num { font-size: 22px; }
-  .idx-card { padding: 14px 14px 12px 16px; }
-  .idx-val { font-size: 22px; }
   .idx-title { font-size: 19px; }
   .idx-table th, .idx-table td { padding: 10px 12px; }
+  .idx-panel { padding: 13px 12px 12px; }
+  .idx-val { font-size: 25px; }
+  .idx-lg-hint { margin-left: 0; flex: 1 1 100%; }
   .idx-insight { padding: 13px 14px; font-size: 13px; }
 }
 '''
@@ -537,7 +824,6 @@ def _extract_base_css(index_html):
 
 
 def inject_homepage(index_html, entry_html, css_block):
-    # CSS 注入
     if CSS_START in index_html and CSS_END in index_html:
         index_html = re.sub(
             re.escape(CSS_START) + r'.*?' + re.escape(CSS_END),
@@ -550,7 +836,6 @@ def inject_homepage(index_html, entry_html, css_block):
             '</head>', CSS_START + '\n' + css_block + '\n' + CSS_END + '\n</head>', 1
         )
 
-    # 入口区块：优先替换 ENTRY 标记；若还是旧版 SECTION 整块，则整块迁移成入口
     if ENTRY_START in index_html and ENTRY_END in index_html:
         index_html = re.sub(
             re.escape(ENTRY_START) + r'.*?' + re.escape(ENTRY_END),
@@ -590,9 +875,8 @@ def main():
     with io.open(INDEX_PATH, 'w', encoding='utf-8', newline='\n') as f:
         f.write(new_index)
 
-    print('[OK] indices.html 已生成（%d 个指标 / %d 张趋势图）' % (
-        len(data['indicators']), page_html.count('class="idx-chart"')))
-    print('[OK] index.html 入口卡片已更新（%d 字节）' % len(new_index))
+    print('[OK] indices.html 已生成（%d 个指标 / 大趋势图 + 可点击表）' % len(data['indicators']))
+    print('[OK] index.html 入口卡片已更新（%d 字符）' % len(new_index))
 
 
 if __name__ == '__main__':

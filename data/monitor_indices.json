@@ -68,7 +68,11 @@
         1.5,
         1.5
       ],
-      "current_jp": "1.5%"
+      "current_jp": "1.5%",
+      "short_cn": "政策利率",
+      "short_jp": "政策金利",
+      "diff_unit": "pt",
+      "threshold_short_jp": "2.0%"
     },
     {
       "id": "jgb10y",
@@ -126,7 +130,11 @@
         2.79,
         2.82
       ],
-      "current_jp": "2%台後半"
+      "current_jp": "2%台後半",
+      "short_cn": "10年国债",
+      "short_jp": "10年国債",
+      "diff_unit": "pt",
+      "threshold_short_jp": "3.0%"
     },
     {
       "id": "variable_rate",
@@ -184,7 +192,11 @@
         1.46,
         1.52
       ],
-      "current_jp": "1.25–1.78%"
+      "current_jp": "1.25–1.78%",
+      "short_cn": "变动利率",
+      "short_jp": "変動金利",
+      "diff_unit": "pt",
+      "threshold_short_jp": "2.0%"
     },
     {
       "id": "fixed_rate",
@@ -242,7 +254,11 @@
         3.72,
         3.81
       ],
-      "current_jp": "3.81%"
+      "current_jp": "3.81%",
+      "short_cn": "长期固定",
+      "short_jp": "長期固定",
+      "diff_unit": "pt",
+      "threshold_short_jp": "4.0%"
     },
     {
       "id": "central6_listing",
@@ -300,7 +316,11 @@
         1.73,
         1.715
       ],
-      "current_jp": "1.715億円"
+      "current_jp": "1.715億円",
+      "short_cn": "都心6区挂牌价",
+      "short_jp": "都心6区価格",
+      "diff_unit": "亿円",
+      "threshold_short_jp": "前年比−5%"
     },
     {
       "id": "reins_yoy",
@@ -358,7 +378,11 @@
         -8.6,
         -8.7
       ],
-      "current_jp": "−8.7%（11月）"
+      "current_jp": "−8.7%（11月）",
+      "short_cn": "成交单价同比",
+      "short_jp": "成約単価前年比",
+      "diff_unit": "pt",
+      "threshold_short_jp": "−10%"
     },
     {
       "id": "inventory23",
@@ -416,7 +440,11 @@
         4950,
         5200
       ],
-      "current_jp": "5,000戸以上"
+      "current_jp": "5,000戸以上",
+      "short_cn": "23区在库",
+      "short_jp": "23区在庫",
+      "diff_unit": "户",
+      "threshold_short_jp": "5,000戸"
     },
     {
       "id": "bankruptcies",
@@ -474,7 +502,11 @@
         12,
         13
       ],
-      "current_jp": "136件（2025）"
+      "current_jp": "136件（2025）",
+      "short_cn": "倒闭件数",
+      "short_jp": "倒産件数",
+      "diff_unit": "件",
+      "threshold_short_jp": ""
     },
     {
       "id": "foreclosure",
@@ -532,7 +564,11 @@
         98,
         102
       ],
-      "current_jp": "月100件級"
+      "current_jp": "月100件級",
+      "short_cn": "法拍先行",
+      "short_jp": "競売先行",
+      "diff_unit": "件",
+      "threshold_short_jp": "100件"
     },
     {
       "id": "usdjpy",
@@ -590,7 +626,11 @@
         160.4,
         161.0
       ],
-      "current_jp": "約161円"
+      "current_jp": "約161円",
+      "short_cn": "美元日元",
+      "short_jp": "ドル円",
+      "diff_unit": "円",
+      "threshold_short_jp": "150円"
     }
   ]
 }
