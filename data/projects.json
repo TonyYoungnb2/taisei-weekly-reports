@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-01",
+ "updated_at": "2026-12-15",
  "projects": [
   {
    "id": "P001",
@@ -6772,6 +6772,127 @@
     "candidate_name": "八重洲二丁目中地区第一種市街地再開発事業",
     "score": 0.706
    }
+  },
+  {
+   "id": "P242",
+   "name": "(仮称)西新宿六丁目西第8地区第一種市街地再開発事業",
+   "aliases": [
+    "西新宿六丁目西第8地区再開発",
+    "西新宿六丁目西第８地区市街地再開発準備組合",
+    "西新宿六丁目西第8地区第一種市街地再開発",
+    "成子坂下交差点タワマン計画"
+   ],
+   "developer": "西新宿六丁目西第８地区市街地再開発準備組合（事業協力者：阪急阪神不動産）",
+   "category": "综合开发",
+   "status": "规划",
+   "prefecture": "東京都",
+   "city": "新宿区",
+   "district": "西新宿六丁目",
+   "address": "東京都新宿区西新宿六丁目26番ほか（青梅街道・十二社通り 成子坂下交差点、西新宿駅徒歩約10分）",
+   "latitude": 35.695454,
+   "longitude": 139.688538,
+   "first_seen": "2026-12-15",
+   "last_updated": "2026-12-15",
+   "news_count": 0,
+   "verified": false,
+   "source_url": "https://www.decn.co.jp/?p=191075",
+   "source_name": "日刊建設工業新聞 2026年12月14日 4面「西新宿六丁目西第８地区再開発／再開発ビルは延べ４・３万平米／準備組合」（新宿区第87回景観まちづくり審議会 2026-12-11 公開資料）",
+   "completion_year": 2033,
+   "start_year": 2030,
+   "window_status": "active",
+   "area_ha": 0.29,
+   "needs_review": {
+    "maybe_same_as": "P123",
+    "candidate_name": "西新宿六丁目16番地区 第一種市街地再開発事業",
+    "score": 0.667
+   }
+  },
+  {
+   "id": "P243",
+   "name": "新宿ダイビル再開発プロジェクト（新宿アルタ跡地）",
+   "aliases": [
+    "新宿ダイビル再開発",
+    "新宿アルタ跡地再開発",
+    "新宿アルタ跡地計画",
+    "新宿アルタ建替"
+   ],
+   "developer": "ダイビル",
+   "category": "综合开发",
+   "status": "规划",
+   "prefecture": "東京都",
+   "city": "新宿区",
+   "district": "新宿三丁目",
+   "address": "東京都新宿区新宿三丁目24番3（新宿アルタ跡地、JR新宿駅東口駅前広場前）",
+   "latitude": 35.692505,
+   "longitude": 139.701172,
+   "first_seen": "2026-12-15",
+   "last_updated": "2026-12-15",
+   "news_count": 0,
+   "verified": false,
+   "source_url": "https://www.decn.co.jp/?p=191079",
+   "source_name": "日刊建設工業新聞 2026年12月14日 4面「ダイビル／新宿アルタ跡地に延べ１・４万平米の複合施設／２８年着工へ」",
+   "completion_year": 2031,
+   "start_year": 2028,
+   "window_status": "active",
+   "area_ha": 0.137
+  },
+  {
+   "id": "P244",
+   "name": "（仮称）新習志野駅前物流施設計画",
+   "aliases": [
+    "新習志野駅前物流施設",
+    "新習志野駅前物流施設計画",
+    "新習志野駅前物流施設建設計画",
+    "新習志野ロジスティクス計画"
+   ],
+   "developer": "東京建物・野村不動産",
+   "category": "物流",
+   "status": "开发中",
+   "prefecture": "千葉県",
+   "city": "習志野市",
+   "district": "茜浜二丁目",
+   "address": "千葉県習志野市茜浜二丁目19番13（JR京葉線「新習志野」駅 徒歩約3分）",
+   "latitude": 35.665966,
+   "longitude": 140.011246,
+   "first_seen": "2026-12-15",
+   "last_updated": "2026-12-15",
+   "news_count": 0,
+   "verified": false,
+   "source_url": "https://tatemono.com/news/20261210-3.html",
+   "source_name": "東京建物 ニュースリリース 2026-12-10「東京建物の冷凍冷蔵倉庫開発計画 冷凍冷蔵区画を併設『（仮称）新習志野駅前物流施設計画』着工」（R.E.port 2026-12-10）",
+   "completion_year": 2028,
+   "start_year": 2026,
+   "window_status": "active",
+   "area_ha": 3.587059
+  },
+  {
+   "id": "P245",
+   "name": "T-LOGI柏・野田",
+   "aliases": [
+    "T-LOGI 柏・野田",
+    "ティーロジ柏野田",
+    "T-LOGI柏野田",
+    "柏・野田物流施設計画"
+   ],
+   "developer": "東京建物",
+   "category": "物流",
+   "status": "开发中",
+   "prefecture": "千葉県",
+   "city": "野田市",
+   "district": "瀬戸",
+   "address": "千葉県野田市瀬戸字儘ヶ崎10番1（常磐自動車道「柏」IC 約3.5km）",
+   "latitude": 35.929688,
+   "longitude": 139.941483,
+   "first_seen": "2026-12-15",
+   "last_updated": "2026-12-15",
+   "news_count": 0,
+   "verified": false,
+   "source_url": "https://tatemono.com/news/20261210-2.html",
+   "source_name": "東京建物 ニュースリリース 2026-12-10「『T-LOGI』シリーズ東日本最大『T-LOGI柏・野田』着工」（R.E.port 2026-12-10）",
+   "completion_year": 2028,
+   "start_year": 2026,
+   "window_status": "active",
+   "area_ha": 4.68579
   }
  ]
 }
